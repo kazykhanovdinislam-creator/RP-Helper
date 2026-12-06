@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RP-Helper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #F5F7FA;
+            --bg-card: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --accent: #2563EB;
+            --accent-hover: #1D4ED8;
+            --border: #E5E7EB;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+            --radius: 8px;
+            --danger: #DC2626;
+            --bg-input: #FFFFFF;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #111827;
+            --bg-card: #1F2937;
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --border: #374151;
+            --shadow: 0 1px 3px rgba(0,0,0,0.3);
+            --bg-input: #1F2937;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            font-size: 15px;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ЭКРАН ВХОДА */
+        #login-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-body);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .login-box {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid var(--border);
+        }
+
+        .login-box h1 { font-size: 28px; margin-bottom: 10px; }
+        .login-box p { color: var(--text-muted); margin-bottom: 30px; }
+
+        .btn-discord {
+            background: #5865F2;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-discord:hover { background: #4752C4; }
+
+        /* ОСНОВНОЙ САЙТ */
+        #app-screen {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
+        header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0 0 0;
+            transition: background 0.3s;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .logo { font-size: 22px; font-weight: 600; letter-spacing: -0.3px; }
+        .logo span { color: var(--accent); }
+
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+
+        .theme-toggle, .logout-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+        .theme-toggle:hover, .logout-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .logout-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+        .main-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); }
+
+        .main-tab {
+            background: transparent;
+            border: none;
+            padding: 12px 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: var(--radius) var(--radius) 0 0;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .main-tab:hover { color: var(--text-main); background: rgba(0,0,0,0.03); }
+        .main-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+        .sub-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+
+        .sub-tab {
+            background: transparent;
+            border: none;
+            padding: 8px 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: var(--radius) var(--radius) 0 0;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .sub-tab:hover { color: var(--text-main); }
+        .sub-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+        .tab-content { display: none; padding: 32px 0; flex-grow: 1; }
+        .tab-content.active { display: block; }
+
+        .search-wrapper { margin-bottom: 24px; position: relative; }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-input);
+            color: var(--text-main);
+            box-shadow: var(--shadow);
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus { outline: none; border-color: var(--accent); }
+        
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        .code-list { display: flex; flex-direction: column; gap: 12px; }
+
+        .code-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .code-number { font-weight: 700; font-size: 18px; color: var(--accent); }
+
+        .code-source {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 4px;
+            background: #E5E7EB;
+            color: #4B5563;
+        }
+
+        [data-theme="dark"] .code-source { background: #374151; color: #D1D5DB; }
+        .code-source.uk { background: #FEE2E2; color: #991B1B; }
+        [data-theme="dark"] .code-source.uk { background: #7F1D1D; color: #FCA5A5; }
+        .code-source.koap { background: #DBEAFE; color: #1E40AF; }
+        [data-theme="dark"] .code-source.koap { background: #1E3A8A; color: #93C5FD; }
+
+        .code-desc { color: var(--text-main); font-size: 15px; font-weight: 500; }
+
+        .code-penalty {
+            background: #F9FAFB;
+            padding: 12px 16px;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+            font-size: 14px;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        [data-theme="dark"] .code-penalty { background: #111827; }
+
+        .code-penalty strong { display: block; margin-bottom: 4px; }
+
+        .copy-article-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .copy-article-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .copy-article-btn.copied { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px; }
+        .toolbar h2 { font-size: 20px; font-weight: 600; }
+
+        .btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+        }
+        .btn:hover { background: var(--accent-hover); }
+
+        .binder-list { display: flex; flex-direction: column; gap: 12px; }
+
+        .binder-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .binder-content {
+            flex-grow: 1;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 15px;
+            color: var(--text-main);
+            padding-top: 4px;
+        }
+
+        .card-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+        .btn-icon {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-icon:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-icon.delete:hover { border-color: var(--danger); color: var(--danger); }
+        .btn-icon.copied { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        .empty-msg {
+            color: var(--text-muted);
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+            font-size: 14px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: var(--bg-card);
+            padding: 28px;
+            width: 100%;
+            max-width: 480px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+        }
+
+        .modal h3 { margin-bottom: 16px; font-size: 18px; font-weight: 600; }
+
+        .modal textarea {
+            width: 100%;
+            height: 140px;
+            padding: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg-input);
+            color: var(--text-main);
+            resize: vertical;
+            margin-bottom: 20px;
+        }
+        .modal textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+
+        .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            transition: background 0.2s;
+        }
+        .btn-secondary:hover { background: rgba(0,0,0,0.05); }
+
+        @media (max-width: 700px) {
+            .toolbar { flex-direction: column; align-items: flex-start; }
+            .binder-card { flex-direction: column; align-items: stretch; }
+            .card-actions { justify-content: stretch; }
+            .btn-icon { flex: 1; text-align: center; }
+            .main-tabs { overflow-x: auto; }
+            .main-tab { padding: 12px 16px; font-size: 14px; }
+            .header-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЭКРАН ВХОДА -->
+    <div id="login-screen">
+        <div class="login-box">
+            <h1>RP-Helper</h1>
+            <p>Войдите, чтобы получить доступ к базе статей и биндерам.</p>
+            <button class="btn-discord" id="loginBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                Войти через Discord
+            </button>
+        </div>
+    </div>
+
+    <!-- ОСНОВНОЙ САЙТ -->
+    <div id="app-screen">
+        <header>
+            <div class="container">
+                <div class="header-top">
+                    <div class="logo">RP-<span>Helper</span></div>
+                    <div class="header-actions">
+                        <button class="theme-toggle" id="themeToggle">🌙 Тёмная тема</button>
+                        <button class="logout-btn" id="logoutBtn">Выйти</button>
+                    </div>
+                </div>
+                <div class="main-tabs">
+                    <button class="main-tab active" data-main="codes">УК РФ & КоАП РФ</button>
+                    <button class="main-tab" data-main="binders">Биндеры</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            
+            <section class="tab-content active" id="content-codes">
+                <div class="search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="codeSearch" class="search-input" placeholder="Поиск статьи (номер, ключевое слово, кодекс)">
+                </div>
+                
+                <div class="code-list" id="codeList"></div>
+            </section>
+
+            <section class="tab-content" id="content-binders">
+                <div class="sub-tabs">
+                    <button class="sub-tab active" data-sub="fsb">ФСБ</button>
+                    <button class="sub-tab" data-sub="mvd">МВД</button>
+                </div>
+
+                <div class="toolbar">
+                    <h2 id="sectionTitle">Биндеры ФСБ</h2>
+                    <button class="btn" id="openModalBtn">+ Создать биндер</button>
+                </div>
+                
+                <div class="binder-list" id="binderList"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h3 id="modalTitle">Новый биндер</h3>
+            <textarea id="binderInput" placeholder="Введите текст..."></textarea>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelBtn">Отмена</button>
+                <button class="btn" id="saveBtn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== БАЗА СТАТЕЙ (СОКРАЩЕННАЯ ВЕРСИЯ ДЛЯ ПРИМЕРА) =====
+        const articlesDB = [
+            { num: "105", source: "УК", desc: "Убийство", penalty: "Лишение свободы 6-15 лет (ч.1). При отягчающих — до пожизненного." },
+            { num: "111", source: "УК", desc: "Умышленное причинение тяжкого вреда здоровью", penalty: "Лишение свободы до 8 лет (ч.1)." },
+            { num: "158", source: "УК", desc: "Кража", penalty: "Лишение свободы до 2 лет (ч.1)." },
+            { num: "159", source: "УК", desc: "Мошенничество", penalty: "Лишение свободы до 2 лет (ч.1)." },
+            { num: "161", source: "УК", desc: "Грабёж", penalty: "Лишение свободы до 4 лет (ч.1)." },
+            { num: "162", source: "УК", desc: "Разбой", penalty: "Лишение свободы до 8 лет (ч.1)." },
+            { num: "213", source: "УК", desc: "Хулиганство", penalty: "Лишение свободы до 5 лет (ч.1)." },
+            { num: "228", source: "УК", desc: "Незаконный оборот наркотиков", penalty: "Лишение свободы до 3 лет (ч.1)." },
+            { num: "264", source: "УК", desc: "Нарушение ПДД", penalty: "Лишение свободы до 2 лет (ч.1)." },
+            { num: "318", source: "УК", desc: "Применение насилия к представителю власти", penalty: "Лишение свободы до 5 лет (ч.1)." },
+            { num: "319", source: "УК", desc: "Оскорбление представителя власти", penalty: "Штраф до 40 000 руб." },
+            { num: "12.8", source: "КоАП", desc: "Управление ТС в состоянии опьянения", penalty: "Штраф 45 000 руб. с лишением прав 1.5-2 года." },
+            { num: "12.9", source: "КоАП", desc: "Превышение скорости", penalty: "Штраф 750-7 500 руб." },
+            { num: "12.12", source: "КоАП", desc: "Проезд на запрещающий сигнал светофора", penalty: "Штраф 1 000 руб. (ч.1). Повторно — 7 500 руб. (ч.3)." },
+            { num: "12.26", source: "КоАП", desc: "Отказ от медосвидетельствования", penalty: "Штраф 45 000 руб. с лишением прав 1.5-2 года." },
+            { num: "20.1", source: "КоАП", desc: "Мелкое хулиганство", penalty: "Штраф 500-1 000 руб. или арест до 15 суток." },
+            { num: "20.21", source: "КоАП", desc: "Появление в общественных местах в состоянии опьянения", penalty: "Штраф 500-1 500 руб. или арест до 15 суток." },
+            { num: "19.3", source: "КоАП", desc: "Неповиновение сотруднику полиции", penalty: "Штраф 2 000-4 000 руб. или арест до 15 суток." },
+        ];
+
+        // ===== ЭЛЕМЕНТЫ =====
+        const loginScreen = document.getElementById('login-screen');
+        const appScreen = document.getElementById('app-screen');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        const mainTabs = document.querySelectorAll('.main-tab');
+        const subTabs = document.querySelectorAll('.sub-tab');
+        const contentCodes = document.getElementById('content-codes');
+        const contentBinders = document.getElementById('content-binders');
+        
+        const codeSearch = document.getElementById('codeSearch');
+        const codeList = document.getElementById('codeList');
+        
+        const openModalBtn = document.getElementById('openModalBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const binderInput = document.getElementById('binderInput');
+        const binderList = document.getElementById('binderList');
+        const sectionTitle = document.getElementById('sectionTitle');
+        const modalTitle = document.getElementById('modalTitle');
+        const themeToggle = document.getElementById('themeToggle');
+
+        const STORAGE_KEY = 'rp_helper_v18';
+        let currentSubTab = 'fsb';
+        let editingIndex = null;
+
+        let data = { fsb: [], mvd: [] };
+
+        // ===== ЛОГИКА ВХОДА =====
+        // Проверяем, есть ли пользователь в localStorage (после успешного возврата с сервера)
+        const savedUser = localStorage.getItem('discordUser');
+        if (savedUser) {
+            loginScreen.style.display = 'none';
+            appScreen.style.display = 'flex';
+        }
+
+        loginBtn.addEventListener('click', () => {
+            // Перенаправляем на серверный маршрут, который запустит OAuth Discord
+            window.location.href = '/login'; 
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('discordUser');
+            loginScreen.style.display = 'flex';
+            appScreen.style.display = 'none';
+        });
+
+        // ===== ТЕМА =====
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️ Светлая тема';
+            } else {
+                document.body.removeAttribute('data-theme');
+                themeToggle.textContent = '🌙 Тёмная тема';
+            }
+        }
+
+        try {
+            const savedTheme = localStorage.getItem('theme');
+            applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+        } catch (e) {
+            applyTheme('light');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            const newTheme = isDark ? 'light' : 'dark';
+            applyTheme(newTheme);
+            try { localStorage.setItem('theme', newTheme); } catch (e) {}
+        });
+
+        // ===== КОДЕКСЫ =====
+        function renderCodes(filterText = '') {
+            codeList.innerHTML = '';
+            const query = filterText.toLowerCase().trim();
+
+            const filtered = articlesDB.filter(art => {
+                if (!query) return true;
+                return art.num.toLowerCase().includes(query) || 
+                       art.desc.toLowerCase().includes(query) ||
+                       art.source.toLowerCase().includes(query);
+            });
+
+            if (filtered.length === 0) {
+                codeList.innerHTML = '<p class="empty-msg">По вашему запросу ничего не найдено.</p>';
+                return;
+            }
+
+            filtered.forEach(art => {
+                const card = document.createElement('div');
+                card.className = 'code-card';
+                
+                const header = document.createElement('div');
+                header.className = 'code-header';
+                
+                const num = document.createElement('span');
+                num.className = 'code-number';
+                num.textContent = `Ст. ${art.num}`;
+                
+                const source = document.createElement('span');
+                source.className = `code-source ${art.source === 'УК' ? 'uk' : 'koap'}`;
+                source.textContent = art.source === 'УК' ? 'УК РФ' : 'КоАП РФ';
+                
+                header.append(num, source);
+                
+                const desc = document.createElement('div');
+                desc.className = 'code-desc';
+                desc.textContent = art.desc;
+
+                const penalty = document.createElement('div');
+                penalty.className = 'code-penalty';
+                
+                const penaltyText = document.createElement('div');
+                penaltyText.innerHTML = `<strong>Наказание:</strong> ${art.penalty}`;
+                
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'copy-article-btn';
+                copyBtn.textContent = 'Копировать';
+                copyBtn.addEventListener('click', () => {
+                    const fullText = `Ст. ${art.num} ${art.source}. ${art.desc}. Наказание: ${art.penalty}`;
+                    if (navigator.clipboard && window.isSecureContext) {
+                        navigator.clipboard.writeText(fullText).then(() => {
+                            copyBtn.textContent = 'ОК';
+                            setTimeout(() => copyBtn.textContent = 'Копировать', 1500);
+                        }).catch(() => fallbackCopy(fullText, copyBtn));
+                    } else {
+                        fallbackCopy(fullText, copyBtn);
+                    }
+                });
+
+                penalty.append(penaltyText, copyBtn);
+                
+                card.append(header, desc, penalty);
+                codeList.appendChild(card);
+            });
+        }
+
+        codeSearch.addEventListener('input', (e) => renderCodes(e.target.value));
+
+        // ===== БИНДЕРЫ =====
+        function isStorageAvailable() {
+            try {
+                const test = '__test__';
+                window.localStorage.setItem(test, test);
+                window.localStorage.removeItem(test);
+                return true;
+            } catch (e) { return false; }
+        }
+        const storageOk = isStorageAvailable();
+
+        function loadData() {
+            if (!storageOk) return;
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.fsb) && Array.isArray(parsed.mvd)) {
+                        data = parsed;
+                    }
+                }
+            } catch (e) { console.warn('Ошибка загрузки'); }
+            renderBinders();
+        }
+
+        function saveData() {
+            if (!storageOk) return;
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            } catch (e) { console.warn('Не удалось сохранить'); }
+        }
+
+        function renderBinders() {
+            binderList.innerHTML = '';
+            const items = data[currentSubTab] || [];
+
+            if (items.length === 0) {
+                binderList.innerHTML = '<p class="empty-msg">В этом разделе пока нет биндеров. Нажмите «Создать биндер», чтобы добавить.</p>';
+                return;
+            }
+
+            items.forEach((text, index) => {
+                const card = document.createElement('div');
+                card.className = 'binder-card';
+
+                const content = document.createElement('div');
+                content.className = 'binder-content';
+                content.textContent = text;
+
+                const actions = document.createElement('div');
+                actions.className = 'card-actions';
+
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'btn-icon';
+                copyBtn.textContent = 'Скопировать';
+                copyBtn.addEventListener('click', () => copyText(text, copyBtn));
+
+                const editBtn = document.createElement('button');
+                editBtn.className = 'btn-icon';
+                editBtn.textContent = 'Изменить';
+                editBtn.addEventListener('click', () => openEdit(index));
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'btn-icon delete';
+                delBtn.textContent = 'Удалить';
+                delBtn.addEventListener('click', () => deleteItem(index));
+
+                actions.append(copyBtn, editBtn, delBtn);
+                card.append(content, actions);
+                binderList.appendChild(card);
+            });
+        }
+
+        function copyText(text, btn) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showCopied(btn)).catch(() => fallbackCopy(text, btn));
+            } else {
+                fallbackCopy(text, btn);
+            }
+        }
+
+        function fallbackCopy(text, btn) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showCopied(btn); } catch (e) { alert('Ошибка копирования'); }
+            document.body.removeChild(ta);
+        }
+
+        function showCopied(btn) {
+            const original = btn.textContent;
+            btn.textContent = 'Скопировано';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1500);
+        }
+
+        function deleteItem(index) {
+            if (!confirm('Удалить этот биндер?')) return;
+            data[currentSubTab].splice(index, 1);
+            saveData();
+            renderBinders();
+        }
+
+        function openCreate() {
+            editingIndex = null;
+            binderInput.value = '';
+            updateModalTitle();
+            modalOverlay.classList.add('active');
+            setTimeout(() => binderInput.focus(), 50);
+        }
+
+        function openEdit(index) {
+            editingIndex = index;
+            binderInput.value = data[currentSubTab][index];
+            updateModalTitle();
+            modalOverlay.classList.add('active');
+            setTimeout(() => binderInput.focus(), 50);
+        }
+
+        function updateModalTitle() {
+            const label = currentSubTab === 'fsb' ? 'ФСБ' : 'МВД';
+            modalTitle.textContent = editingIndex === null ? `Новый биндер (${label})` : `Редактирование (${label})`;
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            editingIndex = null;
+        }
+
+        // ===== ПЕРЕКЛЮЧЕНИЕ =====
+        mainTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                mainTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const target = tab.dataset.main;
+                if (target === 'codes') {
+                    contentCodes.classList.add('active');
+                    contentBinders.classList.remove('active');
+                } else {
+                    contentCodes.classList.remove('active');
+                    contentBinders.classList.add('active');
+                }
+            });
+        });
+
+        subTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                subTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentSubTab = tab.dataset.sub;
+                const label = currentSubTab === 'fsb' ? 'ФСБ' : 'МВД';
+                sectionTitle.textContent = `Биндеры ${label}`;
+                renderBinders();
+            });
+        });
+
+        // ===== СОБЫТИЯ =====
+        openModalBtn.addEventListener('click', openCreate);
+        cancelBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+
+        saveBtn.addEventListener('click', () => {
+            const text = binderInput.value.trim();
+            if (!text) return alert('Введите текст биндера.');
+
+            if (!data[currentSubTab]) data[currentSubTab] = [];
+
+            if (editingIndex === null) {
+                data[currentSubTab].push(text);
+            } else {
+                data[currentSubTab][editingIndex] = text;
+            }
+
+            saveData();
+            renderBinders();
+            closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal();
+        });
+
+        // ===== СТАРТ =====
+        renderCodes();
+        loadData();
+    </script>
+</body>
+              </html>
