@@ -6,7 +6,7 @@ const app = express();
 // ВСТАВЬ СВОИ ДАННЫЕ ИЗ DISCORD DEVELOPER PORTAL
 const CLIENT_ID = '1578927441358098483';
 const CLIENT_SECRET = 'p3CFh9Zfwi08C6IBiPZUH3874ub4StbC';
-const REDIRECT_URI = 'https://твой-сайт.onrender.com/callback'; // Поменяешь после деплоя
+const REDIRECT_URI = 'https://rp-helper-1.onrender.com/callback'; // Поменяешь после деплоя
 
 app.use(express.static(path.join(__dirname, 'public')));
 
