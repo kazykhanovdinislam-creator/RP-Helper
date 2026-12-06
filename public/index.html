@@ -74,8 +74,23 @@
         .login-box h1 { font-size: 28px; margin-bottom: 10px; }
         .login-box p { color: var(--text-muted); margin-bottom: 30px; }
 
-        .btn-discord {
-            background: #5865F2;
+        .key-input {
+            width: 100%;
+            padding: 14px 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-input);
+            color: var(--text-main);
+            margin-bottom: 16px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .key-input:focus { outline: none; border-color: var(--accent); }
+
+        .btn-login {
+            background: var(--accent);
             color: white;
             border: none;
             padding: 14px 24px;
@@ -84,14 +99,17 @@
             border-radius: 8px;
             cursor: pointer;
             width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
             transition: background 0.2s;
             font-family: 'Inter', sans-serif;
         }
-        .btn-discord:hover { background: #4752C4; }
+        .btn-login:hover { background: var(--accent-hover); }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
 
         /* ОСНОВНОЙ САЙТ */
         #app-screen {
@@ -422,11 +440,10 @@
     <div id="login-screen">
         <div class="login-box">
             <h1>RP-Helper</h1>
-            <p>Войдите, чтобы получить доступ к базе статей и биндерам.</p>
-            <button class="btn-discord" id="loginBtn">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-                Войти через Discord
-            </button>
+            <p>Введите ваш ключ доступа для входа.</p>
+            <input type="text" id="keyInput" class="key-input" placeholder="AA-00A-000-AAA-0" maxlength="15">
+            <button class="btn-login" id="loginBtn">Войти</button>
+            <div id="errorMsg" class="error-msg"></div>
         </div>
     </div>
 
@@ -489,7 +506,7 @@
     </div>
 
     <script>
-        // ===== БАЗА СТАТЕЙ (СОКРАЩЕННАЯ ВЕРСИЯ ДЛЯ ПРИМЕРА) =====
+        // ===== БАЗА СТАТЕЙ (СОКРАЩЕННАЯ ВЕРСИЯ) =====
         const articlesDB = [
             { num: "105", source: "УК", desc: "Убийство", penalty: "Лишение свободы 6-15 лет (ч.1). При отягчающих — до пожизненного." },
             { num: "111", source: "УК", desc: "Умышленное причинение тяжкого вреда здоровью", penalty: "Лишение свободы до 8 лет (ч.1)." },
@@ -514,7 +531,9 @@
         // ===== ЭЛЕМЕНТЫ =====
         const loginScreen = document.getElementById('login-screen');
         const appScreen = document.getElementById('app-screen');
+        const keyInput = document.getElementById('keyInput');
         const loginBtn = document.getElementById('loginBtn');
+        const errorMsg = document.getElementById('errorMsg');
         const logoutBtn = document.getElementById('logoutBtn');
         
         const mainTabs = document.querySelectorAll('.main-tab');
@@ -535,29 +554,68 @@
         const modalTitle = document.getElementById('modalTitle');
         const themeToggle = document.getElementById('themeToggle');
 
-        const STORAGE_KEY = 'rp_helper_v18';
+        const STORAGE_KEY = 'rp_helper_v19';
         let currentSubTab = 'fsb';
         let editingIndex = null;
 
         let data = { fsb: [], mvd: [] };
 
-        // ===== ЛОГИКА ВХОДА =====
-        // Проверяем, есть ли пользователь в localStorage (после успешного возврата с сервера)
-        const savedUser = localStorage.getItem('discordUser');
-        if (savedUser) {
-            loginScreen.style.display = 'none';
-            appScreen.style.display = 'flex';
-        }
+        // ===== ЛОГИКА ВХОДА (ПРОВЕРКА КЛЮЧА ЧЕРЕЗ СЕРВЕР) =====
+        
+        // При загрузке проверяем, есть ли активная сессия
+        fetch('/api/check-auth')
+            .then(res => res.json())
+            .then(data => {
+                if (data.authenticated) {
+                    loginScreen.style.display = 'none';
+                    appScreen.style.display = 'flex';
+                } else {
+                    loginScreen.style.display = 'flex';
+                    appScreen.style.display = 'none';
+                }
+            })
+            .catch(() => {
+                loginScreen.style.display = 'flex';
+                appScreen.style.display = 'none';
+            });
 
         loginBtn.addEventListener('click', () => {
-            // Перенаправляем на серверный маршрут, который запустит OAuth Discord
-            window.location.href = '/login'; 
+            const key = keyInput.value.trim().toUpperCase();
+            if (!key) {
+                errorMsg.textContent = 'Введите ключ';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ key })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    loginScreen.style.display = 'none';
+                    appScreen.style.display = 'flex';
+                    errorMsg.style.display = 'none';
+                } else {
+                    errorMsg.textContent = data.error || 'Ошибка входа';
+                    errorMsg.style.display = 'block';
+                }
+            })
+            .catch(() => {
+                errorMsg.textContent = 'Ошибка соединения с сервером';
+                errorMsg.style.display = 'block';
+            });
         });
 
         logoutBtn.addEventListener('click', () => {
-            localStorage.removeItem('discordUser');
-            loginScreen.style.display = 'flex';
-            appScreen.style.display = 'none';
+            fetch('/api/logout', { method: 'POST' })
+                .finally(() => {
+                    loginScreen.style.display = 'flex';
+                    appScreen.style.display = 'none';
+                    keyInput.value = '';
+                });
         });
 
         // ===== ТЕМА =====
@@ -844,4 +902,4 @@
         loadData();
     </script>
 </body>
-              </html>
+    </html>
