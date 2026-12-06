@@ -20,17 +20,6 @@
             --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
             --radius: 8px;
             --danger: #DC2626;
-            --bg-input: #FFFFFF;
-        }
-
-        [data-theme="dark"] {
-            --bg-body: #111827;
-            --bg-card: #1F2937;
-            --text-main: #F3F4F6;
-            --text-muted: #9CA3AF;
-            --border: #374151;
-            --shadow: 0 1px 3px rgba(0,0,0,0.3);
-            --bg-input: #1F2937;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -42,80 +31,8 @@
             line-height: 1.5;
             font-size: 15px;
             min-height: 100vh;
-            transition: background 0.3s, color 0.3s;
             display: flex;
             flex-direction: column;
-        }
-
-        /* ЭКРАН ВХОДА */
-        #login-screen {
-            position: fixed;
-            inset: 0;
-            background: var(--bg-body);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .login-box {
-            background: var(--bg-card);
-            padding: 40px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            max-width: 400px;
-            width: 100%;
-            border: 1px solid var(--border);
-        }
-
-        .login-box h1 { font-size: 28px; margin-bottom: 10px; }
-        .login-box p { color: var(--text-muted); margin-bottom: 30px; }
-
-        .key-input {
-            width: 100%;
-            padding: 14px 16px;
-            font-family: 'Inter', sans-serif;
-            font-size: 16px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            background: var(--bg-input);
-            color: var(--text-main);
-            margin-bottom: 16px;
-            text-align: center;
-            letter-spacing: 1px;
-        }
-        .key-input:focus { outline: none; border-color: var(--accent); }
-
-        .btn-login {
-            background: var(--accent);
-            color: white;
-            border: none;
-            padding: 14px 24px;
-            font-size: 16px;
-            font-weight: 600;
-            border-radius: 8px;
-            cursor: pointer;
-            width: 100%;
-            transition: background 0.2s;
-            font-family: 'Inter', sans-serif;
-        }
-        .btn-login:hover { background: var(--accent-hover); }
-
-        .error-msg {
-            color: var(--danger);
-            font-size: 14px;
-            margin-top: 10px;
-            display: none;
-        }
-
-        /* ОСНОВНОЙ САЙТ */
-        #app-screen {
-            display: none;
-            flex-direction: column;
-            min-height: 100vh;
         }
 
         .container { max-width: 900px; margin: 0 auto; padding: 0 24px; width: 100%; }
@@ -124,34 +41,10 @@
             background: var(--bg-card);
             border-bottom: 1px solid var(--border);
             padding: 16px 0 0 0;
-            transition: background 0.3s;
         }
 
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        .logo { font-size: 22px; font-weight: 600; letter-spacing: -0.3px; }
+        .logo { font-size: 22px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 16px; cursor: pointer; user-select: none; display: inline-block; }
         .logo span { color: var(--accent); }
-
-        .header-actions { display: flex; gap: 10px; align-items: center; }
-
-        .theme-toggle, .logout-btn {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-            font-family: 'Inter', sans-serif;
-            transition: all 0.2s;
-        }
-        .theme-toggle:hover, .logout-btn:hover { border-color: var(--accent); color: var(--accent); }
-        .logout-btn:hover { border-color: var(--danger); color: var(--danger); }
 
         .main-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); }
 
@@ -169,7 +62,7 @@
             border-bottom: 3px solid transparent;
         }
 
-        .main-tab:hover { color: var(--text-main); background: rgba(0,0,0,0.03); }
+        .main-tab:hover { color: var(--text-main); background: #F3F4F6; }
         .main-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
         .sub-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
@@ -188,7 +81,7 @@
             border-bottom: 2px solid transparent;
         }
 
-        .sub-tab:hover { color: var(--text-main); }
+        .sub-tab:hover { color: var(--text-main); background: #F3F4F6; }
         .sub-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
         .tab-content { display: none; padding: 32px 0; flex-grow: 1; }
@@ -203,7 +96,7 @@
             font-size: 16px;
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            background: var(--bg-input);
+            background: var(--bg-card);
             color: var(--text-main);
             box-shadow: var(--shadow);
             transition: border-color 0.2s;
@@ -253,11 +146,8 @@
             color: #4B5563;
         }
 
-        [data-theme="dark"] .code-source { background: #374151; color: #D1D5DB; }
         .code-source.uk { background: #FEE2E2; color: #991B1B; }
-        [data-theme="dark"] .code-source.uk { background: #7F1D1D; color: #FCA5A5; }
         .code-source.koap { background: #DBEAFE; color: #1E40AF; }
-        [data-theme="dark"] .code-source.koap { background: #1E3A8A; color: #93C5FD; }
 
         .code-desc { color: var(--text-main); font-size: 15px; font-weight: 500; }
 
@@ -267,32 +157,10 @@
             border-radius: 6px;
             border-left: 3px solid var(--accent);
             font-size: 14px;
-            color: var(--text-main);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
+            color: #374151;
         }
 
-        [data-theme="dark"] .code-penalty { background: #111827; }
-
-        .code-penalty strong { display: block; margin-bottom: 4px; }
-
-        .copy-article-btn {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 12px;
-            font-family: 'Inter', sans-serif;
-            white-space: nowrap;
-            transition: all 0.2s;
-            flex-shrink: 0;
-        }
-        .copy-article-btn:hover { border-color: var(--accent); color: var(--accent); }
-        .copy-article-btn.copied { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .code-penalty strong { color: var(--text-main); display: block; margin-bottom: 4px; }
 
         .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px; }
         .toolbar h2 { font-size: 20px; font-weight: 600; }
@@ -372,7 +240,7 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.5);
+            background: rgba(17, 24, 39, 0.5);
             display: none;
             justify-content: center;
             align-items: center;
@@ -387,25 +255,26 @@
             width: 100%;
             max-width: 480px;
             border-radius: var(--radius);
-            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
         }
 
         .modal h3 { margin-bottom: 16px; font-size: 18px; font-weight: 600; }
 
-        .modal textarea {
+        .modal textarea, .modal input[type="text"], .modal input[type="password"] {
             width: 100%;
-            height: 140px;
             padding: 12px;
             font-family: 'Inter', sans-serif;
             font-size: 14px;
             border: 1px solid var(--border);
             border-radius: 6px;
-            background: var(--bg-input);
+            background: #fff;
             color: var(--text-main);
-            resize: vertical;
             margin-bottom: 20px;
         }
-        .modal textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        
+        .modal textarea { height: 140px; resize: vertical; }
+        
+        .modal textarea:focus, .modal input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
 
         .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
 
@@ -421,7 +290,39 @@
             font-family: 'Inter', sans-serif;
             transition: background 0.2s;
         }
-        .btn-secondary:hover { background: rgba(0,0,0,0.05); }
+        .btn-secondary:hover { background: #F3F4F6; }
+
+        /* АДМИН ПАНЕЛЬ */
+        .admin-key-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #F9FAFB;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+        .admin-key-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .admin-key-item button {
+            background: transparent;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 12px;
+        }
 
         @media (max-width: 700px) {
             .toolbar { flex-direction: column; align-items: flex-start; }
@@ -430,34 +331,26 @@
             .btn-icon { flex: 1; text-align: center; }
             .main-tabs { overflow-x: auto; }
             .main-tab { padding: 12px 16px; font-size: 14px; }
-            .header-top { flex-direction: column; align-items: flex-start; gap: 10px; }
         }
     </style>
 </head>
 <body>
 
     <!-- ЭКРАН ВХОДА -->
-    <div id="login-screen">
-        <div class="login-box">
-            <h1>RP-Helper</h1>
-            <p>Введите ваш ключ доступа для входа.</p>
-            <input type="text" id="keyInput" class="key-input" placeholder="AAA-000" maxlength="7">
-            <button class="btn-login" id="loginBtn">Войти</button>
-            <div id="errorMsg" class="error-msg"></div>
+    <div id="login-screen" style="position: fixed; inset: 0; background: var(--bg-body); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1000; padding: 20px; text-align: center;">
+        <div class="modal" style="max-width: 400px;">
+            <h3>Вход в RP-Helper</h3>
+            <input type="text" id="loginKeyInput" placeholder="Введите ключ доступа" style="text-align: center; letter-spacing: 1px; font-weight: 600;">
+            <button class="btn" id="loginBtn" style="width: 100%;">Войти</button>
+            <div id="loginError" style="color: var(--danger); font-size: 14px; margin-top: 15px; display: none;"></div>
         </div>
     </div>
 
     <!-- ОСНОВНОЙ САЙТ -->
-    <div id="app-screen">
+    <div id="app-screen" style="display: none; flex-direction: column; min-height: 100vh;">
         <header>
             <div class="container">
-                <div class="header-top">
-                    <div class="logo">RP-<span>Helper</span></div>
-                    <div class="header-actions">
-                        <button class="theme-toggle" id="themeToggle">🌙 Тёмная тема</button>
-                        <button class="logout-btn" id="logoutBtn">Выйти</button>
-                    </div>
-                </div>
+                <div class="logo" id="secretLogo">RP-<span>Helper</span></div>
                 <div class="main-tabs">
                     <button class="main-tab active" data-main="codes">УК РФ & КоАП РФ</button>
                     <button class="main-tab" data-main="binders">Биндеры</button>
@@ -472,7 +365,6 @@
                     <span class="search-icon">🔍</span>
                     <input type="text" id="codeSearch" class="search-input" placeholder="Поиск статьи (номер, ключевое слово, кодекс)">
                 </div>
-                
                 <div class="code-list" id="codeList"></div>
             </section>
 
@@ -493,7 +385,7 @@
         </main>
     </div>
 
-    <!-- МОДАЛЬНОЕ ОКНО -->
+    <!-- МОДАЛКА БИНДЕРОВ -->
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal">
             <h3 id="modalTitle">Новый биндер</h3>
@@ -505,313 +397,71 @@
         </div>
     </div>
 
+    <!-- МОДАЛКА АДМИНКИ -->
+    <div class="modal-overlay" id="adminOverlay">
+        <div class="modal">
+            <h3>Админ-панель</h3>
+            <div id="adminAuthBlock">
+                <input type="password" id="adminPasswordInput" placeholder="Введите пароль">
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="adminCancelBtn">Отмена</button>
+                    <button class="btn" id="adminLoginBtn">Войти</button>
+                </div>
+            </div>
+            
+            <div id="adminPanelBlock" style="display: none;">
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">Активные ключи:</p>
+                <div class="admin-key-list" id="adminKeyList"></div>
+                
+                <button class="btn" id="generateKeyBtn" style="width: 100%; margin-bottom: 20px;">Сгенерировать новый ключ</button>
+                
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 5px;">Деактивировать ключ (сжечь):</p>
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <input type="text" id="deactivateKeyInput" placeholder="Введите ключ" style="margin-bottom: 0;">
+                    <button class="btn" id="deactivateKeyBtn" style="background: var(--danger); border-color: var(--danger);">Сжечь</button>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="adminCloseBtn">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // ===== БАЗА СТАТЕЙ (СОКРАЩЕННАЯ ВЕРСИЯ) =====
+        // ===== БАЗА СТАТЕЙ =====
         const articlesDB = [
-    // ===== УК РФ =====
-    { num: "105", source: "УК", desc: "Убийство", penalty: "Лишение свободы 6-15 лет (ч.1). При отягчающих — до пожизненного." },
-    { num: "106", source: "УК", desc: "Убийство матерью новорожденного", penalty: "Лишение свободы до 5 лет." },
-    { num: "107", source: "УК", desc: "Убийство в состоянии аффекта", penalty: "Лишение свободы до 3 лет." },
-    { num: "108", source: "УК", desc: "Убийство при превышении пределов необходимой обороны", penalty: "Лишение свободы до 2 лет." },
-    { num: "109", source: "УК", desc: "Причинение смерти по неосторожности", penalty: "Лишение свободы до 2 лет." },
-    { num: "110", source: "УК", desc: "Доведение до самоубийства", penalty: "Лишение свободы до 6 лет." },
-    { num: "111", source: "УК", desc: "Умышленное причинение тяжкого вреда здоровью", penalty: "Лишение свободы до 8 лет (ч.1)." },
-    { num: "112", source: "УК", desc: "Умышленное причинение средней тяжести вреда здоровью", penalty: "Лишение свободы до 3 лет." },
-    { num: "113", source: "УК", desc: "Причинение тяжкого вреда в состоянии аффекта", penalty: "Лишение свободы до 3 лет." },
-    { num: "114", source: "УК", desc: "Причинение тяжкого вреда при превышении обороны", penalty: "Лишение свободы до 2 лет." },
-    { num: "115", source: "УК", desc: "Умышленное причинение легкого вреда здоровью", penalty: "Штраф до 40 000 руб. или арест до 4 месяцев." },
-    { num: "116", source: "УК", desc: "Побои", penalty: "Штраф до 40 000 руб. или арест до 3 месяцев." },
-    { num: "117", source: "УК", desc: "Истязание", penalty: "Лишение свободы до 3 лет." },
-    { num: "118", source: "УК", desc: "Причинение тяжкого вреда по неосторожности", penalty: "Штраф до 80 000 руб. или ограничение свободы до 3 лет." },
-    { num: "119", source: "УК", desc: "Угроза убийством или причинением тяжкого вреда", penalty: "Лишение свободы до 2 лет." },
-    { num: "120", source: "УК", desc: "Принуждение к изъятию органов", penalty: "Лишение свободы до 4 лет." },
-    { num: "121", source: "УК", desc: "Заражение венерической болезнью", penalty: "Штраф до 200 000 руб. или арест до 6 месяцев." },
-    { num: "122", source: "УК", desc: "Заражение ВИЧ-инфекцией", penalty: "Лишение свободы до 5 лет." },
-    { num: "123", source: "УК", desc: "Незаконное проведение аборта", penalty: "Лишение свободы до 5 лет." },
-    { num: "124", source: "УК", desc: "Неоказание помощи больному", penalty: "Штраф до 80 000 руб. или арест до 4 месяцев." },
-    { num: "125", source: "УК", desc: "Оставление в опасности", penalty: "Штраф до 80 000 руб. или арест до 3 месяцев." },
-    { num: "126", source: "УК", desc: "Похищение человека", penalty: "Лишение свободы до 5 лет." },
-    { num: "127", source: "УК", desc: "Незаконное лишение свободы", penalty: "Лишение свободы до 2 лет." },
-    { num: "128", source: "УК", desc: "Незаконная госпитализация в психиатрический стационар", penalty: "Лишение свободы до 3 лет." },
-    { num: "129", source: "УК", desc: "Клевета", penalty: "Штраф до 500 000 руб." },
-    { num: "130", source: "УК", desc: "Оскорбление", penalty: "Штраф до 40 000 руб." },
-    { num: "131", source: "УК", desc: "Изнасилование", penalty: "Лишение свободы 3-6 лет." },
-    { num: "132", source: "УК", desc: "Насильственные действия сексуального характера", penalty: "Лишение свободы 3-6 лет." },
-    { num: "133", source: "УК", desc: "Понуждение к действиям сексуального характера", penalty: "Лишение свободы до 1 года." },
-    { num: "134", source: "УК", desc: "Половое сношение с лицом до 16 лет", penalty: "Лишение свободы до 4 лет." },
-    { num: "135", source: "УК", desc: "Развратные действия", penalty: "Лишение свободы до 3 лет." },
-    { num: "136", source: "УК", desc: "Нарушение равенства прав и свобод человека", penalty: "Штраф до 200 000 руб." },
-    { num: "137", source: "УК", desc: "Нарушение неприкосновенности частной жизни", penalty: "Штраф до 200 000 руб." },
-    { num: "138", source: "УК", desc: "Нарушение тайны переписки", penalty: "Штраф до 80 000 руб." },
-    { num: "139", source: "УК", desc: "Нарушение неприкосновенности жилища", penalty: "Штраф до 40 000 руб." },
-    { num: "140", source: "УК", desc: "Отказ в предоставлении информации", penalty: "Штраф до 200 000 руб." },
-    { num: "141", source: "УК", desc: "Воспрепятствование избирательным правам", penalty: "Штраф до 200 000 руб." },
-    { num: "142", source: "УК", desc: "Фальсификация избирательных документов", penalty: "Лишение свободы до 4 лет." },
-    { num: "143", source: "УК", desc: "Нарушение правил охраны труда", penalty: "Штраф до 400 000 руб." },
-    { num: "144", source: "УК", desc: "Воспрепятствование деятельности журналистов", penalty: "Штраф до 80 000 руб." },
-    { num: "145", source: "УК", desc: "Необоснованный отказ в приеме на работу", penalty: "Штраф до 200 000 руб." },
-    { num: "146", source: "УК", desc: "Нарушение авторских прав", penalty: "Лишение свободы до 2 лет." },
-    { num: "147", source: "УК", desc: "Нарушение патентных прав", penalty: "Штраф до 200 000 руб." },
-    { num: "148", source: "УК", desc: "Нарушение свободы совести", penalty: "Штраф до 300 000 руб." },
-    { num: "149", source: "УК", desc: "Воспрепятствование проведению митинга", penalty: "Штраф до 300 000 руб." },
-    { num: "150", source: "УК", desc: "Вовлечение несовершеннолетнего в преступление", penalty: "Лишение свободы до 5 лет." },
-    { num: "151", source: "УК", desc: "Вовлечение в антиобщественные действия", penalty: "Арест до 6 месяцев." },
-    { num: "152", source: "УК", desc: "Торговля несовершеннолетними", penalty: "Лишение свободы до 10 лет." },
-    { num: "153", source: "УК", desc: "Подмена ребенка", penalty: "Лишение свободы до 5 лет." },
-    { num: "154", source: "УК", desc: "Незаконное усыновление", penalty: "Штраф до 80 000 руб." },
-    { num: "155", source: "УК", desc: "Разглашение тайны усыновления", penalty: "Штраф до 80 000 руб." },
-    { num: "156", source: "УК", desc: "Неисполнение обязанностей по воспитанию", penalty: "Штраф до 100 000 руб." },
-    { num: "157", source: "УК", desc: "Уклонение от уплаты алиментов", penalty: "Исправительные работы до 1 года." },
-    { num: "158", source: "УК", desc: "Кража", penalty: "Лишение свободы до 2 лет (ч.1)." },
-    { num: "159", source: "УК", desc: "Мошенничество", penalty: "Лишение свободы до 2 лет (ч.1)." },
-    { num: "160", source: "УК", desc: "Присвоение или растрата", penalty: "Лишение свободы до 2 лет." },
-    { num: "161", source: "УК", desc: "Грабёж", penalty: "Лишение свободы до 4 лет (ч.1)." },
-    { num: "162", source: "УК", desc: "Разбой", penalty: "Лишение свободы до 8 лет (ч.1)." },
-    { num: "163", source: "УК", desc: "Вымогательство", penalty: "Лишение свободы до 4 лет (ч.1)." },
-    { num: "164", source: "УК", desc: "Хищение предметов особой ценности", penalty: "Лишение свободы до 10 лет." },
-    { num: "165", source: "УК", desc: "Причинение ущерба путем обмана", penalty: "Штраф до 80 000 руб." },
-    { num: "166", source: "УК", desc: "Угон", penalty: "Лишение свободы до 5 лет (ч.1)." },
-    { num: "167", source: "УК", desc: "Умышленное уничтожение имущества", penalty: "Лишение свободы до 2 лет (ч.1)." },
-    { num: "168", source: "УК", desc: "Уничтожение имущества по неосторожности", penalty: "Штраф до 120 000 руб." },
-    { num: "169", source: "УК", desc: "Воспрепятствование предпринимательству", penalty: "Штраф до 200 000 руб." },
-    { num: "170", source: "УК", desc: "Регистрация незаконных сделок с землей", penalty: "Штраф до 80 000 руб." },
-    { num: "171", source: "УК", desc: "Незаконное предпринимательство", penalty: "Штраф до 300 000 руб." },
-    { num: "172", source: "УК", desc: "Незаконная банковская деятельность", penalty: "Лишение свободы до 4 лет." },
-    { num: "173", source: "УК", desc: "Лжепредпринимательство", penalty: "Лишение свободы до 4 лет." },
-    { num: "174", source: "УК", desc: "Отмывание денег", penalty: "Лишение свободы до 4 лет." },
-    { num: "175", source: "УК", desc: "Сбыт имущества, добытого преступным путем", penalty: "Лишение свободы до 3 лет." },
-    { num: "176", source: "УК", desc: "Незаконное получение кредита", penalty: "Штраф до 200 000 руб." },
-    { num: "177", source: "УК", desc: "Уклонение от погашения кредита", penalty: "Штраф до 200 000 руб." },
-    { num: "178", source: "УК", desc: "Ограничение конкуренции", penalty: "Лишение свободы до 6 лет." },
-    { num: "179", source: "УК", desc: "Принуждение к сделке", penalty: "Лишение свободы до 2 лет." },
-    { num: "180", source: "УК", desc: "Незаконное использование товарного знака", penalty: "Штраф до 120 000 руб." },
-    { num: "181", source: "УК", desc: "Нарушение правил клеймения", penalty: "Штраф до 80 000 руб." },
-    { num: "182", source: "УК", desc: "Ложная реклама", penalty: "Штраф до 80 000 руб." },
-    { num: "183", source: "УК", desc: "Разглашение коммерческой тайны", penalty: "Лишение свободы до 2 лет." },
-    { num: "184", source: "УК", desc: "Подкуп в спорте", penalty: "Штраф до 200 000 руб." },
-    { num: "185", source: "УК", desc: "Злоупотребления при эмиссии ценных бумаг", penalty: "Штраф до 300 000 руб." },
-    { num: "186", source: "УК", desc: "Фальшивомонетничество", penalty: "Лишение свободы до 8 лет." },
-    { num: "187", source: "УК", desc: "Подделка банковских карт", penalty: "Лишение свободы до 6 лет." },
-    { num: "188", source: "УК", desc: "Контрабанда", penalty: "Лишение свободы до 5 лет." },
-    { num: "189", source: "УК", desc: "Незаконный экспорт технологий", penalty: "Лишение свободы до 3 лет." },
-    { num: "190", source: "УК", desc: "Невозвращение культурных ценностей", penalty: "Лишение свободы до 8 лет." },
-    { num: "191", source: "УК", desc: "Незаконный оборот драгоценных металлов", penalty: "Лишение свободы до 5 лет." },
-    { num: "192", source: "УК", desc: "Нарушение правил сдачи драгметаллов", penalty: "Штраф до 200 000 руб." },
-    { num: "193", source: "УК", desc: "Невозвращение валюты", penalty: "Лишение свободы до 3 лет." },
-    { num: "194", source: "УК", desc: "Уклонение от таможенных платежей", penalty: "Штраф до 300 000 руб." },
-    { num: "195", source: "УК", desc: "Неправомерные действия при банкротстве", penalty: "Штраф до 500 000 руб." },
-    { num: "196", source: "УК", desc: "Преднамеренное банкротство", penalty: "Штраф до 500 000 руб." },
-    { num: "197", source: "УК", desc: "Фиктивное банкротство", penalty: "Штраф до 500 000 руб." },
-    { num: "198", source: "УК", desc: "Уклонение от налогов (физлицо)", penalty: "Штраф до 300 000 руб." },
-    { num: "199", source: "УК", desc: "Уклонение от налогов (организация)", penalty: "Штраф до 500 000 руб." },
-    { num: "200", source: "УК", desc: "Обман потребителей", penalty: "Штраф до 80 000 руб." },
-    { num: "201", source: "УК", desc: "Злоупотребление полномочиями", penalty: "Лишение свободы до 4 лет." },
-    { num: "202", source: "УК", desc: "Злоупотребление нотариусом", penalty: "Лишение свободы до 3 лет." },
-    { num: "203", source: "УК", desc: "Превышение полномочий детективом", penalty: "Лишение свободы до 3 лет." },
-    { num: "204", source: "УК", desc: "Коммерческий подкуп", penalty: "Лишение свободы до 3 лет." },
-    { num: "205", source: "УК", desc: "Террористический акт", penalty: "Лишение свободы 8-15 лет." },
-    { num: "206", source: "УК", desc: "Захват заложника", penalty: "Лишение свободы 5-10 лет." },
-    { num: "207", source: "УК", desc: "Ложное сообщение о терроризме", penalty: "Лишение свободы до 3 лет." },
-    { num: "208", source: "УК", desc: "Организация незаконного вооруженного формирования", penalty: "Лишение свободы до 10 лет." },
-    { num: "209", source: "УК", desc: "Бандитизм", penalty: "Лишение свободы 10-15 лет." },
-    { num: "210", source: "УК", desc: "Организация преступного сообщества", penalty: "Лишение свободы 10-20 лет." },
-    { num: "211", source: "УК", desc: "Угон воздушного судна", penalty: "Лишение свободы 4-8 лет." },
-    { num: "212", source: "УК", desc: "Массовые беспорядки", penalty: "Лишение свободы до 8 лет." },
-    { num: "213", source: "УК", desc: "Хулиганство", penalty: "Лишение свободы до 5 лет (ч.1)." },
-    { num: "214", source: "УК", desc: "Вандализм", penalty: "Арест до 3 месяцев." },
-    { num: "215", source: "УК", desc: "Нарушение правил на объектах атомной энергетики", penalty: "Лишение свободы до 5 лет." },
-    { num: "216", source: "УК", desc: "Нарушение правил при строительных работах", penalty: "Лишение свободы до 5 лет." },
-    { num: "217", source: "УК", desc: "Нарушение правил на взрывоопасных объектах", penalty: "Лишение свободы до 5 лет." },
-    { num: "218", source: "УК", desc: "Нарушение правил учета взрывчатых веществ", penalty: "Лишение свободы до 5 лет." },
-    { num: "219", source: "УК", desc: "Нарушение пожарной безопасности", penalty: "Лишение свободы до 5 лет." },
-    { num: "220", source: "УК", desc: "Незаконное обращение с ядерными материалами", penalty: "Лишение свободы до 5 лет." },
-    { num: "221", source: "УК", desc: "Хищение ядерных материалов", penalty: "Лишение свободы до 10 лет." },
-    { num: "222", source: "УК", desc: "Незаконный оборот оружия", penalty: "Лишение свободы до 4 лет (ч.1)." },
-    { num: "223", source: "УК", desc: "Незаконное изготовление оружия", penalty: "Лишение свободы до 4 лет." },
-    { num: "224", source: "УК", desc: "Небрежное хранение оружия", penalty: "Штраф до 40 000 руб." },
-    { num: "225", source: "УК", desc: "Ненадлежащая охрана оружия", penalty: "Лишение свободы до 3 лет." },
-    { num: "226", source: "УК", desc: "Хищение оружия", penalty: "Лишение свободы до 7 лет." },
-    { num: "227", source: "УК", desc: "Пиратство", penalty: "Лишение свободы до 5 лет." },
-    { num: "228", source: "УК", desc: "Незаконный оборот наркотиков", penalty: "Лишение свободы до 3 лет (ч.1)." },
-    { num: "229", source: "УК", desc: "Хищение наркотиков", penalty: "Лишение свободы до 7 лет." },
-    { num: "230", source: "УК", desc: "Склонение к потреблению наркотиков", penalty: "Лишение свободы до 5 лет." },
-    { num: "231", source: "УК", desc: "Незаконное культивирование наркосодержащих растений", penalty: "Лишение свободы до 8 лет." },
-    { num: "232", source: "УК", desc: "Организация притонов", penalty: "Лишение свободы до 4 лет." },
-    { num: "233", source: "УК", desc: "Незаконная выдача рецептов", penalty: "Лишение свободы до 2 лет." },
-    { num: "234", source: "УК", desc: "Оборот сильнодействующих веществ", penalty: "Лишение свободы до 3 лет." },
-    { num: "235", source: "УК", desc: "Незаконная медицинская практика", penalty: "Лишение свободы до 3 лет." },
-    { num: "236", source: "УК", desc: "Нарушение санитарных правил", penalty: "Лишение свободы до 5 лет." },
-    { num: "237", source: "УК", desc: "Сокрытие опасной информации", penalty: "Лишение свободы до 2 лет." },
-    { num: "238", source: "УК", desc: "Продажа небезопасных товаров", penalty: "Лишение свободы до 2 лет." },
-    { num: "239", source: "УК", desc: "Организация объединения, посягающего на права граждан", penalty: "Лишение свободы до 3 лет." },
-    { num: "240", source: "УК", desc: "Вовлечение в проституцию", penalty: "Лишение свободы до 3 лет." },
-    { num: "241", source: "УК", desc: "Организация притонов для проституции", penalty: "Лишение свободы до 5 лет." },
-    { num: "242", source: "УК", desc: "Распространение порнографии", penalty: "Лишение свободы до 2 лет." },
-    { num: "243", source: "УК", desc: "Уничтожение памятников культуры", penalty: "Штраф до 200 000 руб." },
-    { num: "244", source: "УК", desc: "Надругательство над телами умерших", penalty: "Арест до 3 месяцев." },
-    { num: "245", source: "УК", desc: "Жестокое обращение с животными", penalty: "Штраф до 80 000 руб." },
-    { num: "246", source: "УК", desc: "Нарушение правил охраны окружающей среды", penalty: "Лишение свободы до 5 лет." },
-    { num: "247", source: "УК", desc: "Нарушение правил обращения с опасными отходами", penalty: "Лишение свободы до 5 лет." },
-    { num: "248", source: "УК", desc: "Нарушение правил с микробиологическими агентами", penalty: "Лишение свободы до 5 лет." },
-    { num: "249", source: "УК", desc: "Нарушение ветеринарных правил", penalty: "Штраф до 120 000 руб." },
-    { num: "250", source: "УК", desc: "Загрязнение вод", penalty: "Лишение свободы до 5 лет." },
-    { num: "251", source: "УК", desc: "Загрязнение атмосферы", penalty: "Лишение свободы до 5 лет." },
-    { num: "252", source: "УК", desc: "Загрязнение морской среды", penalty: "Лишение свободы до 5 лет." },
-    { num: "253", source: "УК", desc: "Нарушение законодательства о континентальном шельфе", penalty: "Лишение свободы до 5 лет." },
-    { num: "254", source: "УК", desc: "Порча земли", penalty: "Лишение свободы до 3 лет." },
-    { num: "255", source: "УК", desc: "Нарушение правил охраны недр", penalty: "Штраф до 200 000 руб." },
-    { num: "256", source: "УК", desc: "Незаконная добыча водных биоресурсов", penalty: "Лишение свободы до 2 лет." },
-    { num: "257", source: "УК", desc: "Нарушение правил охраны рыбных запасов", penalty: "Штраф до 200 000 руб." },
-    { num: "258", source: "УК", desc: "Незаконная охота", penalty: "Лишение свободы до 2 лет." },
-    { num: "259", source: "УК", desc: "Уничтожение краснокнижных животных", penalty: "Лишение свободы до 3 лет." },
-    { num: "260", source: "УК", desc: "Незаконная рубка леса", penalty: "Лишение свободы до 3 лет." },
-    { num: "261", source: "УК", desc: "Уничтожение лесных насаждений", penalty: "Лишение свободы до 3 лет." },
-    { num: "262", source: "УК", desc: "Нарушение режима охраняемых территорий", penalty: "Штраф до 200 000 руб." },
-    { num: "263", source: "УК", desc: "Нарушение правил на ж/д, морском и воздушном транспорте", penalty: "Лишение свободы до 5 лет." },
-    { num: "264", source: "УК", desc: "Нарушение ПДД", penalty: "Лишение свободы до 2 лет (ч.1)." },
-    { num: "265", source: "УК", desc: "Оставление места ДТП", penalty: "Лишение свободы до 4 лет." },
-    { num: "266", source: "УК", desc: "Недоброкачественный ремонт ТС", penalty: "Лишение свободы до 5 лет." },
-    { num: "267", source: "УК", desc: "Приведение в негодность путей сообщения", penalty: "Лишение свободы до 5 лет." },
-    { num: "268", source: "УК", desc: "Нарушение правил на трубопроводах", penalty: "Лишение свободы до 5 лет." },
-    { num: "269", source: "УК", desc: "Нарушение правил при строительстве", penalty: "Лишение свободы до 5 лет." },
-    { num: "270", source: "УК", desc: "Нарушение правил при горных работах", penalty: "Лишение свободы до 5 лет." },
-    { num: "271", source: "УК", desc: "Нарушение правил при взрывных работах", penalty: "Лишение свободы до 5 лет." },
-    { num: "272", source: "УК", desc: "Неправомерный доступ к компьютерной информации", penalty: "Лишение свободы до 2 лет." },
-    { num: "273", source: "УК", desc: "Создание вредоносных программ", penalty: "Лишение свободы до 3 лет." },
-    { num: "274", source: "УК", desc: "Нарушение правил эксплуатации ЭВМ", penalty: "Лишение свободы до 4 лет." },
-    { num: "275", source: "УК", desc: "Государственная измена", penalty: "Лишение свободы 12-20 лет." },
-    { num: "276", source: "УК", desc: "Шпионаж", penalty: "Лишение свободы 10-20 лет." },
-    { num: "277", source: "УК", desc: "Посягательство на жизнь госдеятеля", penalty: "Лишение свободы 12-20 лет." },
-    { num: "278", source: "УК", desc: "Насильственный захват власти", penalty: "Лишение свободы 12-20 лет." },
-    { num: "279", source: "УК", desc: "Вооруженный мятеж", penalty: "Лишение свободы 12-20 лет." },
-    { num: "280", source: "УК", desc: "Призывы к экстремизму", penalty: "Лишение свободы до 3 лет." },
-    { num: "281", source: "УК", desc: "Диверсия", penalty: "Лишение свободы 10-15 лет." },
-    { num: "282", source: "УК", desc: "Возбуждение ненависти", penalty: "Лишение свободы до 2 лет." },
-    { num: "283", source: "УК", desc: "Разглашение гостайны", penalty: "Лишение свободы до 4 лет." },
-    { num: "284", source: "УК", desc: "Утрата документов с гостайной", penalty: "Арест до 4 месяцев." },
-    { num: "285", source: "УК", desc: "Злоупотребление должностными полномочиями", penalty: "Лишение свободы до 4 лет." },
-    { num: "286", source: "УК", desc: "Превышение должностных полномочий", penalty: "Лишение свободы до 4 лет." },
-    { num: "287", source: "УК", desc: "Отказ в предоставлении информации", penalty: "Лишение свободы до 3 лет." },
-    { num: "288", source: "УК", desc: "Присвоение полномочий должностного лица", penalty: "Лишение свободы до 2 лет." },
-    { num: "289", source: "УК", desc: "Незаконное участие в бизнесе", penalty: "Лишение свободы до 2 лет." },
-    { num: "290", source: "УК", desc: "Получение взятки", penalty: "Лишение свободы до 5 лет." },
-    { num: "291", source: "УК", desc: "Дача взятки", penalty: "Лишение свободы до 8 лет." },
-    { num: "292", source: "УК", desc: "Служебный подлог", penalty: "Лишение свободы до 2 лет." },
-    { num: "293", source: "УК", desc: "Халатность", penalty: "Лишение свободы до 3 месяцев." },
-    { num: "294", source: "УК", desc: "Воспрепятствование правосудию", penalty: "Лишение свободы до 2 лет." },
-    { num: "295", source: "УК", desc: "Посягательство на жизнь судьи", penalty: "Лишение свободы 12-20 лет." },
-    { num: "296", source: "УК", desc: "Угроза судье", penalty: "Лишение свободы до 3 лет." },
-    { num: "297", source: "УК", desc: "Неуважение к суду", penalty: "Арест до 3 месяцев." },
-    { num: "298", source: "УК", desc: "Клевета на судью", penalty: "Лишение свободы до 2 лет." },
-    { num: "299", source: "УК", desc: "Привлечение невиновного", penalty: "Лишение свободы до 5 лет." },
-    { num: "300", source: "УК", desc: "Незаконное освобождение от ответственности", penalty: "Лишение свободы до 4 лет." },
-    { num: "301", source: "УК", desc: "Незаконное задержание", penalty: "Лишение свободы до 4 лет." },
-    { num: "302", source: "УК", desc: "Принуждение к показаниям", penalty: "Лишение свободы до 3 лет." },
-    { num: "303", source: "УК", desc: "Фальсификация доказательств", penalty: "Лишение свободы до 4 лет." },
-    { num: "304", source: "УК", desc: "Провокация взятки", penalty: "Лишение свободы до 5 лет." },
-    { num: "305", source: "УК", desc: "Неправосудный приговор", penalty: "Лишение свободы до 4 лет." },
-    { num: "306", source: "УК", desc: "Ложный донос", penalty: "Лишение свободы до 2 лет." },
-    { num: "307", source: "УК", desc: "Ложные показания", penalty: "Лишение свободы до 2 лет." },
-    { num: "308", source: "УК", desc: "Отказ от дачи показаний", penalty: "Штраф до 40 000 руб." },
-    { num: "309", source: "УК", desc: "Подкуп к даче показаний", penalty: "Лишение свободы до 3 лет." },
-    { num: "310", source: "УК", desc: "Разглашение данных расследования", penalty: "Штраф до 80 000 руб." },
-    { num: "311", source: "УК", desc: "Разглашение сведений о защите судьи", penalty: "Арест до 4 месяцев." },
-    { num: "312", source: "УК", desc: "Незаконные действия с арестованным имуществом", penalty: "Штраф до 80 000 руб." },
-    { num: "313", source: "УК", desc: "Побег из места лишения свободы", penalty: "Лишение свободы до 4 лет." },
-    { num: "314", source: "УК", desc: "Уклонение от отбывания наказания", penalty: "Лишение свободы до 2 лет." },
-    { num: "315", source: "УК", desc: "Неисполнение приговора суда", penalty: "Арест до 3 месяцев." },
-    { num: "316", source: "УК", desc: "Укрывательство преступлений", penalty: "Штраф до 80 000 руб." },
-    { num: "317", source: "УК", desc: "Посягательство на жизнь сотрудника", penalty: "Лишение свободы 12-20 лет." },
-    { num: "318", source: "УК", desc: "Применение насилия к представителю власти", penalty: "Лишение свободы до 5 лет (ч.1)." },
-    { num: "319", source: "УК", desc: "Оскорбление представителя власти", penalty: "Штраф до 40 000 руб." },
-    { num: "320", source: "УК", desc: "Разглашение сведений о защите должностного лица", penalty: "Арест до 3 месяцев." },
-    { num: "321", source: "УК", desc: "Дезорганизация работы учреждений", penalty: "Лишение свободы до 5 лет." },
-    { num: "322", source: "УК", desc: "Незаконное пересечение границы", penalty: "Лишение свободы до 2 лет." },
-    { num: "323", source: "УК", desc: "Противоправное изменение границы", penalty: "Лишение свободы до 3 лет." },
-    { num: "324", source: "УК", desc: "Сбыт официальных документов", penalty: "Штраф до 80 000 руб." },
-    { num: "325", source: "УК", desc: "Похищение документов", penalty: "Штраф до 80 000 руб." },
-    { num: "326", source: "УК", desc: "Подделка номеров ТС", penalty: "Штраф до 80 000 руб." },
-    { num: "327", source: "УК", desc: "Подделка документов", penalty: "Лишение свободы до 2 лет." },
-    { num: "328", source: "УК", desc: "Уклонение от военной службы", penalty: "Штраф до 200 000 руб." },
-    { num: "329", source: "УК", desc: "Надругательство над гербом/флагом", penalty: "Арест до 6 месяцев." },
-    { num: "330", source: "УК", desc: "Самоуправство", penalty: "Штраф до 80 000 руб." },
-    
-    // ===== КоАП РФ =====
-    { num: "12.1", source: "КоАП", desc: "Управление ТС без регистрации", penalty: "Штраф 500-800 руб." },
-    { num: "12.2", source: "КоАП", desc: "Управление ТС с неисправностями", penalty: "Штраф 500 руб." },
-    { num: "12.3", source: "КоАП", desc: "Отсутствие документов при себе", penalty: "Штраф 500 руб." },
-    { num: "12.4", source: "КоАП", desc: "Нарушение правил установки спецсигналов", penalty: "Штраф 5 000 руб." },
-    { num: "12.5", source: "КоАП", desc: "Управление ТС при запрещенных условиях", penalty: "Штраф 500 руб." },
-    { num: "12.6", source: "КоАП", desc: "Не пристегнут ремнем безопасности", penalty: "Штраф 1 000 руб." },
-    { num: "12.7", source: "КоАП", desc: "Управление ТС без прав", penalty: "Штраф 5 000-15 000 руб." },
-    { num: "12.8", source: "КоАП", desc: "Управление ТС в состоянии опьянения", penalty: "Штраф 45 000 руб. с лишением прав 1.5-2 года." },
-    { num: "12.9", source: "КоАП", desc: "Превышение скорости", penalty: "Штраф 750-7 500 руб." },
-    { num: "12.10", source: "КоАП", desc: "Нарушение правил на ж/д переезде", penalty: "Штраф 1 000 руб. или лишение прав 3-6 месяцев." },
-    { num: "12.11", source: "КоАП", desc: "Нарушение правил на автомагистрали", penalty: "Штраф 1 000-5 000 руб." },
-    { num: "12.12", source: "КоАП", desc: "Проезд на красный свет", penalty: "Штраф 1 000 руб. (ч.1). Повторно — 7 500 руб. (ч.3)." },
-    { num: "12.13", source: "КоАП", desc: "Нарушение правил проезда перекрестков", penalty: "Штраф 1 000 руб." },
-    { num: "12.14", source: "КоАП", desc: "Нарушение правил маневрирования", penalty: "Штраф 500 руб." },
-    { num: "12.15", source: "КоАП", desc: "Нарушение расположения ТС на дороге", penalty: "Штраф 2 250-7 500 руб. или лишение прав." },
-    { num: "12.16", source: "КоАП", desc: "Игнорирование знаков/разметки", penalty: "Штраф от 500 руб." },
-    { num: "12.17", source: "КоАП", desc: "Нарушение правил для крупногабаритных ТС", penalty: "Штраф 1 000-500 000 руб." },
-    { num: "12.18", source: "КоАП", desc: "Не уступил дорогу", penalty: "Штраф 1 000 руб." },
-    { num: "12.19", source: "КоАП", desc: "Нарушение правил парковки", penalty: "Штраф 500-5 000 руб." },
-    { num: "12.20", source: "КоАП", desc: "Нарушение правил света фар", penalty: "Штраф 500 руб." },
-    { num: "12.21", source: "КоАП", desc: "Нарушение правил перевозки грузов", penalty: "Штраф 500-1 000 руб." },
-    { num: "12.22", source: "КоАП", desc: "Нарушение правил перевозки пассажиров", penalty: "Штраф 500 руб." },
-    { num: "12.23", source: "КоАП", desc: "Нарушение правил перевозки людей", penalty: "Штраф 500-3 000 руб." },
-    { num: "12.24", source: "КоАП", desc: "ДТП с вредом здоровью", penalty: "Штраф 2 500-25 000 руб. или лишение прав." },
-    { num: "12.25", source: "КоАП", desc: "Невыполнение требования об остановке", penalty: "Штраф 500-800 руб." },
-    { num: "12.26", source: "КоАП", desc: "Отказ от медосвидетельствования", penalty: "Штраф 45 000 руб. с лишением прав 1.5-2 года." },
-    { num: "12.27", source: "КоАП", desc: "Оставление места ДТП", penalty: "Лишение прав 1-1.5 года или арест до 15 суток." },
-    { num: "12.28", source: "КоАП", desc: "Нарушение правил в жилых зонах", penalty: "Штраф 1 500 руб." },
-    { num: "12.29", source: "КоАП", desc: "Нарушение ПДД пешеходом", penalty: "Штраф 500-1 000 руб." },
-    { num: "12.30", source: "КоАП", desc: "Создание помех пешеходом", penalty: "Штраф 1 000 руб." },
-    { num: "12.31", source: "КоАП", desc: "Нарушение безопасности перевозок", penalty: "Штраф 1 000-100 000 руб." },
-    { num: "12.32", source: "КоАП", desc: "Нарушение техсостояния ТС", penalty: "Штраф 500-5 000 руб." },
-    { num: "12.33", source: "КоАП", desc: "Повреждение дорог", penalty: "Штраф 5 000-10 000 руб." },
-    { num: "12.34", source: "КоАП", desc: "Нарушение безопасности при ремонте дорог", penalty: "Штраф 20 000-300 000 руб." },
-    { num: "12.35", source: "КоАП", desc: "Незаконное ограничение прав на управление", penalty: "Штраф 20 000-50 000 руб." },
-    { num: "12.36", source: "КоАП", desc: "Отсутствие страховки", penalty: "Штраф 800 руб." },
-    { num: "12.37", source: "КоАП", desc: "Неисполнение обязанности по страхованию", penalty: "Штраф 800 руб." },
-    { num: "12.38", source: "КоАП", desc: "Нарушение перевозки опасных грузов", penalty: "Штраф 2 000-500 000 руб." },
-    { num: "12.39", source: "КоАП", desc: "Нарушение правил перевозки опасных грузов", penalty: "Штраф 1 000-5 000 руб." },
-    { num: "13.11", source: "КоАП", desc: "Нарушение правил обработки персональных данных", penalty: "Штраф 500-2 000 руб." },
-    { num: "19.1", source: "КоАП", desc: "Самоуправство", penalty: "Штраф 500-1 000 руб." },
-    { num: "19.3", source: "КоАП", desc: "Неповиновение сотруднику полиции", penalty: "Штраф 2 000-4 000 руб. или арест до 15 суток." },
-    { num: "19.4", source: "КоАП", desc: "Неповиновение должностному лицу", penalty: "Штраф 500-1 000 руб." },
-    { num: "19.5", source: "КоАП", desc: "Невыполнение предписания органа", penalty: "Штраф 300-500 руб." },
-    { num: "19.13", source: "КоАП", desc: "Ложный вызов спецслужб", penalty: "Штраф 1 000-1 500 руб." },
-    { num: "19.15", source: "КоАП", desc: "Проживание без документа", penalty: "Штраф 2 000-3 000 руб." },
-    { num: "20.1", source: "КоАП", desc: "Мелкое хулиганство", penalty: "Штраф 500-1 000 руб. или арест до 15 суток." },
-    { num: "20.2", source: "КоАП", desc: "Нарушение порядка организации митинга", penalty: "Штраф 10 000-20 000 руб." },
-    { num: "20.20", source: "КоАП", desc: "Распитие алкоголя в запрещенных местах", penalty: "Штраф 500-1 500 руб." },
-    { num: "20.21", source: "КоАП", desc: "Появление в общественных местах в состоянии опьянения", penalty: "Штраф 500-1 500 руб. или арест до 15 суток." },
-    { num: "20.22", source: "КоАП", desc: "Нахождение несовершеннолетних в состоянии опьянения", penalty: "Штраф на родителей 1 500-2 000 руб." },
-    { num: "20.25", source: "КоАП", desc: "Неуплата штрафа в срок", penalty: "Штраф в двойном размере или арест до 15 суток." },
-    { num: "6.8", source: "КоАП", desc: "Незаконный оборот наркотиков", penalty: "Штраф 4 000-5 000 руб. или арест до 15 суток." },
-    { num: "6.9", source: "КоАП", desc: "Потребление наркотиков без назначения врача", penalty: "Штраф 4 000-5 000 руб. или арест до 15 суток." },
-    { num: "6.10", source: "КоАП", desc: "Пропаганда наркотических средств", penalty: "Штраф 5 000-10 000 руб." },
-    { num: "6.11", source: "КоАП", desc: "Незаконное культивирование наркосодержащих растений", penalty: "Штраф 1 500-4 000 руб." },
-    { num: "7.1", source: "КоАП", desc: "Самовольное занятие земельного участка", penalty: "Штраф 500-1 000 руб." },
-    { num: "7.2", source: "КоАП", desc: "Уничтожение чужого имущества", penalty: "Штраф 300-500 руб." },
-    { num: "7.17", source: "КоАП", desc: "Уничтожение или повреждение чужого имущества", penalty: "Штраф 300-500 руб." },
-    { num: "8.2", source: "КоАП", desc: "Несоблюдение экологических требований", penalty: "Штраф 1 000-5 000 руб." },
-]; 
+            { num: "105", source: "УК", desc: "Убийство", penalty: "Лишение свободы 6-15 лет (ч.1). При отягчающих — до пожизненного." },
+            { num: "111", source: "УК", desc: "Умышленное причинение тяжкого вреда здоровью", penalty: "Лишение свободы до 8 лет (ч.1)." },
+            { num: "158", source: "УК", desc: "Кража", penalty: "Лишение свободы до 2 лет (ч.1)." },
+            { num: "159", source: "УК", desc: "Мошенничество", penalty: "Лишение свободы до 2 лет (ч.1)." },
+            { num: "161", source: "УК", desc: "Грабёж", penalty: "Лишение свободы до 4 лет (ч.1)." },
+            { num: "162", source: "УК", desc: "Разбой", penalty: "Лишение свободы до 8 лет (ч.1)." },
+            { num: "213", source: "УК", desc: "Хулиганство", penalty: "Лишение свободы до 5 лет (ч.1)." },
+            { num: "228", source: "УК", desc: "Незаконный оборот наркотиков", penalty: "Лишение свободы до 3 лет (ч.1)." },
+            { num: "264", source: "УК", desc: "Нарушение ПДД", penalty: "Лишение свободы до 2 лет (ч.1)." },
+            { num: "318", source: "УК", desc: "Применение насилия к представителю власти", penalty: "Лишение свободы до 5 лет (ч.1)." },
+            { num: "319", source: "УК", desc: "Оскорбление представителя власти", penalty: "Штраф до 40 000 руб." },
+            { num: "12.8", source: "КоАП", desc: "Управление ТС в состоянии опьянения", penalty: "Штраф 45 000 руб. с лишением прав 1.5-2 года." },
+            { num: "12.9", source: "КоАП", desc: "Превышение скорости", penalty: "Штраф 750-7 500 руб." },
+            { num: "12.12", source: "КоАП", desc: "Проезд на запрещающий сигнал светофора", penalty: "Штраф 1 000 руб. (ч.1). Повторно — 7 500 руб. (ч.3)." },
+            { num: "12.26", source: "КоАП", desc: "Отказ от медосвидетельствования", penalty: "Штраф 45 000 руб. с лишением прав 1.5-2 года." },
+            { num: "20.1", source: "КоАП", desc: "Мелкое хулиганство", penalty: "Штраф 500-1 000 руб. или арест до 15 суток." },
+            { num: "20.21", source: "КоАП", desc: "Появление в общественных местах в состоянии опьянения", penalty: "Штраф 500-1 500 руб. или арест до 15 суток." },
+            { num: "19.3", source: "КоАП", desc: "Неповиновение сотруднику полиции", penalty: "Штраф 2 000-4 000 руб. или арест до 15 суток." },
+        ];
 
         // ===== ЭЛЕМЕНТЫ =====
         const loginScreen = document.getElementById('login-screen');
         const appScreen = document.getElementById('app-screen');
-        const keyInput = document.getElementById('keyInput');
+        const loginKeyInput = document.getElementById('loginKeyInput');
         const loginBtn = document.getElementById('loginBtn');
-        const errorMsg = document.getElementById('errorMsg');
-        const logoutBtn = document.getElementById('logoutBtn');
-        
+        const loginError = document.getElementById('loginError');
+
         const mainTabs = document.querySelectorAll('.main-tab');
         const subTabs = document.querySelectorAll('.sub-tab');
         const contentCodes = document.getElementById('content-codes');
         const contentBinders = document.getElementById('content-binders');
-        
         const codeSearch = document.getElementById('codeSearch');
         const codeList = document.getElementById('codeList');
         
@@ -823,102 +473,153 @@
         const binderList = document.getElementById('binderList');
         const sectionTitle = document.getElementById('sectionTitle');
         const modalTitle = document.getElementById('modalTitle');
-        const themeToggle = document.getElementById('themeToggle');
 
-        const STORAGE_KEY = 'rp_helper_v19';
+        const secretLogo = document.getElementById('secretLogo');
+        const adminOverlay = document.getElementById('adminOverlay');
+        const adminAuthBlock = document.getElementById('adminAuthBlock');
+        const adminPanelBlock = document.getElementById('adminPanelBlock');
+        const adminPasswordInput = document.getElementById('adminPasswordInput');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminCancelBtn = document.getElementById('adminCancelBtn');
+        const adminCloseBtn = document.getElementById('adminCloseBtn');
+        const adminKeyList = document.getElementById('adminKeyList');
+        const generateKeyBtn = document.getElementById('generateKeyBtn');
+        const deactivateKeyInput = document.getElementById('deactivateKeyInput');
+        const deactivateKeyBtn = document.getElementById('deactivateKeyBtn');
+
+        // ===== КОНСТАНТЫ =====
+        const STORAGE_KEY = 'rp_helper_v21';
+        const ADMIN_PASSWORD = 'AMP-001';
+        const DEV_KEY = 'AMP-001'; 
+        const KEYS_STORAGE = 'rp_helper_keys';
+
         let currentSubTab = 'fsb';
         let editingIndex = null;
-
         let data = { fsb: [], mvd: [] };
+        let activeKeys = JSON.parse(localStorage.getItem(KEYS_STORAGE)) || [];
 
-        // ===== ЛОГИКА ВХОДА (ПРОВЕРКА КЛЮЧА ЧЕРЕЗ СЕРВЕР) =====
-        
-        // При загрузке проверяем, есть ли активная сессия
-        fetch('/api/check-auth')
-            .then(res => res.json())
-            .then(data => {
-                if (data.authenticated) {
-                    loginScreen.style.display = 'none';
-                    appScreen.style.display = 'flex';
-                } else {
-                    loginScreen.style.display = 'flex';
-                    appScreen.style.display = 'none';
-                }
-            })
-            .catch(() => {
+        // ===== ЛОГИКА ВХОДА =====
+        function checkAuth() {
+            const savedSession = localStorage.getItem('rp_session');
+            
+            // Если мастер-ключ или валидный ключ есть в сессии
+            if (savedSession === DEV_KEY || (savedSession && activeKeys.includes(savedSession))) {
+                loginScreen.style.display = 'none';
+                appScreen.style.display = 'flex';
+            } else {
                 loginScreen.style.display = 'flex';
                 appScreen.style.display = 'none';
-            });
+            }
+        }
 
         loginBtn.addEventListener('click', () => {
-            const key = keyInput.value.trim().toUpperCase();
+            const key = loginKeyInput.value.trim().toUpperCase();
+            
             if (!key) {
-                errorMsg.textContent = 'Введите ключ';
-                errorMsg.style.display = 'block';
+                loginError.textContent = 'Введите ключ';
+                loginError.style.display = 'block';
                 return;
             }
 
-            fetch('/api/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ key })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    loginScreen.style.display = 'none';
-                    appScreen.style.display = 'flex';
-                    errorMsg.style.display = 'none';
-                } else {
-                    errorMsg.textContent = data.error || 'Ошибка входа';
-                    errorMsg.style.display = 'block';
-                }
-            })
-            .catch(() => {
-                errorMsg.textContent = 'Ошибка соединения с сервером';
-                errorMsg.style.display = 'block';
-            });
-        });
-
-        logoutBtn.addEventListener('click', () => {
-            fetch('/api/logout', { method: 'POST' })
-                .finally(() => {
-                    loginScreen.style.display = 'flex';
-                    appScreen.style.display = 'none';
-                    keyInput.value = '';
-                });
-        });
-
-        // ===== ТЕМА =====
-        function applyTheme(theme) {
-            if (theme === 'dark') {
-                document.body.setAttribute('data-theme', 'dark');
-                themeToggle.textContent = '☀️ Светлая тема';
-            } else {
-                document.body.removeAttribute('data-theme');
-                themeToggle.textContent = '🌙 Тёмная тема';
+            if (key === DEV_KEY) {
+                localStorage.setItem('rp_session', DEV_KEY);
+                loginScreen.style.display = 'none';
+                appScreen.style.display = 'flex';
+                return;
             }
-        }
 
-        try {
-            const savedTheme = localStorage.getItem('theme');
-            applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
-        } catch (e) {
-            applyTheme('light');
-        }
-
-        themeToggle.addEventListener('click', () => {
-            const isDark = document.body.getAttribute('data-theme') === 'dark';
-            const newTheme = isDark ? 'light' : 'dark';
-            applyTheme(newTheme);
-            try { localStorage.setItem('theme', newTheme); } catch (e) {}
+            if (activeKeys.includes(key)) {
+                localStorage.setItem('rp_session', key);
+                loginScreen.style.display = 'none';
+                appScreen.style.display = 'flex';
+            } else {
+                loginError.textContent = 'Неверный или деактивированный ключ';
+                loginError.style.display = 'block';
+            }
         });
 
-        // ===== КОДЕКСЫ =====
+        // ===== АДМИН ПАНЕЛЬ =====
+        let clickCount = 0;
+        let clickTimer = null;
+
+        secretLogo.addEventListener('click', () => {
+            clickCount++;
+            if (clickCount === 1) {
+                clickTimer = setTimeout(() => { clickCount = 0; }, 600);
+            }
+            if (clickCount === 3) {
+                clearTimeout(clickTimer);
+                clickCount = 0;
+                adminOverlay.classList.add('active');
+                adminAuthBlock.style.display = 'block';
+                adminPanelBlock.style.display = 'none';
+                adminPasswordInput.value = '';
+                adminPasswordInput.focus();
+            }
+        });
+
+        adminCancelBtn.addEventListener('click', () => adminOverlay.classList.remove('active'));
+        adminCloseBtn.addEventListener('click', () => adminOverlay.classList.remove('active'));
+
+        adminLoginBtn.addEventListener('click', () => {
+            if (adminPasswordInput.value === ADMIN_PASSWORD) {
+                adminAuthBlock.style.display = 'none';
+                adminPanelBlock.style.display = 'block';
+                renderAdminKeys();
+            } else {
+                alert('Неверный пароль');
+            }
+        });
+
+        function renderAdminKeys() {
+            adminKeyList.innerHTML = '';
+            if (activeKeys.length === 0) {
+                adminKeyList.innerHTML = '<p style="font-size:12px; color: #999;">Нет активных ключей</p>';
+                return;
+            }
+            activeKeys.forEach(k => {
+                const div = document.createElement('div');
+                div.className = 'admin-key-item';
+                div.innerHTML = `<span>${k}</span> <button onclick="deleteKey('${k}')">Удалить</button>`;
+                adminKeyList.appendChild(div);
+            });
+        }
+
+        generateKeyBtn.addEventListener('click', () => {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const digits = '0123456789';
+            const rand = (str, len) => Array.from({length: len}, () => str[Math.floor(Math.random() * str.length)]).join('');
+            const newKey = `${rand(chars, 3)}-${rand(digits, 3)}`;
+            
+            activeKeys.push(newKey);
+            localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
+            renderAdminKeys();
+            alert(`Ключ ${newKey} создан!`);
+        });
+
+        window.deleteKey = function(key) {
+            activeKeys = activeKeys.filter(k => k !== key);
+            localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
+            renderAdminKeys();
+        }
+
+        deactivateKeyBtn.addEventListener('click', () => {
+            const key = deactivateKeyInput.value.trim().toUpperCase();
+            if (!key) return;
+
+            if (activeKeys.includes(key)) {
+                deleteKey(key);
+                alert(`Ключ ${key} деактивирован.`);
+                deactivateKeyInput.value = '';
+            } else {
+                alert('Такого активного ключа нет');
+            }
+        });
+
+        // ===== ОСТАЛЬНОЙ КОД =====
         function renderCodes(filterText = '') {
             codeList.innerHTML = '';
             const query = filterText.toLowerCase().trim();
-
             const filtered = articlesDB.filter(art => {
                 if (!query) return true;
                 return art.num.toLowerCase().includes(query) || 
@@ -954,26 +655,7 @@
 
                 const penalty = document.createElement('div');
                 penalty.className = 'code-penalty';
-                
-                const penaltyText = document.createElement('div');
-                penaltyText.innerHTML = `<strong>Наказание:</strong> ${art.penalty}`;
-                
-                const copyBtn = document.createElement('button');
-                copyBtn.className = 'copy-article-btn';
-                copyBtn.textContent = 'Копировать';
-                copyBtn.addEventListener('click', () => {
-                    const fullText = `Ст. ${art.num} ${art.source}. ${art.desc}. Наказание: ${art.penalty}`;
-                    if (navigator.clipboard && window.isSecureContext) {
-                        navigator.clipboard.writeText(fullText).then(() => {
-                            copyBtn.textContent = 'ОК';
-                            setTimeout(() => copyBtn.textContent = 'Копировать', 1500);
-                        }).catch(() => fallbackCopy(fullText, copyBtn));
-                    } else {
-                        fallbackCopy(fullText, copyBtn);
-                    }
-                });
-
-                penalty.append(penaltyText, copyBtn);
+                penalty.innerHTML = `<strong>Наказание:</strong> ${art.penalty}`;
                 
                 card.append(header, desc, penalty);
                 codeList.appendChild(card);
@@ -982,19 +664,7 @@
 
         codeSearch.addEventListener('input', (e) => renderCodes(e.target.value));
 
-        // ===== БИНДЕРЫ =====
-        function isStorageAvailable() {
-            try {
-                const test = '__test__';
-                window.localStorage.setItem(test, test);
-                window.localStorage.removeItem(test);
-                return true;
-            } catch (e) { return false; }
-        }
-        const storageOk = isStorageAvailable();
-
         function loadData() {
-            if (!storageOk) return;
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
@@ -1008,10 +678,7 @@
         }
 
         function saveData() {
-            if (!storageOk) return;
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-            } catch (e) { console.warn('Не удалось сохранить'); }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         }
 
         function renderBinders() {
@@ -1114,12 +781,10 @@
             editingIndex = null;
         }
 
-        // ===== ПЕРЕКЛЮЧЕНИЕ =====
         mainTabs.forEach(tab => {
             tab.addEventListener('click', () => {
                 mainTabs.forEach(t => t.classList.remove('active'));
                 tab.classList.add('active');
-                
                 const target = tab.dataset.main;
                 if (target === 'codes') {
                     contentCodes.classList.add('active');
@@ -1142,7 +807,6 @@
             });
         });
 
-        // ===== СОБЫТИЯ =====
         openModalBtn.addEventListener('click', openCreate);
         cancelBtn.addEventListener('click', closeModal);
         modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
@@ -1166,11 +830,13 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal();
+            if (e.key === 'Escape' && adminOverlay.classList.contains('active')) adminOverlay.classList.remove('active');
         });
 
-        // ===== СТАРТ =====
+        // Инициализация при загрузке
         renderCodes();
         loadData();
+        checkAuth();
     </script>
 </body>
-    </html>
+                        </html>
