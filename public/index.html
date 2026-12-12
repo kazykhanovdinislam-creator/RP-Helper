@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RP-Helper</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#2563EB">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -216,6 +218,11 @@
                 <div class="sub-tabs" id="binderTabs">
                     <!-- Вкладки будут генерироваться скриптом -->
                 </div>
+                <!-- ПОИСК ПО БИНДЕРАМ -->
+                <div class="search-wrapper" style="margin-top: 16px;">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="binderSearch" class="search-input" placeholder="Поиск по тексту биндера...">
+                </div>
                 <div class="toolbar">
                     <h2 id="sectionTitle">Биндеры</h2>
                     <button class="btn" id="openModalBtn">+ Создать биндер</button>
@@ -348,6 +355,15 @@
     </div>
 
     <script>
+        // ===== PWA =====
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('SW registered:', reg))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+
         // ===== СНЕЖИНКИ =====
         function createSnowfall() {
             const container = document.getElementById('snowfall');
@@ -386,7 +402,7 @@
 
         // ===== КОНСТАНТЫ =====
         const ADMIN_PASS = 'AMP-001';
-        const SESSION_KEY = 'rp_session_v9';
+        const SESSION_KEY = 'rp_session_v10';
 
         // Глобальные переменные
         let db = {
@@ -396,31 +412,35 @@
             logs: [],
             banner: null,
             binders: { 
-                fsb: [], 
-                mvd: [],
-                smp: [], // СМП (Скорая помощь)
-                opg: []  // ОПГ (Организованная преступная группировка)
+                "ФСБ": [], 
+                "МВД": [],
+                "СМП": [],
+                "ОПГ": []
             },
             notes: []
         };
 
-        let currentSubTab = 'fsb';
+        let currentSubTab = 'ФСБ';
         let editingIndex = null;
         let editingNoteIndex = null;
         let tempBanTarget = '';
+        let currentBinderFilter = '';
 
         // ===== СЕРВЕРНАЯ СИНХРОНИЗАЦИЯ =====
         async function loadData() {
             try {
                 const res = await fetch('/api/data');
                 const data = await res.json();
-                // Если в базе нет новых вкладок, добавляем их
-                if (!data.binders.smp) data.binders.smp = [];
-                if (!data.binders.opg) data.binders.opg = [];
+                
+                // Если в базе нет новых вкладок, добавляем их (для старых баз)
+                if (!data.binders["СМП"]) data.binders["СМП"] = [];
+                if (!data.binders["ОПГ"]) data.binders["ОПГ"] = [];
+                if (!data.binders["ФСБ"]) data.binders["ФСБ"] = [];
+                if (!data.binders["МВД"]) data.binders["МВД"] = [];
                 
                 db = data;
                 renderAll();
-                checkAuth();
+                checkAuth(); // Проверка сессии только после загрузки данных
             } catch (e) {
                 console.error('Ошибка загрузки данных:', e);
                 alert('Не удалось загрузить данные с сервера. Проверьте интернет.');
@@ -442,7 +462,7 @@
         function renderAll() {
             renderBanner();
             renderCodes();
-            renderBinderTabs(); // Рендерим вкладки
+            renderBinderTabs();
             renderBinders();
             renderNotes();
             renderAdminKeys();
@@ -904,23 +924,21 @@
             if (!container) return;
             container.innerHTML = '';
 
-            // Получаем список всех вкладок из базы
             const tabs = Object.keys(db.binders);
             
             tabs.forEach(tabKey => {
                 const btn = document.createElement('button');
                 btn.className = `sub-tab ${currentSubTab === tabKey ? 'active' : ''}`;
-                btn.textContent = tabKey.toUpperCase(); // Отображаем с большой буквы
+                btn.textContent = tabKey; 
                 btn.onclick = () => {
                     currentSubTab = tabKey;
-                    document.getElementById('sectionTitle').textContent = `Биндеры ${tabKey.toUpperCase()}`;
-                    renderBinderTabs(); // Перерисовываем, чтобы активная подсветилась
+                    document.getElementById('sectionTitle').textContent = `Биндеры ${tabKey}`;
+                    renderBinderTabs(); 
                     renderBinders();
                 };
                 container.appendChild(btn);
             });
 
-            // Кнопка добавления новой вкладки
             const addBtn = document.createElement('button');
             addBtn.className = 'add-tab-btn';
             addBtn.textContent = '+ Добавить вкладку';
@@ -931,7 +949,7 @@
         function addNewBinderTab() {
             const name = prompt('Введите название новой вкладки (например, ГИБДД, СМИ):');
             if (!name) return;
-            const key = name.toLowerCase().trim();
+            const key = name.trim(); // Оставляем как ввел (чтобы были русские)
             
             if (db.binders[key]) return alert('Такая вкладка уже существует!');
             
@@ -941,13 +959,21 @@
             addLog(`Создана вкладка биндеров: ${name}`);
         }
 
-        function renderBinders() {
+        function renderBinders(filterText = '') {
             const list = document.getElementById('binderList');
             if (!list) return;
             list.innerHTML = '';
-            const items = db.binders[currentSubTab] || [];
+            
+            let items = db.binders[currentSubTab] || [];
+            
+            // Фильтр по ключевым словам
+            const query = filterText.toLowerCase().trim();
+            if (query) {
+                items = items.filter(text => text.toLowerCase().includes(query));
+            }
+
             if (items.length === 0) {
-                list.innerHTML = '<p class="empty-msg">В этом разделе пока нет биндеров.</p>';
+                list.innerHTML = '<p class="empty-msg">В этом разделе пока нет биндеров (или ничего не найдено).</p>';
                 return;
             }
             items.forEach((text, index) => {
@@ -964,6 +990,11 @@
                 list.appendChild(card);
             });
         }
+
+        // Слушатель поиска по биндерам
+        document.getElementById('binderSearch').addEventListener('input', (e) => {
+            renderBinders(e.target.value);
+        });
 
         // ===== ЗАМЕТКИ =====
         function renderNotes() {
@@ -1003,19 +1034,19 @@
             if (!confirm('Удалить этот биндер?')) return;
             db.binders[currentSubTab].splice(index, 1);
             syncData();
-            renderBinders();
+            renderBinders(document.getElementById('binderSearch').value);
         }
 
         window.editBinder = function(index) {
             editingIndex = index;
-            document.getElementById('modalTitle').textContent = `Редактирование биндера (${currentSubTab.toUpperCase()})`;
+            document.getElementById('modalTitle').textContent = `Редактирование биндера (${currentSubTab})`;
             document.getElementById('binderInput').value = db.binders[currentSubTab][index];
             document.getElementById('binderModal').classList.add('active');
         }
 
         document.getElementById('openModalBtn').addEventListener('click', () => {
             editingIndex = null;
-            document.getElementById('modalTitle').textContent = `Новый биндер (${currentSubTab.toUpperCase()})`;
+            document.getElementById('modalTitle').textContent = `Новый биндер (${currentSubTab})`;
             document.getElementById('binderInput').value = '';
             document.getElementById('binderModal').classList.add('active');
         });
@@ -1027,7 +1058,7 @@
             if (editingIndex === null) db.binders[currentSubTab].push(text);
             else db.binders[currentSubTab][editingIndex] = text;
             syncData();
-            renderBinders();
+            renderBinders(document.getElementById('binderSearch').value);
             document.getElementById('binderModal').classList.remove('active');
         });
 
