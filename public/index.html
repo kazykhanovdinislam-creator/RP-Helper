@@ -383,27 +383,60 @@
 
         // ===== КОНСТАНТЫ =====
         const ADMIN_PASS = 'AMP-001';
-        const DEV_KEY = 'AMP-001'; 
-        const SESSION_KEY = 'rp_session_v7';
-        const KEYS_STORAGE = 'rp_keys_v7';
-        const BINDERS_STORAGE = 'rp_binders_v7';
-        const NOTES_STORAGE = 'rp_notes_v7';
-        const USERS_STORAGE = 'rp_users_v7';
-        const BANS_STORAGE = 'rp_bans_v7';
-        const LOGS_STORAGE = 'rp_logs_v7';
-        const BANNER_STORAGE = 'rp_banner_v7';
+        const SESSION_KEY = 'rp_session_v8';
+
+        // Глобальные переменные (будут заполнены с сервера)
+        let db = {
+            users: [],
+            keys: [],
+            bans: [],
+            logs: [],
+            banner: null,
+            binders: { fsb: [], mvd: [] },
+            notes: []
+        };
 
         let currentSubTab = 'fsb';
         let editingIndex = null;
         let editingNoteIndex = null;
-        let bindersData = JSON.parse(localStorage.getItem(BINDERS_STORAGE)) || { fsb: [], mvd: [] };
-        let notesData = JSON.parse(localStorage.getItem(NOTES_STORAGE)) || [];
-        let activeKeys = JSON.parse(localStorage.getItem(KEYS_STORAGE)) || [];
-        let usersData = JSON.parse(localStorage.getItem(USERS_STORAGE)) || [];
-        let banList = JSON.parse(localStorage.getItem(BANS_STORAGE)) || [];
-        let logsData = JSON.parse(localStorage.getItem(LOGS_STORAGE)) || [];
-        let bannerData = JSON.parse(localStorage.getItem(BANNER_STORAGE)) || null;
         let tempBanTarget = '';
+
+        // ===== СЕРВЕРНАЯ СИНХРОНИЗАЦИЯ =====
+        async function loadData() {
+            try {
+                const res = await fetch('/api/data');
+                const data = await res.json();
+                db = data;
+                renderAll();
+            } catch (e) {
+                console.error('Ошибка загрузки данных:', e);
+                alert('Не удалось загрузить данные с сервера. Проверьте интернет.');
+            }
+        }
+
+        async function syncData() {
+            try {
+                await fetch('/api/sync', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(db)
+                });
+            } catch (e) {
+                console.error('Ошибка синхронизации:', e);
+            }
+        }
+
+        function renderAll() {
+            renderBanner();
+            renderCodes();
+            renderBinders();
+            renderNotes();
+            renderAdminKeys();
+            renderAdminUsers();
+            renderBanList();
+            renderLogs();
+            checkAuth();
+        }
 
         // ===== ТЕМА =====
         function applyTheme(theme) {
@@ -425,25 +458,25 @@
         // ===== БАННЕР =====
         function renderBanner() {
             const banner = document.getElementById('global-banner');
-            if (bannerData) {
-                banner.innerHTML = `<b>${bannerData.title}</b> — ${bannerData.text}`;
+            if (db.banner) {
+                banner.innerHTML = `<b>${db.banner.title}</b> — ${db.banner.text}`;
                 banner.style.display = 'block';
-                banner.style.background = bannerData.color;
+                banner.style.background = db.banner.color;
             } else {
                 banner.style.display = 'none';
             }
         }
-        renderBanner();
 
         // ===== ЛОГИ =====
         function addLog(msg) {
             const time = new Date().toLocaleString();
-            logsData.unshift(`[${time}] ${msg}`);
-            if (logsData.length > 100) logsData.pop();
-            localStorage.setItem(LOGS_STORAGE, JSON.stringify(logsData));
+            db.logs.unshift(`[${time}] ${msg}`);
+            if (db.logs.length > 100) db.logs.pop();
+            syncData();
+            renderLogs();
         }
 
-        // ===== ЭТАП 1: РЕГИСТРАЦИЯ / ВХОД =====
+        // ===== АВТОРИЗАЦИЯ =====
         function switchAuthPane(pane) {
             if (pane === 'register') {
                 document.getElementById('pane-register').style.display = 'block';
@@ -459,95 +492,111 @@
             return regex.test(nick);
         }
 
+        function checkAuth() {
+            const savedUser = localStorage.getItem('rp_current_user');
+            if (savedUser && db.users.some(u => u.nick === savedUser)) {
+                document.getElementById('auth-screen').style.display = 'none';
+                document.getElementById('key-screen').style.display = 'none';
+                document.getElementById('app-screen').style.display = 'flex';
+            } else {
+                document.getElementById('auth-screen').style.display = 'flex';
+                document.getElementById('key-screen').style.display = 'none';
+                document.getElementById('app-screen').style.display = 'none';
+            }
+        }
+
         function handleRegister() {
             const nick = document.getElementById('regNickname').value.trim();
             const pass = document.getElementById('regPassword').value;
             if (!validateNickname(nick)) return alert('Никнейм: от 3 до 16 символов (латиница, цифры, пробел, дефис, _)');
             if (pass.length < 1) return alert('Введите пароль');
 
-            if (banList.some(b => b.name === nick)) return alert('Регистрация отклонена: этот никнейм в бане.');
-            if (usersData.some(u => u.nick === nick)) return alert('Этот никнейм уже занят.');
+            if (db.bans.some(b => b.name === nick)) return alert('Регистрация отклонена: этот никнейм в бане.');
+            if (db.users.some(u => u.nick === nick)) return alert('Этот никнейм уже занят.');
 
-            usersData.push({ nick, pass, date: new Date().toLocaleString(), key: null });
-            localStorage.setItem(USERS_STORAGE, JSON.stringify(usersData));
-            
+            db.users.push({ nick, pass, date: new Date().toLocaleString(), key: null });
+            syncData();
             addLog(`Регистрация: ${nick}`);
             alert('Аккаунт создан! Теперь введите ключ.');
             
             document.getElementById('auth-screen').style.display = 'none';
             document.getElementById('key-screen').style.display = 'flex';
+            localStorage.setItem('rp_pending_user', nick);
         }
 
         function handleLogin() {
             const nick = document.getElementById('loginNickname').value.trim();
             const pass = document.getElementById('loginPassword').value;
 
-            if (banList.some(b => b.name === nick)) {
-                const banInfo = banList.find(b => b.name === nick);
+            if (db.bans.some(b => b.name === nick)) {
+                const banInfo = db.bans.find(b => b.name === nick);
                 return alert(`Вход отклонен. Причина: ${banInfo.reason}`);
             }
 
-            const user = usersData.find(u => u.nick === nick && u.pass === pass);
+            const user = db.users.find(u => u.nick === nick && u.pass === pass);
             if (!user) return alert('Неверный никнейм или пароль.');
 
             if (user.key) {
-                completeAuth(user.key, nick);
+                completeAuth(nick);
             } else {
                 document.getElementById('auth-screen').style.display = 'none';
                 document.getElementById('key-screen').style.display = 'flex';
+                localStorage.setItem('rp_pending_user', nick);
             }
         }
 
-        // ===== ЭТАП 2: КЛЮЧ =====
         function handleKeyVerify() {
             const key = document.getElementById('keyInput').value.trim().toUpperCase();
             const errorEl = document.getElementById('keyError');
             errorEl.style.display = 'none';
 
-            if (key === DEV_KEY) {
-                completeAuth(DEV_KEY, 'Developer');
+            if (key === 'AMP-001') {
+                completeAuth('Developer');
                 return;
             }
 
-            if (activeKeys.includes(key)) {
-                const lastUser = usersData[usersData.length - 1]; 
-                if (lastUser) {
-                    lastUser.key = key;
-                    localStorage.setItem(USERS_STORAGE, JSON.stringify(usersData));
-                    addLog(`Вход по ключу: ${key} (${lastUser.nick})`);
+            if (db.keys.includes(key)) {
+                const pendingNick = localStorage.getItem('rp_pending_user');
+                if (pendingNick) {
+                    const user = db.users.find(u => u.nick === pendingNick);
+                    if (user) user.key = key;
+                    syncData();
+                    addLog(`Вход по ключу: ${key} (${pendingNick})`);
+                    completeAuth(pendingNick);
+                } else {
+                    errorEl.textContent = 'Ошибка сессии. Войдите заново.';
+                    errorEl.style.display = 'block';
                 }
-                completeAuth(key, lastUser ? lastUser.nick : 'User');
             } else {
                 errorEl.textContent = 'Неверный или уже использованный ключ';
                 errorEl.style.display = 'block';
             }
         }
 
-        // ===== ЭТАП 3: ФИНАЛ =====
-        function completeAuth(key, nick) {
-            localStorage.setItem(SESSION_KEY, key);
+        function completeAuth(nick) {
             localStorage.setItem('rp_current_user', nick);
+            localStorage.removeItem('rp_pending_user');
             
             document.getElementById('auth-screen').style.display = 'none';
             document.getElementById('key-screen').style.display = 'none';
             document.getElementById('app-screen').style.display = 'flex';
             
-            loadBinders();
-            loadNotes();
             renderCodes();
+            renderBinders();
+            renderNotes();
         }
 
         document.getElementById('logoutBtn').addEventListener('click', () => {
             if (!confirm('Вы уверены? Ваш ключ сгорит, потребуется новый.')) return;
             
-            const currentSession = localStorage.getItem(SESSION_KEY);
-            if (currentSession && currentSession !== DEV_KEY) {
-                activeKeys = activeKeys.filter(k => k !== currentSession);
-                localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
-                addLog(`Ключ ${currentSession} сгорел (выход)`);
+            const nick = localStorage.getItem('rp_current_user');
+            const user = db.users.find(u => u.nick === nick);
+            if (user && user.key) {
+                user.key = null;
+                syncData();
+                addLog(`Ключ пользователя ${nick} сгорел (выход)`);
             }
 
-            localStorage.removeItem(SESSION_KEY);
             localStorage.removeItem('rp_current_user');
             document.getElementById('app-screen').style.display = 'none';
             document.getElementById('auth-screen').style.display = 'flex';
@@ -558,20 +607,11 @@
             if (!confirm('Вы уверены? Аккаунт и данные будут удалены навсегда.')) return;
             
             const nick = localStorage.getItem('rp_current_user');
-            const currentSession = localStorage.getItem(SESSION_KEY);
-
-            usersData = usersData.filter(u => u.nick !== nick);
-            localStorage.setItem(USERS_STORAGE, JSON.stringify(usersData));
-
-            if (currentSession && currentSession !== DEV_KEY) {
-                activeKeys = activeKeys.filter(k => k !== currentSession);
-                localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
-            }
-
-            localStorage.removeItem(SESSION_KEY);
-            localStorage.removeItem('rp_current_user');
+            db.users = db.users.filter(u => u.nick !== nick);
+            syncData();
             addLog(`Аккаунт удален: ${nick}`);
             
+            localStorage.removeItem('rp_current_user');
             document.getElementById('app-screen').style.display = 'none';
             document.getElementById('auth-screen').style.display = 'flex';
             switchAuthPane('login');
@@ -632,8 +672,8 @@
                 newKey = `${rand(chars, 3)}-${rand(digits, 3)}`;
             }
             
-            activeKeys.push(newKey);
-            localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
+            db.keys.push(newKey);
+            syncData();
             renderAdminKeys();
             document.getElementById('customKeyInput').value = '';
             addLog(`Создан ключ: ${newKey}`);
@@ -641,12 +681,13 @@
 
         function renderAdminKeys() {
             const list = document.getElementById('adminKeyList');
+            if (!list) return;
             list.innerHTML = '';
-            if (activeKeys.length === 0) {
+            if (db.keys.length === 0) {
                 list.innerHTML = '<p style="font-size:13px; color: #999; text-align: center;">Нет ключей</p>';
                 return;
             }
-            activeKeys.forEach(k => {
+            db.keys.forEach(k => {
                 const div = document.createElement('div');
                 div.className = 'admin-key-item';
                 div.innerHTML = `<span>${k}</span> <button onclick="deleteKey('${k}')">Удалить</button>`;
@@ -655,21 +696,21 @@
         }
 
         window.deleteKey = function(key) {
-            activeKeys = activeKeys.filter(k => k !== key);
-            localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
+            db.keys = db.keys.filter(k => k !== key);
+            syncData();
             renderAdminKeys();
             addLog(`Удален ключ: ${key}`);
         }
 
-        // ЮЗЕРЫ
         function renderAdminUsers() {
             const list = document.getElementById('adminUserList');
+            if (!list) return;
             list.innerHTML = '';
-            if (usersData.length === 0) {
+            if (db.users.length === 0) {
                 list.innerHTML = '<p style="font-size:13px; color: #999; text-align: center;">Пользователей нет</p>';
                 return;
             }
-            usersData.forEach(u => {
+            db.users.forEach(u => {
                 const div = document.createElement('div');
                 div.className = 'admin-key-item';
                 
@@ -694,10 +735,10 @@
 
         window.resetUserAccount = function(nick) {
             if (!confirm(`Сбросить аккаунт ${nick}? Ключ будет удален, потребуется новый.`)) return;
-            const user = usersData.find(u => u.nick === nick);
+            const user = db.users.find(u => u.nick === nick);
             if (user) {
                 user.key = null;
-                localStorage.setItem(USERS_STORAGE, JSON.stringify(usersData));
+                syncData();
                 renderAdminUsers();
                 addLog(`Сброшен аккаунт: ${nick}`);
             }
@@ -705,13 +746,12 @@
 
         window.deleteUserAdmin = function(nick) {
             if (!confirm(`Удалить аккаунт ${nick} навсегда?`)) return;
-            usersData = usersData.filter(u => u.nick !== nick);
-            localStorage.setItem(USERS_STORAGE, JSON.stringify(usersData));
+            db.users = db.users.filter(u => u.nick !== nick);
+            syncData();
             renderAdminUsers();
             addLog(`Удален аккаунт: ${nick}`);
         }
 
-        // БАНЫ
         window.openBanReasonModal = function(nick) {
             tempBanTarget = nick;
             document.getElementById('banTargetName').textContent = `Забанить пользователя: ${nick}`;
@@ -723,9 +763,9 @@
             const reason = document.getElementById('banReasonInput').value.trim();
             if (!reason) return alert('Укажите причину бана');
             
-            if (!banList.some(b => b.name === tempBanTarget)) {
-                banList.push({ name: tempBanTarget, reason: reason });
-                localStorage.setItem(BANS_STORAGE, JSON.stringify(banList));
+            if (!db.bans.some(b => b.name === tempBanTarget)) {
+                db.bans.push({ name: tempBanTarget, reason: reason });
+                syncData();
                 renderBanList();
                 renderAdminUsers();
                 addLog(`Забанен: ${tempBanTarget}. Причина: ${reason}`);
@@ -737,9 +777,9 @@
         function addBan() {
             const val = document.getElementById('banInput').value.trim();
             if (!val) return;
-            if (!banList.some(b => b.name === val)) {
-                banList.push({ name: val, reason: 'Вручную из админки' });
-                localStorage.setItem(BANS_STORAGE, JSON.stringify(banList));
+            if (!db.bans.some(b => b.name === val)) {
+                db.bans.push({ name: val, reason: 'Вручную из админки' });
+                syncData();
                 renderBanList();
                 renderAdminUsers();
                 addLog(`Добавлен в бан вручную: ${val}`);
@@ -748,12 +788,13 @@
 
         function renderBanList() {
             const list = document.getElementById('banList');
+            if (!list) return;
             list.innerHTML = '';
-            if (banList.length === 0) {
+            if (db.bans.length === 0) {
                 list.innerHTML = '<p style="font-size:13px; color: #999; text-align: center;">Список пуст</p>';
                 return;
             }
-            banList.forEach(b => {
+            db.bans.forEach(b => {
                 const div = document.createElement('div');
                 div.className = 'admin-key-item';
                 div.innerHTML = `
@@ -768,42 +809,41 @@
         }
 
         window.removeBan = function(val) {
-            banList = banList.filter(b => b.name !== val);
-            localStorage.setItem(BANS_STORAGE, JSON.stringify(banList));
+            db.bans = db.bans.filter(b => b.name !== val);
+            syncData();
             renderBanList();
             renderAdminUsers();
             addLog(`Разбанен: ${val}`);
         }
 
-        // ОБЪЯВЛЕНИЕ
         function saveBanner() {
             const title = document.getElementById('bannerTitle').value.trim();
             const text = document.getElementById('bannerText').value.trim();
             const color = document.getElementById('bannerColor').value;
             if (!title || !text) return alert('Заполните заголовок и текст');
             
-            bannerData = { title, text, color };
-            localStorage.setItem(BANNER_STORAGE, JSON.stringify(bannerData));
+            db.banner = { title, text, color };
+            syncData();
             renderBanner();
             addLog('Обновлен баннер');
         }
 
         function clearBanner() {
-            bannerData = null;
-            localStorage.removeItem(BANNER_STORAGE);
+            db.banner = null;
+            syncData();
             renderBanner();
             addLog('Баннер убран');
         }
 
-        // ЛОГИ
         function renderLogs() {
             const list = document.getElementById('logList');
+            if (!list) return;
             list.innerHTML = '';
-            if (logsData.length === 0) {
+            if (db.logs.length === 0) {
                 list.innerHTML = '<p style="font-size:13px; color: #999; text-align: center;">Пусто</p>';
                 return;
             }
-            logsData.forEach(log => {
+            db.logs.forEach(log => {
                 const div = document.createElement('div');
                 div.textContent = log;
                 list.appendChild(div);
@@ -811,14 +851,15 @@
         }
 
         function clearLogs() {
-            logsData = [];
-            localStorage.setItem(LOGS_STORAGE, JSON.stringify(logsData));
+            db.logs = [];
+            syncData();
             renderLogs();
         }
 
         // ===== РЕНДЕР СТАТЕЙ =====
         function renderCodes(filterText = '') {
             const list = document.getElementById('codeList');
+            if (!list) return;
             list.innerHTML = '';
             const query = filterText.toLowerCase().trim();
             const filtered = articlesDB.filter(art => {
@@ -844,14 +885,11 @@
         document.getElementById('codeSearch').addEventListener('input', (e) => renderCodes(e.target.value));
 
         // ===== БИНДЕРЫ =====
-        function loadBinders() {
-            renderBinders();
-        }
-
         function renderBinders() {
             const list = document.getElementById('binderList');
+            if (!list) return;
             list.innerHTML = '';
-            const items = bindersData[currentSubTab] || [];
+            const items = db.binders[currentSubTab] || [];
             if (items.length === 0) {
                 list.innerHTML = '<p class="empty-msg">В этом разделе пока нет биндеров.</p>';
                 return;
@@ -872,18 +910,15 @@
         }
 
         // ===== ЗАМЕТКИ =====
-        function loadNotes() {
-            renderNotes();
-        }
-
         function renderNotes() {
             const list = document.getElementById('noteList');
+            if (!list) return;
             list.innerHTML = '';
-            if (notesData.length === 0) {
+            if (db.notes.length === 0) {
                 list.innerHTML = '<p class="empty-msg">Заметок пока нет.</p>';
                 return;
             }
-            notesData.forEach((note, index) => {
+            db.notes.forEach((note, index) => {
                 const card = document.createElement('div');
                 card.className = 'binder-card';
                 card.innerHTML = `
@@ -910,15 +945,15 @@
 
         window.deleteBinder = function(index) {
             if (!confirm('Удалить этот биндер?')) return;
-            bindersData[currentSubTab].splice(index, 1);
-            localStorage.setItem(BINDERS_STORAGE, JSON.stringify(bindersData));
+            db.binders[currentSubTab].splice(index, 1);
+            syncData();
             renderBinders();
         }
 
         window.editBinder = function(index) {
             editingIndex = index;
             document.getElementById('modalTitle').textContent = `Редактирование биндера (${currentSubTab === 'fsb' ? 'ФСБ' : 'МВД'})`;
-            document.getElementById('binderInput').value = bindersData[currentSubTab][index];
+            document.getElementById('binderInput').value = db.binders[currentSubTab][index];
             document.getElementById('binderModal').classList.add('active');
         }
 
@@ -932,10 +967,10 @@
         document.getElementById('saveBinderBtn').addEventListener('click', () => {
             const text = document.getElementById('binderInput').value.trim();
             if (!text) return alert('Введите текст');
-            if (!bindersData[currentSubTab]) bindersData[currentSubTab] = [];
-            if (editingIndex === null) bindersData[currentSubTab].push(text);
-            else bindersData[currentSubTab][editingIndex] = text;
-            localStorage.setItem(BINDERS_STORAGE, JSON.stringify(bindersData));
+            if (!db.binders[currentSubTab]) db.binders[currentSubTab] = [];
+            if (editingIndex === null) db.binders[currentSubTab].push(text);
+            else db.binders[currentSubTab][editingIndex] = text;
+            syncData();
             renderBinders();
             document.getElementById('binderModal').classList.remove('active');
         });
@@ -965,15 +1000,15 @@
         window.editNote = function(index) {
             editingNoteIndex = index;
             document.getElementById('noteModalTitle').textContent = 'Редактирование заметки';
-            document.getElementById('noteTitleInput').value = notesData[index].title || '';
-            document.getElementById('noteEditor').innerHTML = notesData[index].content;
+            document.getElementById('noteTitleInput').value = db.notes[index].title || '';
+            document.getElementById('noteEditor').innerHTML = db.notes[index].content;
             document.getElementById('noteModal').classList.add('active');
         };
 
         window.deleteNote = function(index) {
             if (!confirm('Удалить эту заметку?')) return;
-            notesData.splice(index, 1);
-            localStorage.setItem(NOTES_STORAGE, JSON.stringify(notesData));
+            db.notes.splice(index, 1);
+            syncData();
             renderNotes();
         };
 
@@ -981,9 +1016,9 @@
             const title = document.getElementById('noteTitleInput').value.trim();
             const content = document.getElementById('noteEditor').innerHTML.trim();
             if (!content) return alert('Введите текст');
-            if (editingNoteIndex === null) notesData.push({ title, content });
-            else notesData[editingNoteIndex] = { title, content };
-            localStorage.setItem(NOTES_STORAGE, JSON.stringify(notesData));
+            if (editingNoteIndex === null) db.notes.push({ title, content });
+            else db.notes[editingNoteIndex] = { title, content };
+            syncData();
             renderNotes();
             document.getElementById('noteModal').classList.remove('active');
         });
@@ -1010,12 +1045,8 @@
 
         // ИНИЦИАЛИЗАЦИЯ
         document.addEventListener('DOMContentLoaded', () => {
-            renderCodes();
-            const savedSession = localStorage.getItem(SESSION_KEY);
-            if (savedSession) {
-                completeAuth(savedSession, localStorage.getItem('rp_current_user') || 'User');
-            }
+            loadData();
         });
     </script>
 </body>
-    </html>
+                    </html>
