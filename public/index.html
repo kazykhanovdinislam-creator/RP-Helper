@@ -38,6 +38,7 @@
         .btn-nav { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
         .btn-nav:hover { border-color: var(--accent); color: var(--accent); background: rgba(37,99,235,0.05); }
         .btn-nav.logout:hover { border-color: var(--danger); color: var(--danger); background: rgba(220,38,38,0.05); }
+        .btn-nav.delete-acc:hover { border-color: var(--danger); color: var(--danger); background: rgba(220,38,38,0.05); }
 
         .main-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); overflow-x: auto; }
         .main-tab { background: transparent; border: none; padding: 14px 28px; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 10px 10px 0 0; transition: all 0.2s; border-bottom: 3px solid transparent; white-space: nowrap; }
@@ -75,30 +76,26 @@
         [data-theme="dark"] .code-penalty { background: #0F172A; }
         .code-penalty strong { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; }
 
-        .auth-box { max-width: 420px; margin: 40px auto; background: var(--bg-card); padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); }
+        /* ИСПРАВЛЕНИЕ ЭКРАНА АВТОРИЗАЦИИ */
+        .auth-wrapper { flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .auth-box { width: 100%; max-width: 420px; background: var(--bg-card); padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); }
         .auth-box h2 { text-align: center; margin-bottom: 28px; font-size: 26px; font-weight: 800; }
         .auth-box input { width: 100%; padding: 16px; margin-bottom: 16px; border: 2px solid var(--border); border-radius: 10px; background: var(--input-bg); color: var(--text-main); font-size: 16px; transition: border-color 0.2s; }
         .auth-box input:focus { outline: none; border-color: var(--accent); }
         .auth-box .btn { width: 100%; padding: 16px; font-size: 16px; justify-content: center; }
         .auth-links { text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
         .auth-links a { color: var(--accent); cursor: pointer; text-decoration: underline; font-weight: 600; }
-        
-        .step-container { position: relative; overflow: hidden; min-height: 400px; }
-        .step-pane { position: absolute; inset: 0; opacity: 0; transform: translateX(50px); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; display: flex; flex-direction: column; justify-content: center; }
-        .step-pane.active { opacity: 1; transform: translateX(0); pointer-events: auto; }
-        .step-pane.prev { transform: translateX(-50px); opacity: 0; }
 
         #global-banner { display: none; background: var(--accent); color: #fff; text-align: center; padding: 12px; font-weight: 600; font-size: 15px; position: relative; z-index: 100; }
 
-        .admin-key-list { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; margin-bottom: 24px; padding: 12px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; }
+        .admin-key-list { display: flex; flex-direction: column; gap: 8px; max-height: 400px; overflow-y: auto; margin-bottom: 24px; padding: 12px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; }
         .admin-key-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; font-family: 'Courier New', monospace; font-size: 15px; font-weight: 600; letter-spacing: 1px; flex-wrap: wrap; gap: 10px; }
         .admin-key-item button { background: transparent; border: none; color: var(--danger); cursor: pointer; font-size: 13px; font-weight: 700; }
         
-        /* СТИЛИ ДЛЯ ЮЗЕРОВ */
         .user-info { display: flex; flex-direction: column; gap: 4px; font-family: 'Inter', sans-serif; font-size: 14px; letter-spacing: normal; }
         .user-info span { color: var(--text-main); }
         .user-info small { color: var(--text-muted); font-size: 12px; }
-        .user-actions { display: flex; gap: 8px; }
+        .user-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
         .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; }
         .toolbar h2 { font-size: 24px; font-weight: 800; }
@@ -138,11 +135,11 @@
         @media (max-width: 700px) {
             .toolbar { flex-direction: column; align-items: flex-start; }
             .binder-card { flex-direction: column; }
-            .card-actions { width: 100%; justify-content: stretch; }
+            .card-actions { width: 100%; justify-content: stretch; flex-wrap: wrap; }
             .btn-icon { flex: 1; justify-content: center; }
             .main-tab { padding: 10px 16px; font-size: 14px; }
             .header-top { flex-direction: column; align-items: flex-start; gap: 12px; }
-            .header-actions { width: 100%; justify-content: space-between; }
+            .header-actions { width: 100%; justify-content: space-between; flex-wrap: wrap; }
             .auth-box { padding: 24px; }
         }
     </style>
@@ -153,34 +150,38 @@
     <div id="global-banner"></div>
 
     <!-- ШАГ 1: РЕГИСТРАЦИЯ / ВХОД -->
-    <div id="auth-screen" style="position: fixed; inset: 0; background: var(--bg-body); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2000; padding: 20px;">
-        <div class="auth-box step-container" id="auth-container">
-            <div id="pane-register" class="step-pane active">
-                <h2>Регистрация</h2>
-                <input type="text" id="regNickname" placeholder="Введите Никнейм" maxlength="16">
-                <input type="password" id="regPassword" placeholder="Введите Пароль">
-                <button class="btn" onclick="handleRegister()">Создать аккаунт</button>
-                <div class="auth-links">Уже есть аккаунт? <a onclick="switchAuthPane('login')">Войти</a></div>
-            </div>
-            <div id="pane-login" class="step-pane">
-                <h2>Вход</h2>
-                <input type="text" id="loginNickname" placeholder="Ваш Никнейм">
-                <input type="password" id="loginPassword" placeholder="Ваш Пароль">
-                <button class="btn" onclick="handleLogin()">Войти в систему</button>
-                <div class="auth-links">Нет аккаунта? <a onclick="switchAuthPane('register')">Регистрация</a></div>
+    <div id="auth-screen" style="display: flex; flex-direction: column; min-height: 100vh;">
+        <div class="auth-wrapper">
+            <div class="auth-box">
+                <div id="pane-register">
+                    <h2>Регистрация</h2>
+                    <input type="text" id="regNickname" placeholder="Введите Никнейм" maxlength="16">
+                    <input type="password" id="regPassword" placeholder="Введите Пароль">
+                    <button class="btn" onclick="handleRegister()">Создать аккаунт</button>
+                    <div class="auth-links">Уже есть аккаунт? <a onclick="switchAuthPane('login')">Войти</a></div>
+                </div>
+                <div id="pane-login" style="display: none;">
+                    <h2>Вход</h2>
+                    <input type="text" id="loginNickname" placeholder="Ваш Никнейм">
+                    <input type="password" id="loginPassword" placeholder="Ваш Пароль">
+                    <button class="btn" onclick="handleLogin()">Войти в систему</button>
+                    <div class="auth-links">Нет аккаунта? <a onclick="switchAuthPane('register')">Регистрация</a></div>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- ШАГ 2: КЛЮЧ / QR -->
-    <div id="key-screen" style="position: fixed; inset: 0; background: var(--bg-body); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 2000; padding: 20px;">
-        <div class="auth-box">
-            <h2>Ключ доступа</h2>
-            <p style="text-align: center; color: var(--text-muted); margin-bottom: 20px;">Введите ключ или отсканируйте QR</p>
-            <input type="text" id="keyInput" placeholder="AAA-000" style="text-align: center; letter-spacing: 4px; font-weight: 800; font-size: 20px;">
-            <button class="btn" onclick="handleKeyVerify()">Активировать</button>
-            <button class="btn-secondary" onclick="document.getElementById('qrModal').classList.add('active')" style="width: 100%; margin-top: 12px; justify-content: center;">Войти по QR</button>
-            <div id="keyError" style="color: var(--danger); text-align: center; margin-top: 16px; font-weight: 600; display: none;"></div>
+    <div id="key-screen" style="display: none; flex-direction: column; min-height: 100vh;">
+        <div class="auth-wrapper">
+            <div class="auth-box">
+                <h2>Ключ доступа</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 20px;">Введите ключ или отсканируйте QR</p>
+                <input type="text" id="keyInput" placeholder="AAA-000" style="text-align: center; letter-spacing: 4px; font-weight: 800; font-size: 20px;">
+                <button class="btn" onclick="handleKeyVerify()">Активировать</button>
+                <button class="btn-secondary" onclick="document.getElementById('qrModal').classList.add('active')" style="width: 100%; margin-top: 12px; justify-content: center;">Войти по QR</button>
+                <div id="keyError" style="color: var(--danger); text-align: center; margin-top: 16px; font-weight: 600; display: none;"></div>
+            </div>
         </div>
     </div>
 
@@ -209,6 +210,7 @@
                     <div class="header-actions">
                         <button class="btn-nav" id="themeToggle">🌙 Тема</button>
                         <button class="btn-nav logout" id="logoutBtn">Выйти</button>
+                        <button class="btn-nav delete-acc" id="deleteAccBtn">Удалить аккаунт</button>
                     </div>
                 </div>
                 <div class="main-tabs">
@@ -406,14 +408,14 @@
         // ===== КОНСТАНТЫ =====
         const ADMIN_PASS = 'AMP-001';
         const DEV_KEY = 'AMP-001'; 
-        const SESSION_KEY = 'rp_session_v5';
-        const KEYS_STORAGE = 'rp_keys_v5';
-        const BINDERS_STORAGE = 'rp_binders_v5';
-        const NOTES_STORAGE = 'rp_notes_v5';
-        const USERS_STORAGE = 'rp_users_v5';
-        const BANS_STORAGE = 'rp_bans_v5';
-        const LOGS_STORAGE = 'rp_logs_v5';
-        const BANNER_STORAGE = 'rp_banner_v5';
+        const SESSION_KEY = 'rp_session_v6';
+        const KEYS_STORAGE = 'rp_keys_v6';
+        const BINDERS_STORAGE = 'rp_binders_v6';
+        const NOTES_STORAGE = 'rp_notes_v6';
+        const USERS_STORAGE = 'rp_users_v6';
+        const BANS_STORAGE = 'rp_bans_v6';
+        const LOGS_STORAGE = 'rp_logs_v6';
+        const BANNER_STORAGE = 'rp_banner_v6';
 
         let currentSubTab = 'fsb';
         let editingIndex = null;
@@ -469,13 +471,12 @@
 
         // ===== ЭТАП 1: РЕГИСТРАЦИЯ / ВХОД =====
         function switchAuthPane(pane) {
-            document.querySelectorAll('.step-pane').forEach(p => p.classList.remove('active', 'prev'));
             if (pane === 'register') {
-                document.getElementById('pane-register').classList.add('active');
-                document.getElementById('pane-login').classList.add('prev');
+                document.getElementById('pane-register').style.display = 'block';
+                document.getElementById('pane-login').style.display = 'none';
             } else {
-                document.getElementById('pane-login').classList.add('active');
-                document.getElementById('pane-register').classList.add('prev');
+                document.getElementById('pane-login').style.display = 'block';
+                document.getElementById('pane-register').style.display = 'none';
             }
         }
 
@@ -622,6 +623,32 @@
             switchAuthPane('login');
         });
 
+        // УДАЛЕНИЕ АККАУНТА (Юзер)
+        document.getElementById('deleteAccBtn').addEventListener('click', () => {
+            if (!confirm('Вы уверены? Аккаунт и данные будут удалены навсегда.')) return;
+            
+            const nick = localStorage.getItem('rp_current_user');
+            const currentSession = localStorage.getItem(SESSION_KEY);
+
+            // Удаляем юзера
+            usersData = usersData.filter(u => u.nick !== nick);
+            localStorage.setItem(USERS_STORAGE, JSON.stringify(usersData));
+
+            // Сжигаем ключ
+            if (currentSession && currentSession !== DEV_KEY) {
+                activeKeys = activeKeys.filter(k => k !== currentSession);
+                localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
+            }
+
+            localStorage.removeItem(SESSION_KEY);
+            localStorage.removeItem('rp_current_user');
+            addLog(`Аккаунт удален: ${nick}`);
+            
+            document.getElementById('app-screen').style.display = 'none';
+            document.getElementById('auth-screen').style.display = 'flex';
+            switchAuthPane('login');
+        });
+
         // ===== АДМИНКА =====
         let clickCount = 0;
         let clickTimer = null;
@@ -729,11 +756,34 @@
                         <small>Регистрация: ${u.date}</small>
                     </div>
                     <div class="user-actions">
+                        <button onclick="resetUserAccount('${u.nick}')" style="color:var(--accent);">Сбросить аккаунт</button>
                         <button onclick="openBanReasonModal('${u.nick}')" style="color:var(--danger);">Забанить</button>
+                        <button onclick="deleteUserAdmin('${u.nick}')" style="color:var(--danger);">Удалить</button>
                     </div>
                 `;
                 list.appendChild(div);
             });
+        }
+
+        // Сброс аккаунта (удаляет ключ, оставляет ник/пароль)
+        window.resetUserAccount = function(nick) {
+            if (!confirm(`Сбросить аккаунт ${nick}? Ключ будет удален, потребуется новый.`)) return;
+            const user = usersData.find(u => u.nick === nick);
+            if (user) {
+                user.key = null;
+                localStorage.setItem(USERS_STORAGE, JSON.stringify(usersData));
+                renderAdminUsers();
+                addLog(`Сброшен аккаунт: ${nick}`);
+            }
+        }
+
+        // Удаление аккаунта из админки
+        window.deleteUserAdmin = function(nick) {
+            if (!confirm(`Удалить аккаунт ${nick} навсегда?`)) return;
+            usersData = usersData.filter(u => u.nick !== nick);
+            localStorage.setItem(USERS_STORAGE, JSON.stringify(usersData));
+            renderAdminUsers();
+            addLog(`Удален аккаунт: ${nick}`);
         }
 
         // БАНЫ
@@ -1043,4 +1093,4 @@
         });
     </script>
 </body>
-</html>
+    </html> 
