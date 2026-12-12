@@ -76,7 +76,6 @@
         [data-theme="dark"] .code-penalty { background: #0F172A; }
         .code-penalty strong { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; }
 
-        /* ИСПРАВЛЕНИЕ ЭКРАНА АВТОРИЗАЦИИ */
         .auth-wrapper { flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: 20px; }
         .auth-box { width: 100%; max-width: 420px; background: var(--bg-card); padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); }
         .auth-box h2 { text-align: center; margin-bottom: 28px; font-size: 26px; font-weight: 800; }
@@ -123,10 +122,6 @@
         .btn-secondary { background: transparent; color: var(--text-main); border: 2px solid var(--border); padding: 14px 28px; cursor: pointer; border-radius: var(--radius); font-size: 16px; font-weight: 700; transition: all 0.2s; }
         .btn-secondary:hover { background: var(--border); }
 
-        .qr-container { text-align: center; margin-bottom: 20px; }
-        .qr-container canvas { border: 4px solid var(--border); border-radius: 12px; max-width: 100%; height: auto; }
-        .qr-code-text { font-family: 'Courier New', monospace; font-size: 24px; font-weight: 800; letter-spacing: 4px; margin-top: 12px; color: var(--accent); }
-
         .toolbar-editor { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
         .toolbar-editor button { background: var(--input-bg); border: 1px solid var(--border); color: var(--text-main); width: 40px; height: 40px; border-radius: 8px; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
         .toolbar-editor button:hover { background: var(--border); }
@@ -171,32 +166,15 @@
         </div>
     </div>
 
-    <!-- ШАГ 2: КЛЮЧ / QR -->
+    <!-- ШАГ 2: КЛЮЧ -->
     <div id="key-screen" style="display: none; flex-direction: column; min-height: 100vh;">
         <div class="auth-wrapper">
             <div class="auth-box">
                 <h2>Ключ доступа</h2>
-                <p style="text-align: center; color: var(--text-muted); margin-bottom: 20px;">Введите ключ или отсканируйте QR</p>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 20px;">Введите ключ для активации</p>
                 <input type="text" id="keyInput" placeholder="AAA-000" style="text-align: center; letter-spacing: 4px; font-weight: 800; font-size: 20px;">
                 <button class="btn" onclick="handleKeyVerify()">Активировать</button>
-                <button class="btn-secondary" onclick="document.getElementById('qrModal').classList.add('active')" style="width: 100%; margin-top: 12px; justify-content: center;">Войти по QR</button>
                 <div id="keyError" style="color: var(--danger); text-align: center; margin-top: 16px; font-weight: 600; display: none;"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- МОДАЛКА QR ВХОДА -->
-    <div class="modal-overlay" id="qrModal">
-        <div class="modal" style="text-align: center;">
-            <h3>Вход по QR</h3>
-            <div class="qr-container" id="qrContainer">
-                <p style="color: var(--text-muted);">Ожидание сканирования...</p>
-            </div>
-            <p style="color: var(--text-muted); margin-bottom: 20px;">Введите 3-значный код с картинки</p>
-            <input type="text" id="qrCodeInput" placeholder="000" maxlength="3" style="text-align: center; font-size: 24px; letter-spacing: 8px; width: 150px; margin: 0 auto 20px;">
-            <div class="modal-actions">
-                <button class="btn-secondary" onclick="document.getElementById('qrModal').classList.remove('active')">Отмена</button>
-                <button class="btn" onclick="handleQRLogin()">Войти</button>
             </div>
         </div>
     </div>
@@ -317,7 +295,6 @@
                         <button class="btn" onclick="generateKey(false)">Случайный</button>
                     </div>
                     <div class="admin-key-list" id="adminKeyList"></div>
-                    <button class="btn" onclick="showQRForSelected()" style="width: 100%; margin-bottom: 16px; background: #10B981;">Показать QR для ключа</button>
                 </div>
 
                 <div id="admin-tab-users" style="display: none;">
@@ -367,7 +344,6 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
     <script>
         // ===== СНЕЖИНКИ =====
         function createSnowfall() {
@@ -408,14 +384,14 @@
         // ===== КОНСТАНТЫ =====
         const ADMIN_PASS = 'AMP-001';
         const DEV_KEY = 'AMP-001'; 
-        const SESSION_KEY = 'rp_session_v6';
-        const KEYS_STORAGE = 'rp_keys_v6';
-        const BINDERS_STORAGE = 'rp_binders_v6';
-        const NOTES_STORAGE = 'rp_notes_v6';
-        const USERS_STORAGE = 'rp_users_v6';
-        const BANS_STORAGE = 'rp_bans_v6';
-        const LOGS_STORAGE = 'rp_logs_v6';
-        const BANNER_STORAGE = 'rp_banner_v6';
+        const SESSION_KEY = 'rp_session_v7';
+        const KEYS_STORAGE = 'rp_keys_v7';
+        const BINDERS_STORAGE = 'rp_binders_v7';
+        const NOTES_STORAGE = 'rp_notes_v7';
+        const USERS_STORAGE = 'rp_users_v7';
+        const BANS_STORAGE = 'rp_bans_v7';
+        const LOGS_STORAGE = 'rp_logs_v7';
+        const BANNER_STORAGE = 'rp_banner_v7';
 
         let currentSubTab = 'fsb';
         let editingIndex = null;
@@ -427,8 +403,6 @@
         let banList = JSON.parse(localStorage.getItem(BANS_STORAGE)) || [];
         let logsData = JSON.parse(localStorage.getItem(LOGS_STORAGE)) || [];
         let bannerData = JSON.parse(localStorage.getItem(BANNER_STORAGE)) || null;
-        let currentQRCode = '';
-        let currentKeyForQR = '';
         let tempBanTarget = '';
 
         // ===== ТЕМА =====
@@ -524,7 +498,7 @@
             }
         }
 
-        // ===== ЭТАП 2: КЛЮЧ / QR =====
+        // ===== ЭТАП 2: КЛЮЧ =====
         function handleKeyVerify() {
             const key = document.getElementById('keyInput').value.trim().toUpperCase();
             const errorEl = document.getElementById('keyError');
@@ -546,49 +520,6 @@
             } else {
                 errorEl.textContent = 'Неверный или уже использованный ключ';
                 errorEl.style.display = 'block';
-            }
-        }
-
-        function showQRForSelected() {
-            if (!currentKeyForQR) return alert('Сначала выберите или создайте ключ в списке');
-            
-            currentQRCode = Math.floor(100 + Math.random() * 900).toString();
-            const qrData = "RP-HELPER-QR-" + currentQRCode;
-            
-            const container = document.getElementById('qrContainer');
-            container.innerHTML = '';
-            
-            QRCode.toCanvas(document.createElement('canvas'), qrData, { width: 200, margin: 2 }, function (error, canvas) {
-                if (error) console.error(error);
-                container.appendChild(canvas);
-                const codeText = document.createElement('div');
-                codeText.className = 'qr-code-text';
-                codeText.textContent = currentQRCode;
-                container.appendChild(codeText);
-            });
-
-            document.getElementById('qrModal').classList.add('active');
-        }
-
-        function handleQRLogin() {
-            const input = document.getElementById('qrCodeInput').value;
-            if (input === currentQRCode) {
-                document.getElementById('qrModal').classList.remove('active');
-                const lastUser = usersData[usersData.length - 1];
-                if (!lastUser) {
-                    alert('Такого аккаунта нет. Пожалуйста, зарегистрируйтесь.');
-                    document.getElementById('auth-screen').style.display = 'flex';
-                    document.getElementById('key-screen').style.display = 'none';
-                    return;
-                }
-                if (!lastUser.key) {
-                    alert('Вы не вводили ключ. Пожалуйста, активируйте ключ.');
-                    return;
-                }
-                addLog(`QR Вход: ${currentQRCode} (${lastUser.nick})`);
-                completeAuth(lastUser.key, lastUser.nick);
-            } else {
-                alert('Неверный код с картинки');
             }
         }
 
@@ -623,18 +554,15 @@
             switchAuthPane('login');
         });
 
-        // УДАЛЕНИЕ АККАУНТА (Юзер)
         document.getElementById('deleteAccBtn').addEventListener('click', () => {
             if (!confirm('Вы уверены? Аккаунт и данные будут удалены навсегда.')) return;
             
             const nick = localStorage.getItem('rp_current_user');
             const currentSession = localStorage.getItem(SESSION_KEY);
 
-            // Удаляем юзера
             usersData = usersData.filter(u => u.nick !== nick);
             localStorage.setItem(USERS_STORAGE, JSON.stringify(usersData));
 
-            // Сжигаем ключ
             if (currentSession && currentSession !== DEV_KEY) {
                 activeKeys = activeKeys.filter(k => k !== currentSession);
                 localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
@@ -705,7 +633,6 @@
             }
             
             activeKeys.push(newKey);
-            currentKeyForQR = newKey;
             localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
             renderAdminKeys();
             document.getElementById('customKeyInput').value = '';
@@ -765,7 +692,6 @@
             });
         }
 
-        // Сброс аккаунта (удаляет ключ, оставляет ник/пароль)
         window.resetUserAccount = function(nick) {
             if (!confirm(`Сбросить аккаунт ${nick}? Ключ будет удален, потребуется новый.`)) return;
             const user = usersData.find(u => u.nick === nick);
@@ -777,7 +703,6 @@
             }
         }
 
-        // Удаление аккаунта из админки
         window.deleteUserAdmin = function(nick) {
             if (!confirm(`Удалить аккаунт ${nick} навсегда?`)) return;
             usersData = usersData.filter(u => u.nick !== nick);
@@ -1093,4 +1018,4 @@
         });
     </script>
 </body>
-    </html> 
+    </html>
