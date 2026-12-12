@@ -6,134 +6,197 @@
     <title>RP-Helper</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-body: #F5F7FA; --bg-card: #FFFFFF; --text-main: #1F2937; --text-muted: #6B7280;
             --accent: #2563EB; --accent-hover: #1D4ED8; --border: #E5E7EB;
-            --shadow: 0 1px 3px rgba(0,0,0,0.08); --radius: 10px; --danger: #DC2626;
-            --snow-color: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1); --radius: 12px; --danger: #DC2626;
+            --snow-color: #FFFFFF; --input-bg: #F9FAFB;
         }
         [data-theme="dark"] {
             --bg-body: #0F172A; --bg-card: #1E293B; --text-main: #F1F5F9; --text-muted: #94A3B8;
-            --border: #334155; --shadow: 0 4px 6px -1px rgba(0,0,0,0.3); --snow-color: #E2E8F0;
+            --border: #334155; --shadow: 0 4px 6px -1px rgba(0,0,0,0.4); --snow-color: #E2E8F0;
+            --input-bg: #0F172A;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { background: var(--bg-body); color: var(--text-main); font-family: 'Inter', sans-serif; line-height: 1.6; font-size: 15px; min-height: 100vh; display: flex; flex-direction: column; transition: background 0.4s, color 0.4s; overflow-x: hidden; }
         
-        /* СНЕЖИНКИ (скрыты в светлой теме) */
         #snowfall { position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; overflow: hidden; opacity: 0; transition: opacity 0.5s; }
         [data-theme="dark"] #snowfall { opacity: 1; }
         .snowflake { position: absolute; top: -10px; color: var(--snow-color); font-size: 1em; animation: fall linear infinite; opacity: 0.6; }
         @keyframes fall { to { transform: translateY(105vh); } }
 
-        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; width: 100%; position: relative; z-index: 1; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; width: 100%; position: relative; z-index: 1; }
         
         header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 16px 0 0 0; position: relative; z-index: 10; box-shadow: var(--shadow); }
         .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        .logo { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; cursor: pointer; user-select: none; display: inline-block; }
+        .logo { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; cursor: pointer; user-select: none; }
         .logo span { color: var(--accent); }
-        .header-actions { display: flex; gap: 10px; align-items: center; }
+        .header-actions { display: flex; gap: 12px; align-items: center; }
         
-        .btn-nav { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; font-family: 'Inter', sans-serif; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+        .btn-nav { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
         .btn-nav:hover { border-color: var(--accent); color: var(--accent); background: rgba(37,99,235,0.05); }
         .btn-nav.logout:hover { border-color: var(--danger); color: var(--danger); background: rgba(220,38,38,0.05); }
 
         .main-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); overflow-x: auto; }
-        .main-tab { background: transparent; border: none; padding: 12px 24px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 8px 8px 0 0; transition: all 0.2s; border-bottom: 3px solid transparent; white-space: nowrap; }
+        .main-tab { background: transparent; border: none; padding: 14px 28px; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 10px 10px 0 0; transition: all 0.2s; border-bottom: 3px solid transparent; white-space: nowrap; }
         .main-tab:hover { color: var(--text-main); background: rgba(0,0,0,0.03); }
         .main-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-        .sub-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--border); overflow-x: auto; }
-        .sub-tab { background: transparent; border: none; padding: 8px 16px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: var(--text-muted); cursor: pointer; border-radius: 8px 8px 0 0; transition: all 0.2s; border-bottom: 2px solid transparent; white-space: nowrap; }
+        .sub-tabs { display: flex; gap: 6px; margin-bottom: 24px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+        .sub-tab { background: transparent; border: none; padding: 10px 20px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 8px 8px 0 0; transition: all 0.2s; border-bottom: 2px solid transparent; white-space: nowrap; }
         .sub-tab:hover { color: var(--text-main); background: rgba(0,0,0,0.03); }
         .sub-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-        .tab-content { display: none; padding: 32px 0; flex-grow: 1; animation: fadeIn 0.3s ease; }
+        .tab-content { display: none; padding: 40px 0; flex-grow: 1; animation: fadeIn 0.4s ease; }
         .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-        .search-wrapper { margin-bottom: 24px; position: relative; }
-        .search-input { width: 100%; padding: 16px 16px 16px 48px; font-family: 'Inter', sans-serif; font-size: 16px; border: 2px solid var(--border); border-radius: var(--radius); background: var(--bg-card); color: var(--text-main); box-shadow: var(--shadow); transition: all 0.2s; }
-        .search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,0.1); }
-        .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 20px; }
+        .search-wrapper { margin-bottom: 32px; position: relative; }
+        .search-input { width: 100%; padding: 18px 18px 18px 52px; font-family: 'Inter', sans-serif; font-size: 16px; border: 2px solid var(--border); border-radius: var(--radius); background: var(--bg-card); color: var(--text-main); box-shadow: var(--shadow); transition: all 0.2s; }
+        .search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 5px rgba(37,99,235,0.1); }
+        .search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 22px; }
 
-        .code-list { display: flex; flex-direction: column; gap: 16px; }
-        .code-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px; transition: transform 0.2s, box-shadow 0.2s; }
-        .code-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
-        .code-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
-        .code-number { font-weight: 800; font-size: 20px; color: var(--accent); }
-        .code-source { font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 6px 12px; border-radius: 6px; background: #E5E7EB; color: #4B5563; letter-spacing: 0.5px; }
+        .code-list { display: flex; flex-direction: column; gap: 20px; }
+        .code-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px; transition: transform 0.2s, box-shadow 0.2s; }
+        .code-card:hover { transform: translateY(-3px); box-shadow: 0 12px 20px -5px rgba(0,0,0,0.15); }
+        .code-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px dashed var(--border); }
+        .code-number { font-weight: 800; font-size: 22px; color: var(--accent); }
+        .code-source { font-size: 12px; font-weight: 800; text-transform: uppercase; padding: 6px 14px; border-radius: 8px; background: #E5E7EB; color: #4B5563; letter-spacing: 1px; }
         [data-theme="dark"] .code-source { background: #334155; color: #E2E8F0; }
         .code-source.uk { background: #FEE2E2; color: #991B1B; }
         [data-theme="dark"] .code-source.uk { background: #7F1D1D; color: #FCA5A5; }
         .code-source.koap { background: #DBEAFE; color: #1E40AF; }
         [data-theme="dark"] .code-source.koap { background: #1E3A8A; color: #93C5FD; }
 
-        .code-desc { color: var(--text-main); font-size: 16px; font-weight: 600; }
-        .code-penalty { background: #F8FAFC; padding: 16px; border-radius: 8px; border-left: 4px solid var(--accent); font-size: 14px; color: var(--text-main); }
+        .code-desc { color: var(--text-main); font-size: 17px; font-weight: 600; }
+        .code-penalty { background: #F8FAFC; padding: 18px; border-radius: 10px; border-left: 5px solid var(--accent); font-size: 15px; color: var(--text-main); }
         [data-theme="dark"] .code-penalty { background: #0F172A; }
-        .code-penalty strong { display: block; margin-bottom: 6px; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+        .code-penalty strong { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; }
 
-        .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px; }
-        .toolbar h2 { font-size: 22px; font-weight: 700; }
-        .btn { background: var(--accent); color: #fff; border: none; padding: 12px 24px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; border-radius: var(--radius); cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(37,99,235,0.2); white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
-        .btn:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 6px 8px -1px rgba(37,99,235,0.3); }
+        .auth-box { max-width: 420px; margin: 40px auto; background: var(--bg-card); padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .auth-box h2 { text-align: center; margin-bottom: 28px; font-size: 26px; font-weight: 800; }
+        .auth-box input { width: 100%; padding: 16px; margin-bottom: 16px; border: 2px solid var(--border); border-radius: 10px; background: var(--input-bg); color: var(--text-main); font-size: 16px; transition: border-color 0.2s; }
+        .auth-box input:focus { outline: none; border-color: var(--accent); }
+        .auth-box .btn { width: 100%; padding: 16px; font-size: 16px; justify-content: center; }
+        .auth-links { text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
+        .auth-links a { color: var(--accent); cursor: pointer; text-decoration: underline; font-weight: 600; }
+        
+        .step-container { position: relative; overflow: hidden; min-height: 400px; }
+        .step-pane { position: absolute; inset: 0; opacity: 0; transform: translateX(50px); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; display: flex; flex-direction: column; justify-content: center; }
+        .step-pane.active { opacity: 1; transform: translateX(0); pointer-events: auto; }
+        .step-pane.prev { transform: translateX(-50px); opacity: 0; }
 
-        .binder-list { display: flex; flex-direction: column; gap: 16px; }
-        .binder-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; box-shadow: var(--shadow); transition: all 0.2s; }
+        #global-banner { display: none; background: var(--accent); color: #fff; text-align: center; padding: 12px; font-weight: 600; font-size: 15px; position: relative; z-index: 100; }
+
+        .admin-key-list { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; margin-bottom: 24px; padding: 12px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; }
+        .admin-key-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; font-family: 'Courier New', monospace; font-size: 15px; font-weight: 600; letter-spacing: 1px; flex-wrap: wrap; gap: 10px; }
+        .admin-key-item button { background: transparent; border: none; color: var(--danger); cursor: pointer; font-size: 13px; font-weight: 700; }
+        
+        /* СТИЛИ ДЛЯ ЮЗЕРОВ */
+        .user-info { display: flex; flex-direction: column; gap: 4px; font-family: 'Inter', sans-serif; font-size: 14px; letter-spacing: normal; }
+        .user-info span { color: var(--text-main); }
+        .user-info small { color: var(--text-muted); font-size: 12px; }
+        .user-actions { display: flex; gap: 8px; }
+
+        .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; }
+        .toolbar h2 { font-size: 24px; font-weight: 800; }
+        .btn { background: var(--accent); color: #fff; border: none; padding: 14px 28px; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700; border-radius: var(--radius); cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(37,99,235,0.3); display: inline-flex; align-items: center; gap: 10px; }
+        .btn:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 12px -2px rgba(37,99,235,0.4); }
+
+        .binder-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; box-shadow: var(--shadow); margin-bottom: 16px; transition: all 0.2s; }
         .binder-card:hover { border-color: var(--accent); }
-        .binder-content { flex-grow: 1; white-space: pre-wrap; word-break: break-word; font-size: 15px; color: var(--text-main); padding-top: 4px; line-height: 1.7; }
-        .card-actions { display: flex; gap: 8px; flex-shrink: 0; }
-        .btn-icon { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 8px 14px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; border-radius: 8px; transition: all 0.2s; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+        .binder-content { flex-grow: 1; white-space: pre-wrap; word-break: break-word; font-size: 16px; line-height: 1.7; }
+        .card-actions { display: flex; gap: 10px; flex-shrink: 0; }
+        .btn-icon { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 10px 16px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; border-radius: 8px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
         .btn-icon:hover { border-color: var(--accent); color: var(--accent); background: rgba(37,99,235,0.05); }
-        .btn-icon.delete:hover { border-color: var(--danger); color: var(--danger); background: rgba(220,38,38,0.05); }
-        .btn-icon.copied { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .btn-icon.delete:hover { border-color: var(--danger); color: var(--danger); }
 
-        .empty-msg { color: var(--text-muted); text-align: center; padding: 60px 20px; background: var(--bg-card); border: 2px dashed var(--border); border-radius: var(--radius); font-size: 15px; font-weight: 500; }
+        .empty-msg { color: var(--text-muted); text-align: center; padding: 80px 20px; background: var(--bg-card); border: 2px dashed var(--border); border-radius: var(--radius); font-size: 16px; font-weight: 500; }
 
-        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 5000; padding: 20px; }
         .modal-overlay.active { display: flex; animation: fadeIn 0.2s ease; }
-        .modal { background: var(--bg-card); padding: 32px; width: 100%; max-width: 500px; border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); transform: translateY(0); transition: transform 0.3s; }
-        .modal h3 { margin-bottom: 20px; font-size: 20px; font-weight: 700; }
-        .modal textarea, .modal input[type="text"], .modal input[type="password"] { width: 100%; padding: 14px; font-family: 'Inter', sans-serif; font-size: 15px; border: 2px solid var(--border); border-radius: 10px; background: var(--bg-body); color: var(--text-main); margin-bottom: 20px; transition: border-color 0.2s; }
-        .modal textarea { height: 150px; resize: vertical; }
-        .modal textarea:focus, .modal input:focus { outline: none; border-color: var(--accent); }
+        .modal { background: var(--bg-card); padding: 36px; width: 100%; max-width: 550px; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6); max-height: 90vh; overflow-y: auto; }
+        .modal h3 { margin-bottom: 24px; font-size: 24px; font-weight: 800; }
+        .modal input, .modal textarea, .modal select { width: 100%; padding: 16px; font-family: 'Inter', sans-serif; font-size: 16px; border: 2px solid var(--border); border-radius: 10px; background: var(--input-bg); color: var(--text-main); margin-bottom: 20px; transition: border-color 0.2s; }
+        .modal input:focus, .modal textarea:focus { outline: none; border-color: var(--accent); }
+        .modal textarea { height: 160px; resize: vertical; }
         .modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
-        .btn-secondary { background: transparent; color: var(--text-main); border: 2px solid var(--border); padding: 12px 24px; cursor: pointer; border-radius: var(--radius); font-size: 15px; font-weight: 600; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+        .btn-secondary { background: transparent; color: var(--text-main); border: 2px solid var(--border); padding: 14px 28px; cursor: pointer; border-radius: var(--radius); font-size: 16px; font-weight: 700; transition: all 0.2s; }
         .btn-secondary:hover { background: var(--border); }
 
-        /* АДМИНКА */
-        .admin-key-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; margin-bottom: 24px; padding: 12px; background: var(--bg-body); border: 1px solid var(--border); border-radius: 8px; }
-        .admin-key-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; font-family: 'Courier New', monospace; font-size: 15px; font-weight: 600; letter-spacing: 1px; }
-        .admin-key-item button { background: transparent; border: none; color: var(--danger); cursor: pointer; font-size: 13px; font-weight: 700; transition: opacity 0.2s; }
-        .admin-key-item button:hover { opacity: 0.7; }
+        .qr-container { text-align: center; margin-bottom: 20px; }
+        .qr-container canvas { border: 4px solid var(--border); border-radius: 12px; max-width: 100%; height: auto; }
+        .qr-code-text { font-family: 'Courier New', monospace; font-size: 24px; font-weight: 800; letter-spacing: 4px; margin-top: 12px; color: var(--accent); }
+
+        .toolbar-editor { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+        .toolbar-editor button { background: var(--input-bg); border: 1px solid var(--border); color: var(--text-main); width: 40px; height: 40px; border-radius: 8px; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .toolbar-editor button:hover { background: var(--border); }
+        .toolbar-editor input[type="color"] { width: 40px; height: 40px; padding: 0; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; background: var(--input-bg); }
 
         @media (max-width: 700px) {
             .toolbar { flex-direction: column; align-items: flex-start; }
-            .binder-card { flex-direction: column; align-items: stretch; }
-            .card-actions { justify-content: stretch; flex-wrap: wrap; }
+            .binder-card { flex-direction: column; }
+            .card-actions { width: 100%; justify-content: stretch; }
             .btn-icon { flex: 1; justify-content: center; }
-            .main-tabs { overflow-x: auto; }
             .main-tab { padding: 10px 16px; font-size: 14px; }
             .header-top { flex-direction: column; align-items: flex-start; gap: 12px; }
             .header-actions { width: 100%; justify-content: space-between; }
+            .auth-box { padding: 24px; }
         }
     </style>
 </head>
 <body>
 
     <div id="snowfall"></div>
+    <div id="global-banner"></div>
 
-    <!-- ЭКРАН ВХОДА -->
-    <div id="login-screen" style="position: fixed; inset: 0; background: var(--bg-body); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2000; padding: 20px; text-align: center;">
-        <div class="modal" style="max-width: 420px; position: relative; z-index: 2001;">
-            <h3 style="font-size: 24px; margin-bottom: 8px;">RP-Helper</h3>
-            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">Введите ключ доступа для входа</p>
-            <input type="text" id="loginKeyInput" placeholder="AAA-000" style="text-align: center; letter-spacing: 2px; font-weight: 700; font-size: 18px; text-transform: uppercase;">
-            <button class="btn" id="loginBtn" style="width: 100%; justify-content: center; padding: 14px;">Войти</button>
-            <div id="loginError" style="color: var(--danger); font-size: 14px; margin-top: 16px; display: none; font-weight: 600;"></div>
+    <!-- ШАГ 1: РЕГИСТРАЦИЯ / ВХОД -->
+    <div id="auth-screen" style="position: fixed; inset: 0; background: var(--bg-body); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2000; padding: 20px;">
+        <div class="auth-box step-container" id="auth-container">
+            <div id="pane-register" class="step-pane active">
+                <h2>Регистрация</h2>
+                <input type="text" id="regNickname" placeholder="Введите Никнейм" maxlength="16">
+                <input type="password" id="regPassword" placeholder="Введите Пароль">
+                <button class="btn" onclick="handleRegister()">Создать аккаунт</button>
+                <div class="auth-links">Уже есть аккаунт? <a onclick="switchAuthPane('login')">Войти</a></div>
+            </div>
+            <div id="pane-login" class="step-pane">
+                <h2>Вход</h2>
+                <input type="text" id="loginNickname" placeholder="Ваш Никнейм">
+                <input type="password" id="loginPassword" placeholder="Ваш Пароль">
+                <button class="btn" onclick="handleLogin()">Войти в систему</button>
+                <div class="auth-links">Нет аккаунта? <a onclick="switchAuthPane('register')">Регистрация</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ШАГ 2: КЛЮЧ / QR -->
+    <div id="key-screen" style="position: fixed; inset: 0; background: var(--bg-body); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 2000; padding: 20px;">
+        <div class="auth-box">
+            <h2>Ключ доступа</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 20px;">Введите ключ или отсканируйте QR</p>
+            <input type="text" id="keyInput" placeholder="AAA-000" style="text-align: center; letter-spacing: 4px; font-weight: 800; font-size: 20px;">
+            <button class="btn" onclick="handleKeyVerify()">Активировать</button>
+            <button class="btn-secondary" onclick="document.getElementById('qrModal').classList.add('active')" style="width: 100%; margin-top: 12px; justify-content: center;">Войти по QR</button>
+            <div id="keyError" style="color: var(--danger); text-align: center; margin-top: 16px; font-weight: 600; display: none;"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА QR ВХОДА -->
+    <div class="modal-overlay" id="qrModal">
+        <div class="modal" style="text-align: center;">
+            <h3>Вход по QR</h3>
+            <div class="qr-container" id="qrContainer">
+                <p style="color: var(--text-muted);">Ожидание сканирования...</p>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Введите 3-значный код с картинки</p>
+            <input type="text" id="qrCodeInput" placeholder="000" maxlength="3" style="text-align: center; font-size: 24px; letter-spacing: 8px; width: 150px; margin: 0 auto 20px;">
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="document.getElementById('qrModal').classList.remove('active')">Отмена</button>
+                <button class="btn" onclick="handleQRLogin()">Войти</button>
+            </div>
         </div>
     </div>
 
@@ -157,7 +220,6 @@
         </header>
 
         <main class="container">
-            
             <section class="tab-content active" id="content-codes">
                 <div class="search-wrapper">
                     <span class="search-icon">🔍</span>
@@ -171,12 +233,10 @@
                     <button class="sub-tab active" data-sub="fsb">ФСБ</button>
                     <button class="sub-tab" data-sub="mvd">МВД</button>
                 </div>
-
                 <div class="toolbar">
                     <h2 id="sectionTitle">Биндеры ФСБ</h2>
                     <button class="btn" id="openModalBtn">+ Создать биндер</button>
                 </div>
-                
                 <div class="binder-list" id="binderList"></div>
             </section>
 
@@ -187,72 +247,130 @@
                 </div>
                 <div class="binder-list" id="noteList"></div>
             </section>
-
         </main>
     </div>
 
     <!-- МОДАЛКА БИНДЕРОВ -->
-    <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-overlay" id="binderModal">
         <div class="modal">
             <h3 id="modalTitle">Новый биндер</h3>
             <textarea id="binderInput" placeholder="Введите текст..."></textarea>
             <div class="modal-actions">
-                <button class="btn-secondary" id="cancelBtn">Отмена</button>
-                <button class="btn" id="saveBtn">Сохранить</button>
+                <button class="btn-secondary" onclick="document.getElementById('binderModal').classList.remove('active')">Отмена</button>
+                <button class="btn" id="saveBinderBtn">Сохранить</button>
             </div>
         </div>
     </div>
 
     <!-- МОДАЛКА ЗАМЕТОК -->
-    <div class="modal-overlay" id="noteModalOverlay">
+    <div class="modal-overlay" id="noteModal">
         <div class="modal">
             <h3 id="noteModalTitle">Новая заметка</h3>
-            <input type="text" id="noteTitleInput" placeholder="Заголовок (необязательно)">
-            <textarea id="noteContentInput" placeholder="Текст заметки..."></textarea>
+            <input type="text" id="noteTitleInput" placeholder="Заголовок" style="font-weight: 700;">
+            <div class="toolbar-editor">
+                <button onclick="formatNote('bold')"><b>B</b></button>
+                <button onclick="formatNote('italic')"><i>I</i></button>
+                <button onclick="formatNote('underline')"><u>U</u></button>
+                <input type="color" onchange="changeNoteColor(this.value)" title="Цвет">
+                <select onchange="changeNoteSize(this.value)" style="width: auto; padding: 0 10px; margin-bottom: 0;">
+                    <option value="14px">14</option>
+                    <option value="16px" selected>16</option>
+                    <option value="20px">20</option>
+                    <option value="24px">24</option>
+                </select>
+            </div>
+            <div id="noteEditor" contenteditable="true" style="width: 100%; height: 180px; padding: 16px; border: 2px solid var(--border); border-radius: 10px; background: var(--input-bg); color: var(--text-main); margin-bottom: 20px; overflow-y: auto;"></div>
             <div class="modal-actions">
-                <button class="btn-secondary" id="cancelNoteBtn">Отмена</button>
+                <button class="btn-secondary" onclick="document.getElementById('noteModal').classList.remove('active')">Отмена</button>
                 <button class="btn" id="saveNoteBtn">Сохранить</button>
             </div>
         </div>
     </div>
 
-    <!-- МОДАЛКА АДМИНКИ -->
+    <!-- АДМИНКА -->
     <div class="modal-overlay" id="adminOverlay">
-        <div class="modal">
+        <div class="modal" style="max-width: 900px;">
             <h3>Админ-панель</h3>
             <div id="adminAuthBlock">
-                <input type="password" id="adminPasswordInput" placeholder="Введите пароль">
+                <input type="password" id="adminPasswordInput" placeholder="Пароль">
                 <div class="modal-actions">
-                    <button class="btn-secondary" id="adminCancelBtn">Отмена</button>
-                    <button class="btn" id="adminLoginBtn">Войти</button>
+                    <button class="btn-secondary" onclick="document.getElementById('adminOverlay').classList.remove('active')">Отмена</button>
+                    <button class="btn" onclick="checkAdminPass()">Войти</button>
                 </div>
             </div>
             
             <div id="adminPanelBlock" style="display: none;">
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; font-weight: 600;">Активные ключи:</p>
-                <div class="admin-key-list" id="adminKeyList"></div>
-                
-                <button class="btn" id="generateKeyBtn" style="width: 100%; margin-bottom: 24px; justify-content: center;">Сгенерировать новый ключ</button>
-                
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; font-weight: 600;">Деактивировать ключ:</p>
-                <div style="display: flex; gap: 12px; margin-bottom: 24px;">
-                    <input type="text" id="deactivateKeyInput" placeholder="AAA-000" style="margin-bottom: 0; text-transform: uppercase;">
-                    <button class="btn" id="deactivateKeyBtn" style="background: var(--danger); box-shadow: none;">Сжечь</button>
+                <div class="sub-tabs" style="margin-bottom: 20px;">
+                    <button class="sub-tab active" onclick="switchAdminTab('keys')">Ключи</button>
+                    <button class="sub-tab" onclick="switchAdminTab('users')">Пользователи</button>
+                    <button class="sub-tab" onclick="switchAdminTab('bans')">Баны</button>
+                    <button class="sub-tab" onclick="switchAdminTab('banner')">Объявление</button>
+                    <button class="sub-tab" onclick="switchAdminTab('logs')">Логи</button>
                 </div>
 
-                <div class="modal-actions">
-                    <button class="btn-secondary" id="adminCloseBtn">Закрыть</button>
+                <div id="admin-tab-keys">
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                        <input type="text" id="customKeyInput" placeholder="Свой ключ (AAA-000)" style="margin-bottom: 0; flex: 1;">
+                        <button class="btn" onclick="generateKey(true)">Создать свой</button>
+                        <button class="btn" onclick="generateKey(false)">Случайный</button>
+                    </div>
+                    <div class="admin-key-list" id="adminKeyList"></div>
+                    <button class="btn" onclick="showQRForSelected()" style="width: 100%; margin-bottom: 16px; background: #10B981;">Показать QR для ключа</button>
+                </div>
+
+                <div id="admin-tab-users" style="display: none;">
+                    <div class="admin-key-list" id="adminUserList"></div>
+                </div>
+
+                <div id="admin-tab-bans" style="display: none;">
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <input type="text" id="banInput" placeholder="Никнейм или Ключ" style="margin-bottom: 0;">
+                        <button class="btn" onclick="addBan()" style="background: var(--danger);">Забанить</button>
+                    </div>
+                    <div class="admin-key-list" id="banList"></div>
+                </div>
+
+                <div id="admin-tab-banner" style="display: none;">
+                    <input type="text" id="bannerTitle" placeholder="Заголовок (жирный)" style="font-weight: 700;">
+                    <textarea id="bannerText" placeholder="Текст объявления..." style="height: 80px;"></textarea>
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <input type="color" id="bannerColor" value="#2563EB" style="width: 50px; height: 50px; padding: 0; border: none; border-radius: 8px;">
+                        <button class="btn" onclick="saveBanner()">Опубликовать</button>
+                        <button class="btn-secondary" onclick="clearBanner()">Убрать</button>
+                    </div>
+                </div>
+
+                <div id="admin-tab-logs" style="display: none;">
+                    <div class="admin-key-list" id="logList" style="font-size: 13px; font-family: monospace;"></div>
+                    <button class="btn-secondary" onclick="clearLogs()" style="width: 100%; margin-top: 10px;">Очистить логи</button>
+                </div>
+
+                <div class="modal-actions" style="margin-top: 20px;">
+                    <button class="btn-secondary" onclick="document.getElementById('adminOverlay').classList.remove('active')">Закрыть</button>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- МОДАЛКА ПРИЧИНЫ БАНА -->
+    <div class="modal-overlay" id="banReasonModal">
+        <div class="modal">
+            <h3>Причина бана</h3>
+            <p id="banTargetName" style="margin-bottom: 16px; font-weight: 700; color: var(--danger);"></p>
+            <input type="text" id="banReasonInput" placeholder="Укажите причину...">
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="document.getElementById('banReasonModal').classList.remove('active')">Отмена</button>
+                <button class="btn" style="background: var(--danger);" onclick="confirmBan()">Забанить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
     <script>
         // ===== СНЕЖИНКИ =====
         function createSnowfall() {
             const container = document.getElementById('snowfall');
-            const count = 40;
-            for (let i = 0; i < count; i++) {
+            for (let i = 0; i < 40; i++) {
                 const flake = document.createElement('div');
                 flake.className = 'snowflake';
                 flake.innerHTML = '❄';
@@ -270,542 +388,659 @@
             { num: "105", source: "УК", desc: "Убийство", penalty: "Лишение свободы 6-15 лет (ч.1). При отягчающих — до пожизненного." },
             { num: "111", source: "УК", desc: "Умышленное причинение тяжкого вреда здоровью", penalty: "Лишение свободы до 8 лет (ч.1)." },
             { num: "112", source: "УК", desc: "Умышленное причинение средней тяжести вреда здоровью", penalty: "Лишение свободы до 3 лет." },
-            { num: "115", source: "УК", desc: "Умышленное причинение легкого вреда здоровью", penalty: "Штраф до 40 000 руб. или арест до 4 месяцев." },
-            { num: "116", source: "УК", desc: "Побои", penalty: "Штраф до 40 000 руб. или арест до 3 месяцев." },
-            { num: "119", source: "УК", desc: "Угроза убийством", penalty: "Лишение свободы до 2 лет." },
-            { num: "126", source: "УК", desc: "Похищение человека", penalty: "Лишение свободы до 5 лет." },
-            { num: "127", source: "УК", desc: "Незаконное лишение свободы", penalty: "Лишение свободы до 2 лет." },
-            { num: "131", source: "УК", desc: "Изнасилование", penalty: "Лишение свободы 3-6 лет." },
             { num: "158", source: "УК", desc: "Кража", penalty: "Лишение свободы до 2 лет (ч.1)." },
             { num: "159", source: "УК", desc: "Мошенничество", penalty: "Лишение свободы до 2 лет (ч.1)." },
             { num: "161", source: "УК", desc: "Грабёж", penalty: "Лишение свободы до 4 лет (ч.1)." },
             { num: "162", source: "УК", desc: "Разбой", penalty: "Лишение свободы до 8 лет (ч.1)." },
-            { num: "163", source: "УК", desc: "Вымогательство", penalty: "Лишение свободы до 4 лет (ч.1)." },
             { num: "166", source: "УК", desc: "Угон", penalty: "Лишение свободы до 5 лет (ч.1)." },
-            { num: "167", source: "УК", desc: "Умышленное уничтожение имущества", penalty: "Лишение свободы до 2 лет (ч.1)." },
             { num: "213", source: "УК", desc: "Хулиганство", penalty: "Лишение свободы до 5 лет (ч.1)." },
-            { num: "222", source: "УК", desc: "Незаконный оборот оружия", penalty: "Лишение свободы до 4 лет (ч.1)." },
             { num: "228", source: "УК", desc: "Незаконный оборот наркотиков", penalty: "Лишение свободы до 3 лет (ч.1)." },
-            { num: "264", source: "УК", desc: "Нарушение ПДД", penalty: "Лишение свободы до 2 лет (ч.1)." },
-            { num: "275", source: "УК", desc: "Государственная измена", penalty: "Лишение свободы 12-20 лет." },
-            { num: "317", source: "УК", desc: "Посягательство на жизнь сотрудника", penalty: "Лишение свободы 12-20 лет." },
             { num: "318", source: "УК", desc: "Применение насилия к представителю власти", penalty: "Лишение свободы до 5 лет (ч.1)." },
-            { num: "319", source: "УК", desc: "Оскорбление представителя власти", penalty: "Штраф до 40 000 руб." },
-            { num: "327", source: "УК", desc: "Подделка документов", penalty: "Лишение свободы до 2 лет." },
-            
-            { num: "12.7", source: "КоАП", desc: "Управление ТС без прав", penalty: "Штраф 5 000-15 000 руб." },
             { num: "12.8", source: "КоАП", desc: "Управление ТС в состоянии опьянения", penalty: "Штраф 45 000 руб. с лишением прав 1.5-2 года." },
-            { num: "12.9", source: "КоАП", desc: "Превышение скорости", penalty: "Штраф 750-7 500 руб." },
             { num: "12.12", source: "КоАП", desc: "Проезд на красный свет", penalty: "Штраф 1 000 руб. (ч.1). Повторно — 7 500 руб. (ч.3)." },
-            { num: "12.15", source: "КоАП", desc: "Нарушение расположения ТС", penalty: "Штраф 2 250-7 500 руб. или лишение прав." },
-            { num: "12.16", source: "КоАП", desc: "Игнорирование знаков/разметки", penalty: "Штраф от 500 руб." },
-            { num: "12.26", source: "КоАП", desc: "Отказ от медосвидетельствования", penalty: "Штраф 45 000 руб. с лишением прав 1.5-2 года." },
-            { num: "12.27", source: "КоАП", desc: "Оставление места ДТП", penalty: "Лишение прав 1-1.5 года или арест до 15 суток." },
             { num: "19.3", source: "КоАП", desc: "Неповиновение сотруднику полиции", penalty: "Штраф 2 000-4 000 руб. или арест до 15 суток." },
             { num: "20.1", source: "КоАП", desc: "Мелкое хулиганство", penalty: "Штраф 500-1 000 руб. или арест до 15 суток." },
-            { num: "20.20", source: "КоАП", desc: "Распитие алкоголя в запрещенных местах", penalty: "Штраф 500-1 500 руб." },
             { num: "20.21", source: "КоАП", desc: "Появление в общественных местах в состоянии опьянения", penalty: "Штраф 500-1 500 руб. или арест до 15 суток." },
-            { num: "20.22", source: "КоАП", desc: "Нахождение несовершеннолетних в состоянии опьянения", penalty: "Штраф на родителей 1 500-2 000 руб." },
-            { num: "6.8", source: "КоАП", desc: "Незаконный оборот наркотиков", penalty: "Штраф 4 000-5 000 руб. или арест до 15 суток." },
-            { num: "6.9", source: "КоАП", desc: "Потребление наркотиков без назначения врача", penalty: "Штраф 4 000-5 000 руб. или арест до 15 суток." },
         ];
 
-        // ===== ЭЛЕМЕНТЫ =====
-        const loginScreen = document.getElementById('login-screen');
-        const appScreen = document.getElementById('app-screen');
-        const loginKeyInput = document.getElementById('loginKeyInput');
-        const loginBtn = document.getElementById('loginBtn');
-        const loginError = document.getElementById('loginError');
-        const logoutBtn = document.getElementById('logoutBtn');
-
-        const mainTabs = document.querySelectorAll('.main-tab');
-        const subTabs = document.querySelectorAll('.sub-tab');
-        const contentCodes = document.getElementById('content-codes');
-        const contentBinders = document.getElementById('content-binders');
-        const contentNotes = document.getElementById('content-notes');
-        
-        const codeSearch = document.getElementById('codeSearch');
-        const codeList = document.getElementById('codeList');
-        
-        const openModalBtn = document.getElementById('openModalBtn');
-        const modalOverlay = document.getElementById('modalOverlay');
-        const cancelBtn = document.getElementById('cancelBtn');
-        const saveBtn = document.getElementById('saveBtn');
-        const binderInput = document.getElementById('binderInput');
-        const binderList = document.getElementById('binderList');
-        const sectionTitle = document.getElementById('sectionTitle');
-        const modalTitle = document.getElementById('modalTitle');
-
-        const openNoteModalBtn = document.getElementById('openNoteModalBtn');
-        const noteModalOverlay = document.getElementById('noteModalOverlay');
-        const cancelNoteBtn = document.getElementById('cancelNoteBtn');
-        const saveNoteBtn = document.getElementById('saveNoteBtn');
-        const noteTitleInput = document.getElementById('noteTitleInput');
-        const noteContentInput = document.getElementById('noteContentInput');
-        const noteList = document.getElementById('noteList');
-        const noteModalTitle = document.getElementById('noteModalTitle');
-
-        const secretLogo = document.getElementById('secretLogo');
-        const themeToggle = document.getElementById('themeToggle');
-        const adminOverlay = document.getElementById('adminOverlay');
-        const adminAuthBlock = document.getElementById('adminAuthBlock');
-        const adminPanelBlock = document.getElementById('adminPanelBlock');
-        const adminPasswordInput = document.getElementById('adminPasswordInput');
-        const adminLoginBtn = document.getElementById('adminLoginBtn');
-        const adminCancelBtn = document.getElementById('adminCancelBtn');
-        const adminCloseBtn = document.getElementById('adminCloseBtn');
-        const adminKeyList = document.getElementById('adminKeyList');
-        const generateKeyBtn = document.getElementById('generateKeyBtn');
-        const deactivateKeyInput = document.getElementById('deactivateKeyInput');
-        const deactivateKeyBtn = document.getElementById('deactivateKeyBtn');
-
         // ===== КОНСТАНТЫ =====
-        const ADMIN_PASSWORD = 'AMP-001';
+        const ADMIN_PASS = 'AMP-001';
         const DEV_KEY = 'AMP-001'; 
-        const KEYS_STORAGE = 'rp_helper_keys_v4';
-        const BINDERS_STORAGE = 'rp_helper_binders_v4';
-        const NOTES_STORAGE = 'rp_helper_notes_v4';
-        const SESSION_KEY = 'rp_session';
+        const SESSION_KEY = 'rp_session_v5';
+        const KEYS_STORAGE = 'rp_keys_v5';
+        const BINDERS_STORAGE = 'rp_binders_v5';
+        const NOTES_STORAGE = 'rp_notes_v5';
+        const USERS_STORAGE = 'rp_users_v5';
+        const BANS_STORAGE = 'rp_bans_v5';
+        const LOGS_STORAGE = 'rp_logs_v5';
+        const BANNER_STORAGE = 'rp_banner_v5';
 
         let currentSubTab = 'fsb';
         let editingIndex = null;
         let editingNoteIndex = null;
-        let bindersData = { fsb: [], mvd: [] };
-        let notesData = [];
+        let bindersData = JSON.parse(localStorage.getItem(BINDERS_STORAGE)) || { fsb: [], mvd: [] };
+        let notesData = JSON.parse(localStorage.getItem(NOTES_STORAGE)) || [];
         let activeKeys = JSON.parse(localStorage.getItem(KEYS_STORAGE)) || [];
+        let usersData = JSON.parse(localStorage.getItem(USERS_STORAGE)) || [];
+        let banList = JSON.parse(localStorage.getItem(BANS_STORAGE)) || [];
+        let logsData = JSON.parse(localStorage.getItem(LOGS_STORAGE)) || [];
+        let bannerData = JSON.parse(localStorage.getItem(BANNER_STORAGE)) || null;
+        let currentQRCode = '';
+        let currentKeyForQR = '';
+        let tempBanTarget = '';
 
         // ===== ТЕМА =====
         function applyTheme(theme) {
             if (theme === 'dark') {
                 document.body.setAttribute('data-theme', 'dark');
-                themeToggle.textContent = '☀️ Светлая';
+                document.getElementById('themeToggle').textContent = '☀️ Светлая';
             } else {
                 document.body.removeAttribute('data-theme');
-                themeToggle.textContent = '🌙 Тёмная';
+                document.getElementById('themeToggle').textContent = '🌙 Тёмная';
             }
         }
-        try {
-            const savedTheme = localStorage.getItem('theme');
-            applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
-        } catch (e) { applyTheme('light'); }
-
-        themeToggle.addEventListener('click', () => {
+        applyTheme(localStorage.getItem('theme') || 'light');
+        document.getElementById('themeToggle').addEventListener('click', () => {
             const isDark = document.body.getAttribute('data-theme') === 'dark';
-            const newTheme = isDark ? 'light' : 'dark';
-            applyTheme(newTheme);
-            try { localStorage.setItem('theme', newTheme); } catch (e) {}
+            applyTheme(isDark ? 'light' : 'dark');
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
         });
 
-        // ===== ЛОГИКА ВХОДА / ВЫХОДА =====
-        function checkAuth() {
-            const savedSession = localStorage.getItem(SESSION_KEY);
-            if (savedSession === DEV_KEY || (savedSession && activeKeys.includes(savedSession))) {
-                loginScreen.style.display = 'none';
-                appScreen.style.display = 'flex';
+        // ===== БАННЕР =====
+        function renderBanner() {
+            const banner = document.getElementById('global-banner');
+            if (bannerData) {
+                banner.innerHTML = `<b>${bannerData.title}</b> — ${bannerData.text}`;
+                banner.style.display = 'block';
+                banner.style.background = bannerData.color;
             } else {
-                loginScreen.style.display = 'flex';
-                appScreen.style.display = 'none';
+                banner.style.display = 'none';
+            }
+        }
+        renderBanner();
+
+        // ===== ЛОГИ =====
+        function addLog(msg) {
+            const time = new Date().toLocaleString();
+            logsData.unshift(`[${time}] ${msg}`);
+            if (logsData.length > 100) logsData.pop();
+            localStorage.setItem(LOGS_STORAGE, JSON.stringify(logsData));
+        }
+
+        // ===== ЭТАП 1: РЕГИСТРАЦИЯ / ВХОД =====
+        function switchAuthPane(pane) {
+            document.querySelectorAll('.step-pane').forEach(p => p.classList.remove('active', 'prev'));
+            if (pane === 'register') {
+                document.getElementById('pane-register').classList.add('active');
+                document.getElementById('pane-login').classList.add('prev');
+            } else {
+                document.getElementById('pane-login').classList.add('active');
+                document.getElementById('pane-register').classList.add('prev');
             }
         }
 
-        loginBtn.addEventListener('click', () => {
-            const key = loginKeyInput.value.trim().toUpperCase();
-            if (!key) { loginError.textContent = 'Введите ключ'; loginError.style.display = 'block'; return; }
+        function validateNickname(nick) {
+            const regex = /^[a-zA-Z0-9 _-]{3,16}$/;
+            return regex.test(nick);
+        }
+
+        function handleRegister() {
+            const nick = document.getElementById('regNickname').value.trim();
+            const pass = document.getElementById('regPassword').value;
+            if (!validateNickname(nick)) return alert('Никнейм: от 3 до 16 символов (латиница, цифры, пробел, дефис, _)');
+            if (pass.length < 1) return alert('Введите пароль');
+
+            if (banList.some(b => b.name === nick)) return alert('Регистрация отклонена: этот никнейм в бане.');
+            if (usersData.some(u => u.nick === nick)) return alert('Этот никнейм уже занят.');
+
+            usersData.push({ nick, pass, date: new Date().toLocaleString(), key: null });
+            localStorage.setItem(USERS_STORAGE, JSON.stringify(usersData));
+            
+            addLog(`Регистрация: ${nick}`);
+            alert('Аккаунт создан! Теперь введите ключ.');
+            
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('key-screen').style.display = 'flex';
+        }
+
+        function handleLogin() {
+            const nick = document.getElementById('loginNickname').value.trim();
+            const pass = document.getElementById('loginPassword').value;
+
+            if (banList.some(b => b.name === nick)) {
+                const banInfo = banList.find(b => b.name === nick);
+                return alert(`Вход отклонен. Причина: ${banInfo.reason}`);
+            }
+
+            const user = usersData.find(u => u.nick === nick && u.pass === pass);
+            if (!user) return alert('Неверный никнейм или пароль.');
+
+            if (user.key) {
+                completeAuth(user.key, nick);
+            } else {
+                document.getElementById('auth-screen').style.display = 'none';
+                document.getElementById('key-screen').style.display = 'flex';
+            }
+        }
+
+        // ===== ЭТАП 2: КЛЮЧ / QR =====
+        function handleKeyVerify() {
+            const key = document.getElementById('keyInput').value.trim().toUpperCase();
+            const errorEl = document.getElementById('keyError');
+            errorEl.style.display = 'none';
 
             if (key === DEV_KEY) {
-                localStorage.setItem(SESSION_KEY, DEV_KEY);
-                loginScreen.style.display = 'none';
-                appScreen.style.display = 'flex';
+                completeAuth(DEV_KEY, 'Developer');
                 return;
             }
 
             if (activeKeys.includes(key)) {
-                // Ключ действителен, но НЕ удаляем его здесь (он сгорит при выходе)
-                localStorage.setItem(SESSION_KEY, key);
-                loginScreen.style.display = 'none';
-                appScreen.style.display = 'flex';
+                const lastUser = usersData[usersData.length - 1]; 
+                if (lastUser) {
+                    lastUser.key = key;
+                    localStorage.setItem(USERS_STORAGE, JSON.stringify(usersData));
+                    addLog(`Вход по ключу: ${key} (${lastUser.nick})`);
+                }
+                completeAuth(key, lastUser ? lastUser.nick : 'User');
             } else {
-                loginError.textContent = 'Неверный или деактивированный ключ';
-                loginError.style.display = 'block';
+                errorEl.textContent = 'Неверный или уже использованный ключ';
+                errorEl.style.display = 'block';
             }
-        });
+        }
 
-        // ВЫХОД (Ключ сгорает)
-        logoutBtn.addEventListener('click', () => {
-            if (!confirm('Вы уверены? Ваш ключ сгорит, и для нового входа потребуется другой.')) return;
+        function showQRForSelected() {
+            if (!currentKeyForQR) return alert('Сначала выберите или создайте ключ в списке');
+            
+            currentQRCode = Math.floor(100 + Math.random() * 900).toString();
+            const qrData = "RP-HELPER-QR-" + currentQRCode;
+            
+            const container = document.getElementById('qrContainer');
+            container.innerHTML = '';
+            
+            QRCode.toCanvas(document.createElement('canvas'), qrData, { width: 200, margin: 2 }, function (error, canvas) {
+                if (error) console.error(error);
+                container.appendChild(canvas);
+                const codeText = document.createElement('div');
+                codeText.className = 'qr-code-text';
+                codeText.textContent = currentQRCode;
+                container.appendChild(codeText);
+            });
+
+            document.getElementById('qrModal').classList.add('active');
+        }
+
+        function handleQRLogin() {
+            const input = document.getElementById('qrCodeInput').value;
+            if (input === currentQRCode) {
+                document.getElementById('qrModal').classList.remove('active');
+                const lastUser = usersData[usersData.length - 1];
+                if (!lastUser) {
+                    alert('Такого аккаунта нет. Пожалуйста, зарегистрируйтесь.');
+                    document.getElementById('auth-screen').style.display = 'flex';
+                    document.getElementById('key-screen').style.display = 'none';
+                    return;
+                }
+                if (!lastUser.key) {
+                    alert('Вы не вводили ключ. Пожалуйста, активируйте ключ.');
+                    return;
+                }
+                addLog(`QR Вход: ${currentQRCode} (${lastUser.nick})`);
+                completeAuth(lastUser.key, lastUser.nick);
+            } else {
+                alert('Неверный код с картинки');
+            }
+        }
+
+        // ===== ЭТАП 3: ФИНАЛ =====
+        function completeAuth(key, nick) {
+            localStorage.setItem(SESSION_KEY, key);
+            localStorage.setItem('rp_current_user', nick);
+            
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('key-screen').style.display = 'none';
+            document.getElementById('app-screen').style.display = 'flex';
+            
+            loadBinders();
+            loadNotes();
+            renderCodes();
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            if (!confirm('Вы уверены? Ваш ключ сгорит, потребуется новый.')) return;
             
             const currentSession = localStorage.getItem(SESSION_KEY);
-            
-            // Если это был не DEV_KEY, удаляем его из активных
             if (currentSession && currentSession !== DEV_KEY) {
                 activeKeys = activeKeys.filter(k => k !== currentSession);
                 localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
+                addLog(`Ключ ${currentSession} сгорел (выход)`);
             }
 
             localStorage.removeItem(SESSION_KEY);
-            loginKeyInput.value = '';
-            loginError.style.display = 'none';
-            loginScreen.style.display = 'flex';
-            appScreen.style.display = 'none';
+            localStorage.removeItem('rp_current_user');
+            document.getElementById('app-screen').style.display = 'none';
+            document.getElementById('auth-screen').style.display = 'flex';
+            switchAuthPane('login');
         });
 
-        // ===== АДМИН ПАНЕЛЬ =====
+        // ===== АДМИНКА =====
         let clickCount = 0;
         let clickTimer = null;
 
-        secretLogo.addEventListener('click', () => {
+        document.getElementById('secretLogo').addEventListener('click', () => {
             clickCount++;
             if (clickCount === 1) { clickTimer = setTimeout(() => { clickCount = 0; }, 600); }
             if (clickCount === 3) {
                 clearTimeout(clickTimer);
                 clickCount = 0;
-                adminOverlay.classList.add('active');
-                adminAuthBlock.style.display = 'block';
-                adminPanelBlock.style.display = 'none';
-                adminPasswordInput.value = '';
-                adminPasswordInput.focus();
+                document.getElementById('adminOverlay').classList.add('active');
+                document.getElementById('adminAuthBlock').style.display = 'block';
+                document.getElementById('adminPanelBlock').style.display = 'none';
+                document.getElementById('adminPasswordInput').value = '';
             }
         });
 
-        adminCancelBtn.addEventListener('click', () => adminOverlay.classList.remove('active'));
-        adminCloseBtn.addEventListener('click', () => adminOverlay.classList.remove('active'));
-
-        adminLoginBtn.addEventListener('click', () => {
-            if (adminPasswordInput.value === ADMIN_PASSWORD) {
-                adminAuthBlock.style.display = 'none';
-                adminPanelBlock.style.display = 'block';
+        function checkAdminPass() {
+            if (document.getElementById('adminPasswordInput').value === ADMIN_PASS) {
+                document.getElementById('adminAuthBlock').style.display = 'none';
+                document.getElementById('adminPanelBlock').style.display = 'block';
                 renderAdminKeys();
+                renderAdminUsers();
+                renderBanList();
+                renderLogs();
             } else {
                 alert('Неверный пароль');
             }
-        });
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('#adminPanelBlock .sub-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('admin-tab-keys').style.display = 'none';
+            document.getElementById('admin-tab-users').style.display = 'none';
+            document.getElementById('admin-tab-bans').style.display = 'none';
+            document.getElementById('admin-tab-banner').style.display = 'none';
+            document.getElementById('admin-tab-logs').style.display = 'none';
+            
+            document.getElementById('admin-tab-' + tab).style.display = 'block';
+        }
+
+        function generateKey(isCustom) {
+            let newKey;
+            if (isCustom) {
+                newKey = document.getElementById('customKeyInput').value.trim().toUpperCase();
+                if (!newKey) return alert('Введите свой ключ');
+            } else {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                const digits = '0123456789';
+                const rand = (str, len) => Array.from({length: len}, () => str[Math.floor(Math.random() * str.length)]).join('');
+                newKey = `${rand(chars, 3)}-${rand(digits, 3)}`;
+            }
+            
+            activeKeys.push(newKey);
+            currentKeyForQR = newKey;
+            localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
+            renderAdminKeys();
+            document.getElementById('customKeyInput').value = '';
+            addLog(`Создан ключ: ${newKey}`);
+        }
 
         function renderAdminKeys() {
-            adminKeyList.innerHTML = '';
+            const list = document.getElementById('adminKeyList');
+            list.innerHTML = '';
             if (activeKeys.length === 0) {
-                adminKeyList.innerHTML = '<p style="font-size:13px; color: #999; text-align: center;">Нет активных ключей</p>';
+                list.innerHTML = '<p style="font-size:13px; color: #999; text-align: center;">Нет ключей</p>';
                 return;
             }
             activeKeys.forEach(k => {
                 const div = document.createElement('div');
                 div.className = 'admin-key-item';
                 div.innerHTML = `<span>${k}</span> <button onclick="deleteKey('${k}')">Удалить</button>`;
-                adminKeyList.appendChild(div);
+                list.appendChild(div);
             });
         }
-
-        generateKeyBtn.addEventListener('click', () => {
-            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-            const digits = '0123456789';
-            const rand = (str, len) => Array.from({length: len}, () => str[Math.floor(Math.random() * str.length)]).join('');
-            const newKey = `${rand(chars, 3)}-${rand(digits, 3)}`;
-            
-            activeKeys.push(newKey);
-            localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
-            renderAdminKeys();
-        });
 
         window.deleteKey = function(key) {
             activeKeys = activeKeys.filter(k => k !== key);
             localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
             renderAdminKeys();
+            addLog(`Удален ключ: ${key}`);
         }
 
-        deactivateKeyBtn.addEventListener('click', () => {
-            const key = deactivateKeyInput.value.trim().toUpperCase();
-            if (!key) return;
-            if (activeKeys.includes(key)) {
-                deleteKey(key);
-                alert(`Ключ ${key} деактивирован.`);
-                deactivateKeyInput.value = '';
-            } else {
-                alert('Такого активного ключа нет');
+        // ЮЗЕРЫ
+        function renderAdminUsers() {
+            const list = document.getElementById('adminUserList');
+            list.innerHTML = '';
+            if (usersData.length === 0) {
+                list.innerHTML = '<p style="font-size:13px; color: #999; text-align: center;">Пользователей нет</p>';
+                return;
             }
-        });
+            usersData.forEach(u => {
+                const div = document.createElement('div');
+                div.className = 'admin-key-item';
+                
+                let keyStatus = u.key ? `<span style="color:var(--accent);">Ключ: ${u.key}</span>` : `<span style="color:var(--text-muted);">Ключ не введен</span>`;
+                
+                div.innerHTML = `
+                    <div class="user-info">
+                        <span style="font-weight:700; font-size:16px;">${u.nick}</span>
+                        <span>Пароль: ${u.pass}</span>
+                        ${keyStatus}
+                        <small>Регистрация: ${u.date}</small>
+                    </div>
+                    <div class="user-actions">
+                        <button onclick="openBanReasonModal('${u.nick}')" style="color:var(--danger);">Забанить</button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        // БАНЫ
+        window.openBanReasonModal = function(nick) {
+            tempBanTarget = nick;
+            document.getElementById('banTargetName').textContent = `Забанить пользователя: ${nick}`;
+            document.getElementById('banReasonInput').value = '';
+            document.getElementById('banReasonModal').classList.add('active');
+        }
+
+        window.confirmBan = function() {
+            const reason = document.getElementById('banReasonInput').value.trim();
+            if (!reason) return alert('Укажите причину бана');
+            
+            if (!banList.some(b => b.name === tempBanTarget)) {
+                banList.push({ name: tempBanTarget, reason: reason });
+                localStorage.setItem(BANS_STORAGE, JSON.stringify(banList));
+                renderBanList();
+                renderAdminUsers();
+                addLog(`Забанен: ${tempBanTarget}. Причина: ${reason}`);
+            }
+            
+            document.getElementById('banReasonModal').classList.remove('active');
+        }
+
+        function addBan() {
+            const val = document.getElementById('banInput').value.trim();
+            if (!val) return;
+            if (!banList.some(b => b.name === val)) {
+                banList.push({ name: val, reason: 'Вручную из админки' });
+                localStorage.setItem(BANS_STORAGE, JSON.stringify(banList));
+                renderBanList();
+                renderAdminUsers();
+                addLog(`Добавлен в бан вручную: ${val}`);
+            }
+        }
+
+        function renderBanList() {
+            const list = document.getElementById('banList');
+            list.innerHTML = '';
+            if (banList.length === 0) {
+                list.innerHTML = '<p style="font-size:13px; color: #999; text-align: center;">Список пуст</p>';
+                return;
+            }
+            banList.forEach(b => {
+                const div = document.createElement('div');
+                div.className = 'admin-key-item';
+                div.innerHTML = `
+                    <div class="user-info">
+                        <span style="font-weight:700;">${b.name}</span>
+                        <small>Причина: ${b.reason}</small>
+                    </div>
+                    <button onclick="removeBan('${b.name}')">Разбанить</button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        window.removeBan = function(val) {
+            banList = banList.filter(b => b.name !== val);
+            localStorage.setItem(BANS_STORAGE, JSON.stringify(banList));
+            renderBanList();
+            renderAdminUsers();
+            addLog(`Разбанен: ${val}`);
+        }
+
+        // ОБЪЯВЛЕНИЕ
+        function saveBanner() {
+            const title = document.getElementById('bannerTitle').value.trim();
+            const text = document.getElementById('bannerText').value.trim();
+            const color = document.getElementById('bannerColor').value;
+            if (!title || !text) return alert('Заполните заголовок и текст');
+            
+            bannerData = { title, text, color };
+            localStorage.setItem(BANNER_STORAGE, JSON.stringify(bannerData));
+            renderBanner();
+            addLog('Обновлен баннер');
+        }
+
+        function clearBanner() {
+            bannerData = null;
+            localStorage.removeItem(BANNER_STORAGE);
+            renderBanner();
+            addLog('Баннер убран');
+        }
+
+        // ЛОГИ
+        function renderLogs() {
+            const list = document.getElementById('logList');
+            list.innerHTML = '';
+            if (logsData.length === 0) {
+                list.innerHTML = '<p style="font-size:13px; color: #999; text-align: center;">Пусто</p>';
+                return;
+            }
+            logsData.forEach(log => {
+                const div = document.createElement('div');
+                div.textContent = log;
+                list.appendChild(div);
+            });
+        }
+
+        function clearLogs() {
+            logsData = [];
+            localStorage.setItem(LOGS_STORAGE, JSON.stringify(logsData));
+            renderLogs();
+        }
 
         // ===== РЕНДЕР СТАТЕЙ =====
         function renderCodes(filterText = '') {
-            codeList.innerHTML = '';
+            const list = document.getElementById('codeList');
+            list.innerHTML = '';
             const query = filterText.toLowerCase().trim();
             const filtered = articlesDB.filter(art => {
                 if (!query) return true;
                 return art.num.toLowerCase().includes(query) || art.desc.toLowerCase().includes(query) || art.source.toLowerCase().includes(query);
             });
-            if (filtered.length === 0) { codeList.innerHTML = '<p class="empty-msg">Ничего не найдено.</p>'; return; }
+            if (filtered.length === 0) { list.innerHTML = '<p class="empty-msg">Ничего не найдено.</p>'; return; }
             filtered.forEach(art => {
                 const card = document.createElement('div');
                 card.className = 'code-card';
-                const header = document.createElement('div');
-                header.className = 'code-header';
-                const num = document.createElement('span');
-                num.className = 'code-number';
-                num.textContent = `Ст. ${art.num}`;
-                const source = document.createElement('span');
-                source.className = `code-source ${art.source === 'УК' ? 'uk' : 'koap'}`;
-                source.textContent = art.source === 'УК' ? 'УК РФ' : 'КоАП РФ';
-                header.append(num, source);
-                const desc = document.createElement('div');
-                desc.className = 'code-desc';
-                desc.textContent = art.desc;
-                const penalty = document.createElement('div');
-                penalty.className = 'code-penalty';
-                penalty.innerHTML = `<strong>Наказание:</strong> ${art.penalty}`;
-                card.append(header, desc, penalty);
-                codeList.appendChild(card);
+                card.innerHTML = `
+                    <div class="code-header">
+                        <span class="code-number">Ст. ${art.num}</span>
+                        <span class="code-source ${art.source === 'УК' ? 'uk' : 'koap'}">${art.source === 'УК' ? 'УК РФ' : 'КоАП РФ'}</span>
+                    </div>
+                    <div class="code-desc">${art.desc}</div>
+                    <div class="code-penalty"><strong>Наказание:</strong> ${art.penalty}</div>
+                `;
+                list.appendChild(card);
             });
         }
 
+        document.getElementById('codeSearch').addEventListener('input', (e) => renderCodes(e.target.value));
+
         // ===== БИНДЕРЫ =====
         function loadBinders() {
-            try {
-                const raw = localStorage.getItem(BINDERS_STORAGE);
-                if (raw) { bindersData = JSON.parse(raw); }
-            } catch (e) {}
             renderBinders();
         }
 
-        function saveBinders() {
-            localStorage.setItem(BINDERS_STORAGE, JSON.stringify(bindersData));
-        }
-
         function renderBinders() {
-            binderList.innerHTML = '';
+            const list = document.getElementById('binderList');
+            list.innerHTML = '';
             const items = bindersData[currentSubTab] || [];
             if (items.length === 0) {
-                binderList.innerHTML = '<p class="empty-msg">В этом разделе пока нет биндеров.</p>';
+                list.innerHTML = '<p class="empty-msg">В этом разделе пока нет биндеров.</p>';
                 return;
             }
             items.forEach((text, index) => {
                 const card = document.createElement('div');
                 card.className = 'binder-card';
-                const content = document.createElement('div');
-                content.className = 'binder-content';
-                content.textContent = text;
-                const actions = document.createElement('div');
-                actions.className = 'card-actions';
-                const copyBtn = document.createElement('button');
-                copyBtn.className = 'btn-icon';
-                copyBtn.textContent = 'Скопировать';
-                copyBtn.addEventListener('click', () => copyText(text, copyBtn));
-                const editBtn = document.createElement('button');
-                editBtn.className = 'btn-icon';
-                editBtn.textContent = 'Изменить';
-                editBtn.addEventListener('click', () => openEditBinder(index));
-                const delBtn = document.createElement('button');
-                delBtn.className = 'btn-icon delete';
-                delBtn.textContent = 'Удалить';
-                delBtn.addEventListener('click', () => deleteBinder(index));
-                actions.append(copyBtn, editBtn, delBtn);
-                card.append(content, actions);
-                binderList.appendChild(card);
+                card.innerHTML = `
+                    <div class="binder-content">${text}</div>
+                    <div class="card-actions">
+                        <button class="btn-icon" onclick="copyText('${text.replace(/'/g, "\\'")}', this)">Скопировать</button>
+                        <button class="btn-icon" onclick="editBinder(${index})">Изменить</button>
+                        <button class="btn-icon delete" onclick="deleteBinder(${index})">Удалить</button>
+                    </div>
+                `;
+                list.appendChild(card);
             });
         }
 
         // ===== ЗАМЕТКИ =====
         function loadNotes() {
-            try {
-                const raw = localStorage.getItem(NOTES_STORAGE);
-                if (raw) { notesData = JSON.parse(raw); }
-            } catch (e) {}
             renderNotes();
         }
 
-        function saveNotes() {
-            localStorage.setItem(NOTES_STORAGE, JSON.stringify(notesData));
-        }
-
         function renderNotes() {
-            noteList.innerHTML = '';
+            const list = document.getElementById('noteList');
+            list.innerHTML = '';
             if (notesData.length === 0) {
-                noteList.innerHTML = '<p class="empty-msg">Заметок пока нет.</p>';
+                list.innerHTML = '<p class="empty-msg">Заметок пока нет.</p>';
                 return;
             }
             notesData.forEach((note, index) => {
                 const card = document.createElement('div');
                 card.className = 'binder-card';
-                const content = document.createElement('div');
-                content.className = 'binder-content';
-                if (note.title) {
-                    const titleEl = document.createElement('div');
-                    titleEl.style.fontWeight = '700';
-                    titleEl.style.marginBottom = '6px';
-                    titleEl.style.color = 'var(--accent)';
-                    titleEl.textContent = note.title;
-                    content.appendChild(titleEl);
-                }
-                const textEl = document.createElement('div');
-                textEl.textContent = note.content;
-                content.appendChild(textEl);
-                const actions = document.createElement('div');
-                actions.className = 'card-actions';
-                const editBtn = document.createElement('button');
-                editBtn.className = 'btn-icon';
-                editBtn.textContent = 'Изменить';
-                editBtn.addEventListener('click', () => openEditNote(index));
-                const delBtn = document.createElement('button');
-                delBtn.className = 'btn-icon delete';
-                delBtn.textContent = 'Удалить';
-                delBtn.addEventListener('click', () => deleteNote(index));
-                actions.append(editBtn, delBtn);
-                card.append(content, actions);
-                noteList.appendChild(card);
+                card.innerHTML = `
+                    <div class="binder-content">
+                        ${note.title ? `<div style="font-weight:700; color:var(--accent); margin-bottom:6px;">${note.title}</div>` : ''}
+                        <div>${note.content}</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-icon" onclick="editNote(${index})">Изменить</button>
+                        <button class="btn-icon delete" onclick="deleteNote(${index})">Удалить</button>
+                    </div>
+                `;
+                list.appendChild(card);
             });
         }
 
         // ===== ВСПОМОГАТЕЛЬНЫЕ =====
-        function copyText(text, btn) {
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text).then(() => showCopied(btn)).catch(() => fallbackCopy(text, btn));
-            } else { fallbackCopy(text, btn); }
+        window.copyText = function(text, btn) {
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = 'Скопировано';
+                setTimeout(() => btn.textContent = 'Скопировать', 1500);
+            });
         }
 
-        function fallbackCopy(text, btn) {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.left = "-9999px";
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); showCopied(btn); } catch (e) { alert('Ошибка копирования'); }
-            document.body.removeChild(ta);
-        }
-
-        function showCopied(btn) {
-            const original = btn.textContent;
-            btn.textContent = 'Скопировано';
-            btn.classList.add('copied');
-            setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1500);
-        }
-
-        function deleteBinder(index) {
+        window.deleteBinder = function(index) {
             if (!confirm('Удалить этот биндер?')) return;
             bindersData[currentSubTab].splice(index, 1);
-            saveBinders();
+            localStorage.setItem(BINDERS_STORAGE, JSON.stringify(bindersData));
             renderBinders();
         }
 
-        function openCreateBinder() {
-            editingIndex = null;
-            binderInput.value = '';
-            updateModalTitle();
-            modalOverlay.classList.add('active');
-            setTimeout(() => binderInput.focus(), 50);
-        }
-
-        function openEditBinder(index) {
+        window.editBinder = function(index) {
             editingIndex = index;
-            binderInput.value = bindersData[currentSubTab][index];
-            updateModalTitle();
-            modalOverlay.classList.add('active');
-            setTimeout(() => binderInput.focus(), 50);
+            document.getElementById('modalTitle').textContent = `Редактирование биндера (${currentSubTab === 'fsb' ? 'ФСБ' : 'МВД'})`;
+            document.getElementById('binderInput').value = bindersData[currentSubTab][index];
+            document.getElementById('binderModal').classList.add('active');
         }
 
-        function updateModalTitle() {
-            const label = currentSubTab === 'fsb' ? 'ФСБ' : 'МВД';
-            modalTitle.textContent = editingIndex === null ? `Новый биндер (${label})` : `Редактирование (${label})`;
-        }
+        document.getElementById('openModalBtn').addEventListener('click', () => {
+            editingIndex = null;
+            document.getElementById('modalTitle').textContent = `Новый биндер (${currentSubTab === 'fsb' ? 'ФСБ' : 'МВД'})`;
+            document.getElementById('binderInput').value = '';
+            document.getElementById('binderModal').classList.add('active');
+        });
 
-        function closeModal() { modalOverlay.classList.remove('active'); editingIndex = null; }
+        document.getElementById('saveBinderBtn').addEventListener('click', () => {
+            const text = document.getElementById('binderInput').value.trim();
+            if (!text) return alert('Введите текст');
+            if (!bindersData[currentSubTab]) bindersData[currentSubTab] = [];
+            if (editingIndex === null) bindersData[currentSubTab].push(text);
+            else bindersData[currentSubTab][editingIndex] = text;
+            localStorage.setItem(BINDERS_STORAGE, JSON.stringify(bindersData));
+            renderBinders();
+            document.getElementById('binderModal').classList.remove('active');
+        });
 
-        function deleteNote(index) {
+        // РЕДАКТОР ЗАМЕТОК
+        window.formatNote = function(cmd) {
+            document.execCommand(cmd, false, null);
+            document.getElementById('noteEditor').focus();
+        };
+        window.changeNoteColor = function(color) {
+            document.execCommand('foreColor', false, color);
+            document.getElementById('noteEditor').focus();
+        };
+        window.changeNoteSize = function(size) {
+            document.execCommand('fontSize', false, size);
+            document.getElementById('noteEditor').focus();
+        };
+
+        document.getElementById('openNoteModalBtn').addEventListener('click', () => {
+            editingNoteIndex = null;
+            document.getElementById('noteModalTitle').textContent = 'Новая заметка';
+            document.getElementById('noteTitleInput').value = '';
+            document.getElementById('noteEditor').innerHTML = '';
+            document.getElementById('noteModal').classList.add('active');
+        });
+
+        window.editNote = function(index) {
+            editingNoteIndex = index;
+            document.getElementById('noteModalTitle').textContent = 'Редактирование заметки';
+            document.getElementById('noteTitleInput').value = notesData[index].title || '';
+            document.getElementById('noteEditor').innerHTML = notesData[index].content;
+            document.getElementById('noteModal').classList.add('active');
+        };
+
+        window.deleteNote = function(index) {
             if (!confirm('Удалить эту заметку?')) return;
             notesData.splice(index, 1);
-            saveNotes();
+            localStorage.setItem(NOTES_STORAGE, JSON.stringify(notesData));
             renderNotes();
-        }
+        };
 
-        function openCreateNote() {
-            editingNoteIndex = null;
-            noteTitleInput.value = '';
-            noteContentInput.value = '';
-            noteModalTitle.textContent = 'Новая заметка';
-            noteModalOverlay.classList.add('active');
-            setTimeout(() => noteTitleInput.focus(), 50);
-        }
+        document.getElementById('saveNoteBtn').addEventListener('click', () => {
+            const title = document.getElementById('noteTitleInput').value.trim();
+            const content = document.getElementById('noteEditor').innerHTML.trim();
+            if (!content) return alert('Введите текст');
+            if (editingNoteIndex === null) notesData.push({ title, content });
+            else notesData[editingNoteIndex] = { title, content };
+            localStorage.setItem(NOTES_STORAGE, JSON.stringify(notesData));
+            renderNotes();
+            document.getElementById('noteModal').classList.remove('active');
+        });
 
-        function openEditNote(index) {
-            editingNoteIndex = index;
-            noteTitleInput.value = notesData[index].title || '';
-            noteContentInput.value = notesData[index].content;
-            noteModalTitle.textContent = 'Редактирование заметки';
-            noteModalOverlay.classList.add('active');
-            setTimeout(() => noteContentInput.focus(), 50);
-        }
-
-        function closeNoteModal() { noteModalOverlay.classList.remove('active'); editingNoteIndex = null; }
-
-        // ===== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК =====
-        mainTabs.forEach(tab => {
+        // ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
+        document.querySelectorAll('.main-tab').forEach(tab => {
             tab.addEventListener('click', () => {
-                mainTabs.forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
                 tab.classList.add('active');
-                const target = tab.dataset.main;
-                contentCodes.classList.remove('active');
-                contentBinders.classList.remove('active');
-                contentNotes.classList.remove('active');
-                if (target === 'codes') contentCodes.classList.add('active');
-                else if (target === 'binders') contentBinders.classList.add('active');
-                else if (target === 'notes') contentNotes.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.getElementById('content-' + tab.dataset.main).classList.add('active');
             });
         });
 
-        subTabs.forEach(tab => {
+        document.querySelectorAll('.sub-tab').forEach(tab => {
             tab.addEventListener('click', () => {
-                subTabs.forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
                 tab.classList.add('active');
                 currentSubTab = tab.dataset.sub;
-                const label = currentSubTab === 'fsb' ? 'ФСБ' : 'МВД';
-                sectionTitle.textContent = `Биндеры ${label}`;
+                document.getElementById('sectionTitle').textContent = `Биндеры ${currentSubTab === 'fsb' ? 'ФСБ' : 'МВД'}`;
                 renderBinders();
             });
         });
 
-        // ===== СОБЫТИЯ =====
-        openModalBtn.addEventListener('click', openCreateBinder);
-        cancelBtn.addEventListener('click', closeModal);
-        modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
-
-        saveBtn.addEventListener('click', () => {
-            const text = binderInput.value.trim();
-            if (!text) return alert('Введите текст биндера.');
-            if (!bindersData[currentSubTab]) bindersData[currentSubTab] = [];
-            if (editingIndex === null) bindersData[currentSubTab].push(text);
-            else bindersData[currentSubTab][editingIndex] = text;
-            saveBinders();
-            renderBinders();
-            closeModal();
-        });
-
-        openNoteModalBtn.addEventListener('click', openCreateNote);
-        cancelNoteBtn.addEventListener('click', closeNoteModal);
-        noteModalOverlay.addEventListener('click', (e) => { if (e.target === noteModalOverlay) closeNoteModal(); });
-
-        saveNoteBtn.addEventListener('click', () => {
-            const content = noteContentInput.value.trim();
-            const title = noteTitleInput.value.trim();
-            if (!content) return alert('Введите текст заметки.');
-            if (editingNoteIndex === null) notesData.push({ title, content });
-            else notesData[editingNoteIndex] = { title, content };
-            saveNotes();
-            renderNotes();
-            closeNoteModal();
-        });
-
-        codeSearch.addEventListener('input', (e) => renderCodes(e.target.value));
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (modalOverlay.classList.contains('active')) closeModal();
-                if (noteModalOverlay.classList.contains('active')) closeNoteModal();
-                if (adminOverlay.classList.contains('active')) adminOverlay.classList.remove('active');
+        // ИНИЦИАЛИЗАЦИЯ
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCodes();
+            const savedSession = localStorage.getItem(SESSION_KEY);
+            if (savedSession) {
+                completeAuth(savedSession, localStorage.getItem('rp_current_user') || 'User');
             }
         });
-
-        // ===== СТАРТ =====
-        renderCodes();
-        loadBinders();
-        loadNotes();
-        checkAuth();
     </script>
 </body>
-                                                           </html>
+</html>
