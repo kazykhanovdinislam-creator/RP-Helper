@@ -45,10 +45,13 @@
         .main-tab:hover { color: var(--text-main); background: rgba(0,0,0,0.03); }
         .main-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-        .sub-tabs { display: flex; gap: 6px; margin-bottom: 24px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+        .sub-tabs { display: flex; gap: 6px; margin-bottom: 24px; border-bottom: 1px solid var(--border); overflow-x: auto; align-items: center; flex-wrap: wrap; }
         .sub-tab { background: transparent; border: none; padding: 10px 20px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 8px 8px 0 0; transition: all 0.2s; border-bottom: 2px solid transparent; white-space: nowrap; }
         .sub-tab:hover { color: var(--text-main); background: rgba(0,0,0,0.03); }
         .sub-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+        
+        .add-tab-btn { background: transparent; border: 1px dashed var(--border); color: var(--text-muted); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; margin-left: 10px; }
+        .add-tab-btn:hover { border-color: var(--accent); color: var(--accent); }
 
         .tab-content { display: none; padding: 40px 0; flex-grow: 1; animation: fadeIn 0.4s ease; }
         .tab-content.active { display: block; }
@@ -209,12 +212,12 @@
             </section>
 
             <section class="tab-content" id="content-binders">
-                <div class="sub-tabs">
-                    <button class="sub-tab active" data-sub="fsb">ФСБ</button>
-                    <button class="sub-tab" data-sub="mvd">МВД</button>
+                <!-- СЮДА ДОБАВЛЯЮТСЯ ВКЛАДКИ -->
+                <div class="sub-tabs" id="binderTabs">
+                    <!-- Вкладки будут генерироваться скриптом -->
                 </div>
                 <div class="toolbar">
-                    <h2 id="sectionTitle">Биндеры ФСБ</h2>
+                    <h2 id="sectionTitle">Биндеры</h2>
                     <button class="btn" id="openModalBtn">+ Создать биндер</button>
                 </div>
                 <div class="binder-list" id="binderList"></div>
@@ -383,16 +386,21 @@
 
         // ===== КОНСТАНТЫ =====
         const ADMIN_PASS = 'AMP-001';
-        const SESSION_KEY = 'rp_session_v8';
+        const SESSION_KEY = 'rp_session_v9';
 
-        // Глобальные переменные (будут заполнены с сервера)
+        // Глобальные переменные
         let db = {
             users: [],
             keys: [],
             bans: [],
             logs: [],
             banner: null,
-            binders: { fsb: [], mvd: [] },
+            binders: { 
+                fsb: [], 
+                mvd: [],
+                smp: [], // СМП (Скорая помощь)
+                opg: []  // ОПГ (Организованная преступная группировка)
+            },
             notes: []
         };
 
@@ -406,8 +414,13 @@
             try {
                 const res = await fetch('/api/data');
                 const data = await res.json();
+                // Если в базе нет новых вкладок, добавляем их
+                if (!data.binders.smp) data.binders.smp = [];
+                if (!data.binders.opg) data.binders.opg = [];
+                
                 db = data;
                 renderAll();
+                checkAuth();
             } catch (e) {
                 console.error('Ошибка загрузки данных:', e);
                 alert('Не удалось загрузить данные с сервера. Проверьте интернет.');
@@ -429,13 +442,13 @@
         function renderAll() {
             renderBanner();
             renderCodes();
+            renderBinderTabs(); // Рендерим вкладки
             renderBinders();
             renderNotes();
             renderAdminKeys();
             renderAdminUsers();
             renderBanList();
             renderLogs();
-            checkAuth();
         }
 
         // ===== ТЕМА =====
@@ -582,6 +595,7 @@
             document.getElementById('app-screen').style.display = 'flex';
             
             renderCodes();
+            renderBinderTabs();
             renderBinders();
             renderNotes();
         }
@@ -884,7 +898,49 @@
 
         document.getElementById('codeSearch').addEventListener('input', (e) => renderCodes(e.target.value));
 
-        // ===== БИНДЕРЫ =====
+        // ===== БИНДЕРЫ (ВКЛАДКИ) =====
+        function renderBinderTabs() {
+            const container = document.getElementById('binderTabs');
+            if (!container) return;
+            container.innerHTML = '';
+
+            // Получаем список всех вкладок из базы
+            const tabs = Object.keys(db.binders);
+            
+            tabs.forEach(tabKey => {
+                const btn = document.createElement('button');
+                btn.className = `sub-tab ${currentSubTab === tabKey ? 'active' : ''}`;
+                btn.textContent = tabKey.toUpperCase(); // Отображаем с большой буквы
+                btn.onclick = () => {
+                    currentSubTab = tabKey;
+                    document.getElementById('sectionTitle').textContent = `Биндеры ${tabKey.toUpperCase()}`;
+                    renderBinderTabs(); // Перерисовываем, чтобы активная подсветилась
+                    renderBinders();
+                };
+                container.appendChild(btn);
+            });
+
+            // Кнопка добавления новой вкладки
+            const addBtn = document.createElement('button');
+            addBtn.className = 'add-tab-btn';
+            addBtn.textContent = '+ Добавить вкладку';
+            addBtn.onclick = addNewBinderTab;
+            container.appendChild(addBtn);
+        }
+
+        function addNewBinderTab() {
+            const name = prompt('Введите название новой вкладки (например, ГИБДД, СМИ):');
+            if (!name) return;
+            const key = name.toLowerCase().trim();
+            
+            if (db.binders[key]) return alert('Такая вкладка уже существует!');
+            
+            db.binders[key] = [];
+            syncData();
+            renderBinderTabs();
+            addLog(`Создана вкладка биндеров: ${name}`);
+        }
+
         function renderBinders() {
             const list = document.getElementById('binderList');
             if (!list) return;
@@ -952,14 +1008,14 @@
 
         window.editBinder = function(index) {
             editingIndex = index;
-            document.getElementById('modalTitle').textContent = `Редактирование биндера (${currentSubTab === 'fsb' ? 'ФСБ' : 'МВД'})`;
+            document.getElementById('modalTitle').textContent = `Редактирование биндера (${currentSubTab.toUpperCase()})`;
             document.getElementById('binderInput').value = db.binders[currentSubTab][index];
             document.getElementById('binderModal').classList.add('active');
         }
 
         document.getElementById('openModalBtn').addEventListener('click', () => {
             editingIndex = null;
-            document.getElementById('modalTitle').textContent = `Новый биндер (${currentSubTab === 'fsb' ? 'ФСБ' : 'МВД'})`;
+            document.getElementById('modalTitle').textContent = `Новый биндер (${currentSubTab.toUpperCase()})`;
             document.getElementById('binderInput').value = '';
             document.getElementById('binderModal').classList.add('active');
         });
@@ -1033,20 +1089,10 @@
             });
         });
 
-        document.querySelectorAll('.sub-tab').forEach(tab => {
-            tab.addEventListener('click', () => {
-                document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-                currentSubTab = tab.dataset.sub;
-                document.getElementById('sectionTitle').textContent = `Биндеры ${currentSubTab === 'fsb' ? 'ФСБ' : 'МВД'}`;
-                renderBinders();
-            });
-        });
-
         // ИНИЦИАЛИЗАЦИЯ
         document.addEventListener('DOMContentLoaded', () => {
             loadData();
         });
     </script>
 </body>
-                    </html>
+    </html>
