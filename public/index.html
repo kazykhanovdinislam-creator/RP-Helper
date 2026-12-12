@@ -12,105 +12,113 @@
         :root {
             --bg-body: #F5F7FA; --bg-card: #FFFFFF; --text-main: #1F2937; --text-muted: #6B7280;
             --accent: #2563EB; --accent-hover: #1D4ED8; --border: #E5E7EB;
-            --shadow: 0 1px 3px rgba(0,0,0,0.08); --radius: 8px; --danger: #DC2626;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08); --radius: 10px; --danger: #DC2626;
             --snow-color: #FFFFFF;
         }
         [data-theme="dark"] {
-            --bg-body: #111827; --bg-card: #1F2937; --text-main: #F3F4F6; --text-muted: #9CA3AF;
-            --border: #374151; --shadow: 0 1px 3px rgba(0,0,0,0.3); --snow-color: #E5E7EB;
+            --bg-body: #0F172A; --bg-card: #1E293B; --text-main: #F1F5F9; --text-muted: #94A3B8;
+            --border: #334155; --shadow: 0 4px 6px -1px rgba(0,0,0,0.3); --snow-color: #E2E8F0;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: var(--bg-body); color: var(--text-main); font-family: 'Inter', sans-serif; line-height: 1.5; font-size: 15px; min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; overflow-x: hidden; }
+        body { background: var(--bg-body); color: var(--text-main); font-family: 'Inter', sans-serif; line-height: 1.6; font-size: 15px; min-height: 100vh; display: flex; flex-direction: column; transition: background 0.4s, color 0.4s; overflow-x: hidden; }
         
-        #snowfall { position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-        .snowflake { position: absolute; top: -10px; color: var(--snow-color); font-size: 1em; animation: fall linear infinite; opacity: 0.8; }
+        /* СНЕЖИНКИ (скрыты в светлой теме) */
+        #snowfall { position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; overflow: hidden; opacity: 0; transition: opacity 0.5s; }
+        [data-theme="dark"] #snowfall { opacity: 1; }
+        .snowflake { position: absolute; top: -10px; color: var(--snow-color); font-size: 1em; animation: fall linear infinite; opacity: 0.6; }
         @keyframes fall { to { transform: translateY(105vh); } }
 
         .container { max-width: 900px; margin: 0 auto; padding: 0 24px; width: 100%; position: relative; z-index: 1; }
-        header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 16px 0 0 0; position: relative; z-index: 2; }
+        
+        header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 16px 0 0 0; position: relative; z-index: 10; box-shadow: var(--shadow); }
         .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        .logo { font-size: 22px; font-weight: 600; letter-spacing: -0.3px; cursor: pointer; user-select: none; display: inline-block; }
+        .logo { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; cursor: pointer; user-select: none; display: inline-block; }
         .logo span { color: var(--accent); }
         .header-actions { display: flex; gap: 10px; align-items: center; }
-        .theme-toggle { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; font-family: 'Inter', sans-serif; transition: all 0.2s; }
-        .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+        
+        .btn-nav { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; font-family: 'Inter', sans-serif; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+        .btn-nav:hover { border-color: var(--accent); color: var(--accent); background: rgba(37,99,235,0.05); }
+        .btn-nav.logout:hover { border-color: var(--danger); color: var(--danger); background: rgba(220,38,38,0.05); }
 
         .main-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); overflow-x: auto; }
-        .main-tab { background: transparent; border: none; padding: 12px 20px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: var(--radius) var(--radius) 0 0; transition: all 0.2s; border-bottom: 3px solid transparent; white-space: nowrap; }
+        .main-tab { background: transparent; border: none; padding: 12px 24px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 8px 8px 0 0; transition: all 0.2s; border-bottom: 3px solid transparent; white-space: nowrap; }
         .main-tab:hover { color: var(--text-main); background: rgba(0,0,0,0.03); }
         .main-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
         .sub-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--border); overflow-x: auto; }
-        .sub-tab { background: transparent; border: none; padding: 8px 16px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: var(--text-muted); cursor: pointer; border-radius: var(--radius) var(--radius) 0 0; transition: all 0.2s; border-bottom: 2px solid transparent; white-space: nowrap; }
+        .sub-tab { background: transparent; border: none; padding: 8px 16px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: var(--text-muted); cursor: pointer; border-radius: 8px 8px 0 0; transition: all 0.2s; border-bottom: 2px solid transparent; white-space: nowrap; }
         .sub-tab:hover { color: var(--text-main); background: rgba(0,0,0,0.03); }
         .sub-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-        .tab-content { display: none; padding: 32px 0; flex-grow: 1; }
+        .tab-content { display: none; padding: 32px 0; flex-grow: 1; animation: fadeIn 0.3s ease; }
         .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
         .search-wrapper { margin-bottom: 24px; position: relative; }
-        .search-input { width: 100%; padding: 14px 16px 14px 44px; font-family: 'Inter', sans-serif; font-size: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); color: var(--text-main); box-shadow: var(--shadow); transition: border-color 0.2s; }
-        .search-input:focus { outline: none; border-color: var(--accent); }
-        .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 18px; }
+        .search-input { width: 100%; padding: 16px 16px 16px 48px; font-family: 'Inter', sans-serif; font-size: 16px; border: 2px solid var(--border); border-radius: var(--radius); background: var(--bg-card); color: var(--text-main); box-shadow: var(--shadow); transition: all 0.2s; }
+        .search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,0.1); }
+        .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 20px; }
 
-        .code-list { display: flex; flex-direction: column; gap: 12px; }
-        .code-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
-        .code-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
-        .code-number { font-weight: 700; font-size: 18px; color: var(--accent); }
-        .code-source { font-size: 12px; font-weight: 600; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; background: #E5E7EB; color: #4B5563; }
-        [data-theme="dark"] .code-source { background: #374151; color: #D1D5DB; }
+        .code-list { display: flex; flex-direction: column; gap: 16px; }
+        .code-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px; transition: transform 0.2s, box-shadow 0.2s; }
+        .code-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .code-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
+        .code-number { font-weight: 800; font-size: 20px; color: var(--accent); }
+        .code-source { font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 6px 12px; border-radius: 6px; background: #E5E7EB; color: #4B5563; letter-spacing: 0.5px; }
+        [data-theme="dark"] .code-source { background: #334155; color: #E2E8F0; }
         .code-source.uk { background: #FEE2E2; color: #991B1B; }
         [data-theme="dark"] .code-source.uk { background: #7F1D1D; color: #FCA5A5; }
         .code-source.koap { background: #DBEAFE; color: #1E40AF; }
         [data-theme="dark"] .code-source.koap { background: #1E3A8A; color: #93C5FD; }
-        .code-source.fz { background: #FEF3C7; color: #92400E; }
-        [data-theme="dark"] .code-source.fz { background: #78350F; color: #FCD34D; }
 
-        .code-desc { color: var(--text-main); font-size: 15px; font-weight: 500; }
-        .code-penalty { background: #F9FAFB; padding: 12px 16px; border-radius: 6px; border-left: 3px solid var(--accent); font-size: 14px; color: var(--text-main); }
-        [data-theme="dark"] .code-penalty { background: #111827; }
-        .code-penalty strong { display: block; margin-bottom: 4px; }
+        .code-desc { color: var(--text-main); font-size: 16px; font-weight: 600; }
+        .code-penalty { background: #F8FAFC; padding: 16px; border-radius: 8px; border-left: 4px solid var(--accent); font-size: 14px; color: var(--text-main); }
+        [data-theme="dark"] .code-penalty { background: #0F172A; }
+        .code-penalty strong { display: block; margin-bottom: 6px; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
 
         .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px; }
-        .toolbar h2 { font-size: 20px; font-weight: 600; }
-        .btn { background: var(--accent); color: #fff; border: none; padding: 10px 20px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; border-radius: var(--radius); cursor: pointer; transition: background 0.2s; box-shadow: var(--shadow); white-space: nowrap; }
-        .btn:hover { background: var(--accent-hover); }
+        .toolbar h2 { font-size: 22px; font-weight: 700; }
+        .btn { background: var(--accent); color: #fff; border: none; padding: 12px 24px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; border-radius: var(--radius); cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(37,99,235,0.2); white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+        .btn:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 6px 8px -1px rgba(37,99,235,0.3); }
 
-        .binder-list { display: flex; flex-direction: column; gap: 12px; }
-        .binder-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; box-shadow: var(--shadow); animation: fadeIn 0.2s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-        .binder-content { flex-grow: 1; white-space: pre-wrap; word-break: break-word; font-size: 15px; color: var(--text-main); padding-top: 4px; }
+        .binder-list { display: flex; flex-direction: column; gap: 16px; }
+        .binder-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; box-shadow: var(--shadow); transition: all 0.2s; }
+        .binder-card:hover { border-color: var(--accent); }
+        .binder-content { flex-grow: 1; white-space: pre-wrap; word-break: break-word; font-size: 15px; color: var(--text-main); padding-top: 4px; line-height: 1.7; }
         .card-actions { display: flex; gap: 8px; flex-shrink: 0; }
-        .btn-icon { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 6px; transition: all 0.2s; white-space: nowrap; }
-        .btn-icon:hover { border-color: var(--accent); color: var(--accent); }
-        .btn-icon.delete:hover { border-color: var(--danger); color: var(--danger); }
+        .btn-icon { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 8px 14px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; border-radius: 8px; transition: all 0.2s; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-icon:hover { border-color: var(--accent); color: var(--accent); background: rgba(37,99,235,0.05); }
+        .btn-icon.delete:hover { border-color: var(--danger); color: var(--danger); background: rgba(220,38,38,0.05); }
         .btn-icon.copied { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-        .empty-msg { color: var(--text-muted); text-align: center; padding: 40px 20px; background: var(--bg-card); border: 1px dashed var(--border); border-radius: var(--radius); font-size: 14px; }
+        .empty-msg { color: var(--text-muted); text-align: center; padding: 60px 20px; background: var(--bg-card); border: 2px dashed var(--border); border-radius: var(--radius); font-size: 15px; font-weight: 500; }
 
-        .modal-overlay { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.5); display: none; justify-content: center; align-items: center; z-index: 100; padding: 20px; }
-        .modal-overlay.active { display: flex; }
-        .modal { background: var(--bg-card); padding: 28px; width: 100%; max-width: 480px; border-radius: var(--radius); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
-        .modal h3 { margin-bottom: 16px; font-size: 18px; font-weight: 600; }
-        .modal textarea, .modal input[type="text"], .modal input[type="password"] { width: 100%; padding: 12px; font-family: 'Inter', sans-serif; font-size: 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card); color: var(--text-main); margin-bottom: 20px; }
-        .modal textarea { height: 140px; resize: vertical; }
-        .modal textarea:focus, .modal input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
-        .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
-        .btn-secondary { background: transparent; color: var(--text-main); border: 1px solid var(--border); padding: 10px 20px; cursor: pointer; border-radius: var(--radius); font-size: 14px; font-weight: 500; font-family: 'Inter', sans-serif; transition: background 0.2s; }
-        .btn-secondary:hover { background: rgba(0,0,0,0.05); }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+        .modal-overlay.active { display: flex; animation: fadeIn 0.2s ease; }
+        .modal { background: var(--bg-card); padding: 32px; width: 100%; max-width: 500px; border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); transform: translateY(0); transition: transform 0.3s; }
+        .modal h3 { margin-bottom: 20px; font-size: 20px; font-weight: 700; }
+        .modal textarea, .modal input[type="text"], .modal input[type="password"] { width: 100%; padding: 14px; font-family: 'Inter', sans-serif; font-size: 15px; border: 2px solid var(--border); border-radius: 10px; background: var(--bg-body); color: var(--text-main); margin-bottom: 20px; transition: border-color 0.2s; }
+        .modal textarea { height: 150px; resize: vertical; }
+        .modal textarea:focus, .modal input:focus { outline: none; border-color: var(--accent); }
+        .modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
+        .btn-secondary { background: transparent; color: var(--text-main); border: 2px solid var(--border); padding: 12px 24px; cursor: pointer; border-radius: var(--radius); font-size: 15px; font-weight: 600; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+        .btn-secondary:hover { background: var(--border); }
 
-        .admin-key-list { display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto; margin-bottom: 20px; padding: 10px; background: #F9FAFB; border: 1px solid var(--border); border-radius: 6px; }
-        .admin-key-item { display: flex; justify-content: space-between; align-items: center; padding: 8px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; font-family: monospace; font-size: 14px; }
-        .admin-key-item button { background: transparent; border: none; color: var(--danger); cursor: pointer; font-size: 12px; }
+        /* АДМИНКА */
+        .admin-key-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; margin-bottom: 24px; padding: 12px; background: var(--bg-body); border: 1px solid var(--border); border-radius: 8px; }
+        .admin-key-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; font-family: 'Courier New', monospace; font-size: 15px; font-weight: 600; letter-spacing: 1px; }
+        .admin-key-item button { background: transparent; border: none; color: var(--danger); cursor: pointer; font-size: 13px; font-weight: 700; transition: opacity 0.2s; }
+        .admin-key-item button:hover { opacity: 0.7; }
 
         @media (max-width: 700px) {
             .toolbar { flex-direction: column; align-items: flex-start; }
             .binder-card { flex-direction: column; align-items: stretch; }
-            .card-actions { justify-content: stretch; }
-            .btn-icon { flex: 1; text-align: center; }
+            .card-actions { justify-content: stretch; flex-wrap: wrap; }
+            .btn-icon { flex: 1; justify-content: center; }
             .main-tabs { overflow-x: auto; }
-            .main-tab { padding: 10px 14px; font-size: 14px; }
-            .header-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .main-tab { padding: 10px 16px; font-size: 14px; }
+            .header-top { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .header-actions { width: 100%; justify-content: space-between; }
         }
     </style>
 </head>
@@ -119,13 +127,13 @@
     <div id="snowfall"></div>
 
     <!-- ЭКРАН ВХОДА -->
-    <div id="login-screen" style="position: fixed; inset: 0; background: var(--bg-body); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1000; padding: 20px; text-align: center;">
-        <div class="modal" style="max-width: 400px; position: relative; z-index: 1001;">
-            <h3>Вход в RP-Helper</h3>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">🎄 С наступающим Новым Годом!</p>
-            <input type="text" id="loginKeyInput" placeholder="Введите ключ доступа" style="text-align: center; letter-spacing: 1px; font-weight: 600;">
-            <button class="btn" id="loginBtn" style="width: 100%;">Войти</button>
-            <div id="loginError" style="color: var(--danger); font-size: 14px; margin-top: 15px; display: none;"></div>
+    <div id="login-screen" style="position: fixed; inset: 0; background: var(--bg-body); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2000; padding: 20px; text-align: center;">
+        <div class="modal" style="max-width: 420px; position: relative; z-index: 2001;">
+            <h3 style="font-size: 24px; margin-bottom: 8px;">RP-Helper</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">Введите ключ доступа для входа</p>
+            <input type="text" id="loginKeyInput" placeholder="AAA-000" style="text-align: center; letter-spacing: 2px; font-weight: 700; font-size: 18px; text-transform: uppercase;">
+            <button class="btn" id="loginBtn" style="width: 100%; justify-content: center; padding: 14px;">Войти</button>
+            <div id="loginError" style="color: var(--danger); font-size: 14px; margin-top: 16px; display: none; font-weight: 600;"></div>
         </div>
     </div>
 
@@ -136,12 +144,12 @@
                 <div class="header-top">
                     <div class="logo" id="secretLogo">RP-<span>Helper</span></div>
                     <div class="header-actions">
-                        <button class="theme-toggle" id="themeToggle">🌙 Тёмная тема</button>
+                        <button class="btn-nav" id="themeToggle">🌙 Тема</button>
+                        <button class="btn-nav logout" id="logoutBtn">Выйти</button>
                     </div>
                 </div>
                 <div class="main-tabs">
-                    <button class="main-tab active" data-main="codes">УК РФ & КоАП РФ</button>
-                    <button class="main-tab" data-main="fz">ФЗ</button>
+                    <button class="main-tab active" data-main="codes">УК & КоАП</button>
                     <button class="main-tab" data-main="binders">Биндеры</button>
                     <button class="main-tab" data-main="notes">Заметки</button>
                 </div>
@@ -153,17 +161,9 @@
             <section class="tab-content active" id="content-codes">
                 <div class="search-wrapper">
                     <span class="search-icon">🔍</span>
-                    <input type="text" id="codeSearch" class="search-input" placeholder="Поиск статьи (номер, ключевое слово, кодекс)">
+                    <input type="text" id="codeSearch" class="search-input" placeholder="Поиск по номеру или ключевому слову...">
                 </div>
                 <div class="code-list" id="codeList"></div>
-            </section>
-
-            <section class="tab-content" id="content-fz">
-                <div class="search-wrapper">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" id="fzSearch" class="search-input" placeholder="Поиск по ФЗ (О полиции, О ФСБ)">
-                </div>
-                <div class="code-list" id="fzList"></div>
             </section>
 
             <section class="tab-content" id="content-binders">
@@ -207,7 +207,7 @@
     <div class="modal-overlay" id="noteModalOverlay">
         <div class="modal">
             <h3 id="noteModalTitle">Новая заметка</h3>
-            <input type="text" id="noteTitleInput" placeholder="Заголовок (необязательно)" style="margin-bottom: 10px;">
+            <input type="text" id="noteTitleInput" placeholder="Заголовок (необязательно)">
             <textarea id="noteContentInput" placeholder="Текст заметки..."></textarea>
             <div class="modal-actions">
                 <button class="btn-secondary" id="cancelNoteBtn">Отмена</button>
@@ -229,15 +229,15 @@
             </div>
             
             <div id="adminPanelBlock" style="display: none;">
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">Активные ключи:</p>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; font-weight: 600;">Активные ключи:</p>
                 <div class="admin-key-list" id="adminKeyList"></div>
                 
-                <button class="btn" id="generateKeyBtn" style="width: 100%; margin-bottom: 20px;">Сгенерировать новый ключ</button>
+                <button class="btn" id="generateKeyBtn" style="width: 100%; margin-bottom: 24px; justify-content: center;">Сгенерировать новый ключ</button>
                 
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 5px;">Деактивировать ключ:</p>
-                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-                    <input type="text" id="deactivateKeyInput" placeholder="Введите ключ" style="margin-bottom: 0;">
-                    <button class="btn" id="deactivateKeyBtn" style="background: var(--danger); border-color: var(--danger);">Сжечь</button>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; font-weight: 600;">Деактивировать ключ:</p>
+                <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+                    <input type="text" id="deactivateKeyInput" placeholder="AAA-000" style="margin-bottom: 0; text-transform: uppercase;">
+                    <button class="btn" id="deactivateKeyBtn" style="background: var(--danger); box-shadow: none;">Сжечь</button>
                 </div>
 
                 <div class="modal-actions">
@@ -251,16 +251,15 @@
         // ===== СНЕЖИНКИ =====
         function createSnowfall() {
             const container = document.getElementById('snowfall');
-            const count = 50;
+            const count = 40;
             for (let i = 0; i < count; i++) {
                 const flake = document.createElement('div');
                 flake.className = 'snowflake';
                 flake.innerHTML = '❄';
                 flake.style.left = Math.random() * 100 + 'vw';
-                flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                flake.style.animationDuration = (Math.random() * 4 + 4) + 's';
                 flake.style.animationDelay = Math.random() * 5 + 's';
-                flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
-                flake.style.opacity = Math.random() * 0.6 + 0.4;
+                flake.style.fontSize = (Math.random() * 8 + 10) + 'px';
                 container.appendChild(flake);
             }
         }
@@ -268,7 +267,6 @@
 
         // ===== БАЗА СТАТЕЙ =====
         const articlesDB = [
-            // УК РФ
             { num: "105", source: "УК", desc: "Убийство", penalty: "Лишение свободы 6-15 лет (ч.1). При отягчающих — до пожизненного." },
             { num: "111", source: "УК", desc: "Умышленное причинение тяжкого вреда здоровью", penalty: "Лишение свободы до 8 лет (ч.1)." },
             { num: "112", source: "УК", desc: "Умышленное причинение средней тяжести вреда здоровью", penalty: "Лишение свободы до 3 лет." },
@@ -295,7 +293,6 @@
             { num: "319", source: "УК", desc: "Оскорбление представителя власти", penalty: "Штраф до 40 000 руб." },
             { num: "327", source: "УК", desc: "Подделка документов", penalty: "Лишение свободы до 2 лет." },
             
-            // КоАП РФ
             { num: "12.7", source: "КоАП", desc: "Управление ТС без прав", penalty: "Штраф 5 000-15 000 руб." },
             { num: "12.8", source: "КоАП", desc: "Управление ТС в состоянии опьянения", penalty: "Штраф 45 000 руб. с лишением прав 1.5-2 года." },
             { num: "12.9", source: "КоАП", desc: "Превышение скорости", penalty: "Штраф 750-7 500 руб." },
@@ -311,19 +308,6 @@
             { num: "20.22", source: "КоАП", desc: "Нахождение несовершеннолетних в состоянии опьянения", penalty: "Штраф на родителей 1 500-2 000 руб." },
             { num: "6.8", source: "КоАП", desc: "Незаконный оборот наркотиков", penalty: "Штраф 4 000-5 000 руб. или арест до 15 суток." },
             { num: "6.9", source: "КоАП", desc: "Потребление наркотиков без назначения врача", penalty: "Штраф 4 000-5 000 руб. или арест до 15 суток." },
-            { num: "7.1", source: "КоАП", desc: "Самовольное занятие земельного участка", penalty: "Штраф 500-1 000 руб." },
-            { num: "7.2", source: "КоАП", desc: "Уничтожение чужого имущества", penalty: "Штраф 300-500 руб." },
-        ];
-
-        // ===== БАЗА ФЗ =====
-        const fzDB = [
-            { num: "Ст. 1", source: "ФЗ О полиции", desc: "Назначение полиции", penalty: "Полиция предназначена для защиты жизни, здоровья, прав и свобод граждан РФ, иностранных граждан, лиц без гражданства, для противодействия преступности, охраны общественного порядка, собственности и для обеспечения общественной безопасности." },
-            { num: "Ст. 2", source: "ФЗ О полиции", desc: "Основные направления деятельности", penalty: "Защита личности, общества, государства; предупреждение и пресечение преступлений; выявление и раскрытие преступлений; розыск лиц; производство по делам об административных правонарушениях; обеспечение безопасности дорожного движения." },
-            { num: "Ст. 5", source: "ФЗ О полиции", desc: "Соблюдение прав и свобод", penalty: "Запрещается прибегать к пыткам, насилию. При обращении сотрудник обязан назвать должность, звание, фамилию, предъявить удостоверение, сообщить причину." },
-            { num: "Ст. 12", source: "ФЗ О полиции", desc: "Обязанности полиции", penalty: "Принимать заявления; прибывать на место; оказывать первую помощь; выявлять причины преступлений; обеспечивать безопасность; осуществлять розыск; надзор за дорожным движением." },
-            { num: "Ст. 1", source: "ФЗ О ФСБ", desc: "ФСБ и ее назначение", penalty: "Федеральная служба безопасности — единая централизованная система органов, осуществляющая решение задач по обеспечению безопасности РФ. Руководство осуществляет Президент РФ." },
-            { num: "Ст. 8", source: "ФЗ О ФСБ", desc: "Направления деятельности", penalty: "Контрразведывательная деятельность; борьба с терроризмом; борьба с преступностью; разведывательная деятельность; пограничная деятельность; обеспечение информационной безопасности." },
-            { num: "Ст. 13", source: "ФЗ О ФСБ", desc: "Права органов ФСБ", penalty: "Устанавливать конфиденциальные отношения; использовать специальные методы; проводить ОРМ; использовать спецназ; осуществлять проникновение в спецслужбы; осуществлять дознание." },
         ];
 
         // ===== ЭЛЕМЕНТЫ =====
@@ -332,18 +316,16 @@
         const loginKeyInput = document.getElementById('loginKeyInput');
         const loginBtn = document.getElementById('loginBtn');
         const loginError = document.getElementById('loginError');
+        const logoutBtn = document.getElementById('logoutBtn');
 
         const mainTabs = document.querySelectorAll('.main-tab');
         const subTabs = document.querySelectorAll('.sub-tab');
         const contentCodes = document.getElementById('content-codes');
-        const contentFz = document.getElementById('content-fz');
         const contentBinders = document.getElementById('content-binders');
         const contentNotes = document.getElementById('content-notes');
         
         const codeSearch = document.getElementById('codeSearch');
         const codeList = document.getElementById('codeList');
-        const fzSearch = document.getElementById('fzSearch');
-        const fzList = document.getElementById('fzList');
         
         const openModalBtn = document.getElementById('openModalBtn');
         const modalOverlay = document.getElementById('modalOverlay');
@@ -380,9 +362,10 @@
         // ===== КОНСТАНТЫ =====
         const ADMIN_PASSWORD = 'AMP-001';
         const DEV_KEY = 'AMP-001'; 
-        const KEYS_STORAGE = 'rp_helper_keys_v3';
-        const BINDERS_STORAGE = 'rp_helper_binders_v3';
-        const NOTES_STORAGE = 'rp_helper_notes_v3';
+        const KEYS_STORAGE = 'rp_helper_keys_v4';
+        const BINDERS_STORAGE = 'rp_helper_binders_v4';
+        const NOTES_STORAGE = 'rp_helper_notes_v4';
+        const SESSION_KEY = 'rp_session';
 
         let currentSubTab = 'fsb';
         let editingIndex = null;
@@ -395,10 +378,10 @@
         function applyTheme(theme) {
             if (theme === 'dark') {
                 document.body.setAttribute('data-theme', 'dark');
-                themeToggle.textContent = '☀️ Светлая тема';
+                themeToggle.textContent = '☀️ Светлая';
             } else {
                 document.body.removeAttribute('data-theme');
-                themeToggle.textContent = '🌙 Тёмная тема';
+                themeToggle.textContent = '🌙 Тёмная';
             }
         }
         try {
@@ -413,9 +396,9 @@
             try { localStorage.setItem('theme', newTheme); } catch (e) {}
         });
 
-        // ===== ЛОГИКА ВХОДА =====
+        // ===== ЛОГИКА ВХОДА / ВЫХОДА =====
         function checkAuth() {
-            const savedSession = localStorage.getItem('rp_session');
+            const savedSession = localStorage.getItem(SESSION_KEY);
             if (savedSession === DEV_KEY || (savedSession && activeKeys.includes(savedSession))) {
                 loginScreen.style.display = 'none';
                 appScreen.style.display = 'flex';
@@ -430,20 +413,40 @@
             if (!key) { loginError.textContent = 'Введите ключ'; loginError.style.display = 'block'; return; }
 
             if (key === DEV_KEY) {
-                localStorage.setItem('rp_session', DEV_KEY);
+                localStorage.setItem(SESSION_KEY, DEV_KEY);
                 loginScreen.style.display = 'none';
                 appScreen.style.display = 'flex';
                 return;
             }
 
             if (activeKeys.includes(key)) {
-                localStorage.setItem('rp_session', key);
+                // Ключ действителен, но НЕ удаляем его здесь (он сгорит при выходе)
+                localStorage.setItem(SESSION_KEY, key);
                 loginScreen.style.display = 'none';
                 appScreen.style.display = 'flex';
             } else {
                 loginError.textContent = 'Неверный или деактивированный ключ';
                 loginError.style.display = 'block';
             }
+        });
+
+        // ВЫХОД (Ключ сгорает)
+        logoutBtn.addEventListener('click', () => {
+            if (!confirm('Вы уверены? Ваш ключ сгорит, и для нового входа потребуется другой.')) return;
+            
+            const currentSession = localStorage.getItem(SESSION_KEY);
+            
+            // Если это был не DEV_KEY, удаляем его из активных
+            if (currentSession && currentSession !== DEV_KEY) {
+                activeKeys = activeKeys.filter(k => k !== currentSession);
+                localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
+            }
+
+            localStorage.removeItem(SESSION_KEY);
+            loginKeyInput.value = '';
+            loginError.style.display = 'none';
+            loginScreen.style.display = 'flex';
+            appScreen.style.display = 'none';
         });
 
         // ===== АДМИН ПАНЕЛЬ =====
@@ -480,7 +483,7 @@
         function renderAdminKeys() {
             adminKeyList.innerHTML = '';
             if (activeKeys.length === 0) {
-                adminKeyList.innerHTML = '<p style="font-size:12px; color: #999;">Нет активных ключей</p>';
+                adminKeyList.innerHTML = '<p style="font-size:13px; color: #999; text-align: center;">Нет активных ключей</p>';
                 return;
             }
             activeKeys.forEach(k => {
@@ -500,7 +503,6 @@
             activeKeys.push(newKey);
             localStorage.setItem(KEYS_STORAGE, JSON.stringify(activeKeys));
             renderAdminKeys();
-            alert(`Ключ ${newKey} создан!`);
         });
 
         window.deleteKey = function(key) {
@@ -550,37 +552,6 @@
                 penalty.innerHTML = `<strong>Наказание:</strong> ${art.penalty}`;
                 card.append(header, desc, penalty);
                 codeList.appendChild(card);
-            });
-        }
-
-        function renderFz(filterText = '') {
-            fzList.innerHTML = '';
-            const query = filterText.toLowerCase().trim();
-            const filtered = fzDB.filter(art => {
-                if (!query) return true;
-                return art.num.toLowerCase().includes(query) || art.desc.toLowerCase().includes(query) || art.source.toLowerCase().includes(query);
-            });
-            if (filtered.length === 0) { fzList.innerHTML = '<p class="empty-msg">Ничего не найдено.</p>'; return; }
-            filtered.forEach(art => {
-                const card = document.createElement('div');
-                card.className = 'code-card';
-                const header = document.createElement('div');
-                header.className = 'code-header';
-                const num = document.createElement('span');
-                num.className = 'code-number';
-                num.textContent = art.num;
-                const source = document.createElement('span');
-                source.className = 'code-source fz';
-                source.textContent = art.source;
-                header.append(num, source);
-                const desc = document.createElement('div');
-                desc.className = 'code-desc';
-                desc.textContent = art.desc;
-                const penalty = document.createElement('div');
-                penalty.className = 'code-penalty';
-                penalty.textContent = art.penalty;
-                card.append(header, desc, penalty);
-                fzList.appendChild(card);
             });
         }
 
@@ -656,8 +627,9 @@
                 content.className = 'binder-content';
                 if (note.title) {
                     const titleEl = document.createElement('div');
-                    titleEl.style.fontWeight = '600';
-                    titleEl.style.marginBottom = '4px';
+                    titleEl.style.fontWeight = '700';
+                    titleEl.style.marginBottom = '6px';
+                    titleEl.style.color = 'var(--accent)';
                     titleEl.textContent = note.title;
                     content.appendChild(titleEl);
                 }
@@ -769,11 +741,9 @@
                 tab.classList.add('active');
                 const target = tab.dataset.main;
                 contentCodes.classList.remove('active');
-                contentFz.classList.remove('active');
                 contentBinders.classList.remove('active');
                 contentNotes.classList.remove('active');
                 if (target === 'codes') contentCodes.classList.add('active');
-                else if (target === 'fz') contentFz.classList.add('active');
                 else if (target === 'binders') contentBinders.classList.add('active');
                 else if (target === 'notes') contentNotes.classList.add('active');
             });
@@ -822,7 +792,6 @@
         });
 
         codeSearch.addEventListener('input', (e) => renderCodes(e.target.value));
-        fzSearch.addEventListener('input', (e) => renderFz(e.target.value));
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
@@ -834,10 +803,9 @@
 
         // ===== СТАРТ =====
         renderCodes();
-        renderFz();
         loadBinders();
         loadNotes();
         checkAuth();
     </script>
 </body>
-                                                                              </html>
+                                                           </html>
