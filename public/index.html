@@ -10,319 +10,98 @@
     
     <style>
         :root {
-            --bg-body: #F5F7FA;
-            --bg-card: #FFFFFF;
-            --text-main: #1F2937;
-            --text-muted: #6B7280;
-            --accent: #2563EB;
-            --accent-hover: #1D4ED8;
-            --border: #E5E7EB;
-            --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
-            --radius: 8px;
-            --danger: #DC2626;
+            --bg-body: #F5F7FA; --bg-card: #FFFFFF; --text-main: #1F2937; --text-muted: #6B7280;
+            --accent: #2563EB; --accent-hover: #1D4ED8; --border: #E5E7EB;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08); --radius: 8px; --danger: #DC2626;
+            --snow-color: #FFFFFF;
         }
-
+        [data-theme="dark"] {
+            --bg-body: #111827; --bg-card: #1F2937; --text-main: #F3F4F6; --text-muted: #9CA3AF;
+            --border: #374151; --shadow: 0 1px 3px rgba(0,0,0,0.3); --snow-color: #E5E7EB;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg-body); color: var(--text-main); font-family: 'Inter', sans-serif; line-height: 1.5; font-size: 15px; min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; overflow-x: hidden; }
+        
+        #snowfall { position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .snowflake { position: absolute; top: -10px; color: var(--snow-color); font-size: 1em; animation: fall linear infinite; opacity: 0.8; }
+        @keyframes fall { to { transform: translateY(105vh); } }
 
-        body {
-            background: var(--bg-body);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.5;
-            font-size: 15px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; width: 100%; }
-
-        header {
-            background: var(--bg-card);
-            border-bottom: 1px solid var(--border);
-            padding: 16px 0 0 0;
-        }
-
-        .logo { font-size: 22px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 16px; cursor: pointer; user-select: none; display: inline-block; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; width: 100%; position: relative; z-index: 1; }
+        header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 16px 0 0 0; position: relative; z-index: 2; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .logo { font-size: 22px; font-weight: 600; letter-spacing: -0.3px; cursor: pointer; user-select: none; display: inline-block; }
         .logo span { color: var(--accent); }
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+        .theme-toggle { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+        .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
 
-        .main-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); }
-
-        .main-tab {
-            background: transparent;
-            border: none;
-            padding: 12px 24px;
-            font-family: 'Inter', sans-serif;
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--text-muted);
-            cursor: pointer;
-            border-radius: var(--radius) var(--radius) 0 0;
-            transition: all 0.2s;
-            border-bottom: 3px solid transparent;
-        }
-
-        .main-tab:hover { color: var(--text-main); background: #F3F4F6; }
+        .main-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+        .main-tab { background: transparent; border: none; padding: 12px 20px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: var(--radius) var(--radius) 0 0; transition: all 0.2s; border-bottom: 3px solid transparent; white-space: nowrap; }
+        .main-tab:hover { color: var(--text-main); background: rgba(0,0,0,0.03); }
         .main-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-        .sub-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
-
-        .sub-tab {
-            background: transparent;
-            border: none;
-            padding: 8px 16px;
-            font-family: 'Inter', sans-serif;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-muted);
-            cursor: pointer;
-            border-radius: var(--radius) var(--radius) 0 0;
-            transition: all 0.2s;
-            border-bottom: 2px solid transparent;
-        }
-
-        .sub-tab:hover { color: var(--text-main); background: #F3F4F6; }
+        .sub-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+        .sub-tab { background: transparent; border: none; padding: 8px 16px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: var(--text-muted); cursor: pointer; border-radius: var(--radius) var(--radius) 0 0; transition: all 0.2s; border-bottom: 2px solid transparent; white-space: nowrap; }
+        .sub-tab:hover { color: var(--text-main); background: rgba(0,0,0,0.03); }
         .sub-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
         .tab-content { display: none; padding: 32px 0; flex-grow: 1; }
         .tab-content.active { display: block; }
 
         .search-wrapper { margin-bottom: 24px; position: relative; }
-
-        .search-input {
-            width: 100%;
-            padding: 14px 16px 14px 44px;
-            font-family: 'Inter', sans-serif;
-            font-size: 16px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            background: var(--bg-card);
-            color: var(--text-main);
-            box-shadow: var(--shadow);
-            transition: border-color 0.2s;
-        }
-
+        .search-input { width: 100%; padding: 14px 16px 14px 44px; font-family: 'Inter', sans-serif; font-size: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); color: var(--text-main); box-shadow: var(--shadow); transition: border-color 0.2s; }
         .search-input:focus { outline: none; border-color: var(--accent); }
-        
-        .search-icon {
-            position: absolute;
-            left: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 18px;
-        }
+        .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 18px; }
 
         .code-list { display: flex; flex-direction: column; gap: 12px; }
-
-        .code-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .code-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 8px;
-            border-bottom: 1px dashed var(--border);
-        }
-
+        .code-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
+        .code-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
         .code-number { font-weight: 700; font-size: 18px; color: var(--accent); }
-
-        .code-source {
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            padding: 4px 10px;
-            border-radius: 4px;
-            background: #E5E7EB;
-            color: #4B5563;
-        }
-
+        .code-source { font-size: 12px; font-weight: 600; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; background: #E5E7EB; color: #4B5563; }
+        [data-theme="dark"] .code-source { background: #374151; color: #D1D5DB; }
         .code-source.uk { background: #FEE2E2; color: #991B1B; }
+        [data-theme="dark"] .code-source.uk { background: #7F1D1D; color: #FCA5A5; }
         .code-source.koap { background: #DBEAFE; color: #1E40AF; }
+        [data-theme="dark"] .code-source.koap { background: #1E3A8A; color: #93C5FD; }
+        .code-source.fz { background: #FEF3C7; color: #92400E; }
+        [data-theme="dark"] .code-source.fz { background: #78350F; color: #FCD34D; }
 
         .code-desc { color: var(--text-main); font-size: 15px; font-weight: 500; }
-
-        .code-penalty {
-            background: #F9FAFB;
-            padding: 12px 16px;
-            border-radius: 6px;
-            border-left: 3px solid var(--accent);
-            font-size: 14px;
-            color: #374151;
-        }
-
-        .code-penalty strong { color: var(--text-main); display: block; margin-bottom: 4px; }
+        .code-penalty { background: #F9FAFB; padding: 12px 16px; border-radius: 6px; border-left: 3px solid var(--accent); font-size: 14px; color: var(--text-main); }
+        [data-theme="dark"] .code-penalty { background: #111827; }
+        .code-penalty strong { display: block; margin-bottom: 4px; }
 
         .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px; }
         .toolbar h2 { font-size: 20px; font-weight: 600; }
-
-        .btn {
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            font-family: 'Inter', sans-serif;
-            font-size: 14px;
-            font-weight: 500;
-            border-radius: var(--radius);
-            cursor: pointer;
-            transition: background 0.2s;
-            box-shadow: var(--shadow);
-            white-space: nowrap;
-        }
+        .btn { background: var(--accent); color: #fff; border: none; padding: 10px 20px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; border-radius: var(--radius); cursor: pointer; transition: background 0.2s; box-shadow: var(--shadow); white-space: nowrap; }
         .btn:hover { background: var(--accent-hover); }
 
         .binder-list { display: flex; flex-direction: column; gap: 12px; }
-
-        .binder-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 16px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 16px;
-            box-shadow: var(--shadow);
-            animation: fadeIn 0.2s ease;
-        }
-
+        .binder-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; box-shadow: var(--shadow); animation: fadeIn 0.2s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-        .binder-content {
-            flex-grow: 1;
-            white-space: pre-wrap;
-            word-break: break-word;
-            font-size: 15px;
-            color: var(--text-main);
-            padding-top: 4px;
-        }
-
+        .binder-content { flex-grow: 1; white-space: pre-wrap; word-break: break-word; font-size: 15px; color: var(--text-main); padding-top: 4px; }
         .card-actions { display: flex; gap: 8px; flex-shrink: 0; }
-
-        .btn-icon {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 6px 12px;
-            font-family: 'Inter', sans-serif;
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            border-radius: 6px;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-
+        .btn-icon { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 6px; transition: all 0.2s; white-space: nowrap; }
         .btn-icon:hover { border-color: var(--accent); color: var(--accent); }
         .btn-icon.delete:hover { border-color: var(--danger); color: var(--danger); }
         .btn-icon.copied { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-        .empty-msg {
-            color: var(--text-muted);
-            text-align: center;
-            padding: 40px 20px;
-            background: var(--bg-card);
-            border: 1px dashed var(--border);
-            border-radius: var(--radius);
-            font-size: 14px;
-        }
+        .empty-msg { color: var(--text-muted); text-align: center; padding: 40px 20px; background: var(--bg-card); border: 1px dashed var(--border); border-radius: var(--radius); font-size: 14px; }
 
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(17, 24, 39, 0.5);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 100;
-            padding: 20px;
-        }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.5); display: none; justify-content: center; align-items: center; z-index: 100; padding: 20px; }
         .modal-overlay.active { display: flex; }
-
-        .modal {
-            background: var(--bg-card);
-            padding: 28px;
-            width: 100%;
-            max-width: 480px;
-            border-radius: var(--radius);
-            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
-        }
-
+        .modal { background: var(--bg-card); padding: 28px; width: 100%; max-width: 480px; border-radius: var(--radius); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
         .modal h3 { margin-bottom: 16px; font-size: 18px; font-weight: 600; }
-
-        .modal textarea, .modal input[type="text"], .modal input[type="password"] {
-            width: 100%;
-            padding: 12px;
-            font-family: 'Inter', sans-serif;
-            font-size: 14px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            background: #fff;
-            color: var(--text-main);
-            margin-bottom: 20px;
-        }
-        
+        .modal textarea, .modal input[type="text"], .modal input[type="password"] { width: 100%; padding: 12px; font-family: 'Inter', sans-serif; font-size: 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card); color: var(--text-main); margin-bottom: 20px; }
         .modal textarea { height: 140px; resize: vertical; }
-        
         .modal textarea:focus, .modal input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
-
         .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+        .btn-secondary { background: transparent; color: var(--text-main); border: 1px solid var(--border); padding: 10px 20px; cursor: pointer; border-radius: var(--radius); font-size: 14px; font-weight: 500; font-family: 'Inter', sans-serif; transition: background 0.2s; }
+        .btn-secondary:hover { background: rgba(0,0,0,0.05); }
 
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            padding: 10px 20px;
-            cursor: pointer;
-            border-radius: var(--radius);
-            font-size: 14px;
-            font-weight: 500;
-            font-family: 'Inter', sans-serif;
-            transition: background 0.2s;
-        }
-        .btn-secondary:hover { background: #F3F4F6; }
-
-        /* АДМИН ПАНЕЛЬ */
-        .admin-key-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            max-height: 200px;
-            overflow-y: auto;
-            margin-bottom: 20px;
-            padding: 10px;
-            background: #F9FAFB;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-        }
-        .admin-key-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px;
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            font-family: monospace;
-            font-size: 14px;
-        }
-        .admin-key-item button {
-            background: transparent;
-            border: none;
-            color: var(--danger);
-            cursor: pointer;
-            font-size: 12px;
-        }
+        .admin-key-list { display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto; margin-bottom: 20px; padding: 10px; background: #F9FAFB; border: 1px solid var(--border); border-radius: 6px; }
+        .admin-key-item { display: flex; justify-content: space-between; align-items: center; padding: 8px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; font-family: monospace; font-size: 14px; }
+        .admin-key-item button { background: transparent; border: none; color: var(--danger); cursor: pointer; font-size: 12px; }
 
         @media (max-width: 700px) {
             .toolbar { flex-direction: column; align-items: flex-start; }
@@ -330,16 +109,20 @@
             .card-actions { justify-content: stretch; }
             .btn-icon { flex: 1; text-align: center; }
             .main-tabs { overflow-x: auto; }
-            .main-tab { padding: 12px 16px; font-size: 14px; }
+            .main-tab { padding: 10px 14px; font-size: 14px; }
+            .header-top { flex-direction: column; align-items: flex-start; gap: 10px; }
         }
     </style>
 </head>
 <body>
 
+    <div id="snowfall"></div>
+
     <!-- ЭКРАН ВХОДА -->
     <div id="login-screen" style="position: fixed; inset: 0; background: var(--bg-body); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1000; padding: 20px; text-align: center;">
-        <div class="modal" style="max-width: 400px;">
+        <div class="modal" style="max-width: 400px; position: relative; z-index: 1001;">
             <h3>Вход в RP-Helper</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">🎄 С наступающим Новым Годом!</p>
             <input type="text" id="loginKeyInput" placeholder="Введите ключ доступа" style="text-align: center; letter-spacing: 1px; font-weight: 600;">
             <button class="btn" id="loginBtn" style="width: 100%;">Войти</button>
             <div id="loginError" style="color: var(--danger); font-size: 14px; margin-top: 15px; display: none;"></div>
@@ -350,10 +133,17 @@
     <div id="app-screen" style="display: none; flex-direction: column; min-height: 100vh;">
         <header>
             <div class="container">
-                <div class="logo" id="secretLogo">RP-<span>Helper</span></div>
+                <div class="header-top">
+                    <div class="logo" id="secretLogo">RP-<span>Helper</span></div>
+                    <div class="header-actions">
+                        <button class="theme-toggle" id="themeToggle">🌙 Тёмная тема</button>
+                    </div>
+                </div>
                 <div class="main-tabs">
                     <button class="main-tab active" data-main="codes">УК РФ & КоАП РФ</button>
+                    <button class="main-tab" data-main="fz">ФЗ</button>
                     <button class="main-tab" data-main="binders">Биндеры</button>
+                    <button class="main-tab" data-main="notes">Заметки</button>
                 </div>
             </div>
         </header>
@@ -366,6 +156,14 @@
                     <input type="text" id="codeSearch" class="search-input" placeholder="Поиск статьи (номер, ключевое слово, кодекс)">
                 </div>
                 <div class="code-list" id="codeList"></div>
+            </section>
+
+            <section class="tab-content" id="content-fz">
+                <div class="search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="fzSearch" class="search-input" placeholder="Поиск по ФЗ (О полиции, О ФСБ)">
+                </div>
+                <div class="code-list" id="fzList"></div>
             </section>
 
             <section class="tab-content" id="content-binders">
@@ -382,6 +180,14 @@
                 <div class="binder-list" id="binderList"></div>
             </section>
 
+            <section class="tab-content" id="content-notes">
+                <div class="toolbar">
+                    <h2>Мои заметки</h2>
+                    <button class="btn" id="openNoteModalBtn">+ Создать заметку</button>
+                </div>
+                <div class="binder-list" id="noteList"></div>
+            </section>
+
         </main>
     </div>
 
@@ -393,6 +199,19 @@
             <div class="modal-actions">
                 <button class="btn-secondary" id="cancelBtn">Отмена</button>
                 <button class="btn" id="saveBtn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА ЗАМЕТОК -->
+    <div class="modal-overlay" id="noteModalOverlay">
+        <div class="modal">
+            <h3 id="noteModalTitle">Новая заметка</h3>
+            <input type="text" id="noteTitleInput" placeholder="Заголовок (необязательно)" style="margin-bottom: 10px;">
+            <textarea id="noteContentInput" placeholder="Текст заметки..."></textarea>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelNoteBtn">Отмена</button>
+                <button class="btn" id="saveNoteBtn">Сохранить</button>
             </div>
         </div>
     </div>
@@ -415,7 +234,7 @@
                 
                 <button class="btn" id="generateKeyBtn" style="width: 100%; margin-bottom: 20px;">Сгенерировать новый ключ</button>
                 
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 5px;">Деактивировать ключ (сжечь):</p>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 5px;">Деактивировать ключ:</p>
                 <div style="display: flex; gap: 10px; margin-bottom: 20px;">
                     <input type="text" id="deactivateKeyInput" placeholder="Введите ключ" style="margin-bottom: 0;">
                     <button class="btn" id="deactivateKeyBtn" style="background: var(--danger); border-color: var(--danger);">Сжечь</button>
@@ -429,26 +248,82 @@
     </div>
 
     <script>
+        // ===== СНЕЖИНКИ =====
+        function createSnowfall() {
+            const container = document.getElementById('snowfall');
+            const count = 50;
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerHTML = '❄';
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+                flake.style.opacity = Math.random() * 0.6 + 0.4;
+                container.appendChild(flake);
+            }
+        }
+        createSnowfall();
+
         // ===== БАЗА СТАТЕЙ =====
         const articlesDB = [
+            // УК РФ
             { num: "105", source: "УК", desc: "Убийство", penalty: "Лишение свободы 6-15 лет (ч.1). При отягчающих — до пожизненного." },
             { num: "111", source: "УК", desc: "Умышленное причинение тяжкого вреда здоровью", penalty: "Лишение свободы до 8 лет (ч.1)." },
+            { num: "112", source: "УК", desc: "Умышленное причинение средней тяжести вреда здоровью", penalty: "Лишение свободы до 3 лет." },
+            { num: "115", source: "УК", desc: "Умышленное причинение легкого вреда здоровью", penalty: "Штраф до 40 000 руб. или арест до 4 месяцев." },
+            { num: "116", source: "УК", desc: "Побои", penalty: "Штраф до 40 000 руб. или арест до 3 месяцев." },
+            { num: "119", source: "УК", desc: "Угроза убийством", penalty: "Лишение свободы до 2 лет." },
+            { num: "126", source: "УК", desc: "Похищение человека", penalty: "Лишение свободы до 5 лет." },
+            { num: "127", source: "УК", desc: "Незаконное лишение свободы", penalty: "Лишение свободы до 2 лет." },
+            { num: "131", source: "УК", desc: "Изнасилование", penalty: "Лишение свободы 3-6 лет." },
             { num: "158", source: "УК", desc: "Кража", penalty: "Лишение свободы до 2 лет (ч.1)." },
             { num: "159", source: "УК", desc: "Мошенничество", penalty: "Лишение свободы до 2 лет (ч.1)." },
             { num: "161", source: "УК", desc: "Грабёж", penalty: "Лишение свободы до 4 лет (ч.1)." },
             { num: "162", source: "УК", desc: "Разбой", penalty: "Лишение свободы до 8 лет (ч.1)." },
+            { num: "163", source: "УК", desc: "Вымогательство", penalty: "Лишение свободы до 4 лет (ч.1)." },
+            { num: "166", source: "УК", desc: "Угон", penalty: "Лишение свободы до 5 лет (ч.1)." },
+            { num: "167", source: "УК", desc: "Умышленное уничтожение имущества", penalty: "Лишение свободы до 2 лет (ч.1)." },
             { num: "213", source: "УК", desc: "Хулиганство", penalty: "Лишение свободы до 5 лет (ч.1)." },
+            { num: "222", source: "УК", desc: "Незаконный оборот оружия", penalty: "Лишение свободы до 4 лет (ч.1)." },
             { num: "228", source: "УК", desc: "Незаконный оборот наркотиков", penalty: "Лишение свободы до 3 лет (ч.1)." },
             { num: "264", source: "УК", desc: "Нарушение ПДД", penalty: "Лишение свободы до 2 лет (ч.1)." },
+            { num: "275", source: "УК", desc: "Государственная измена", penalty: "Лишение свободы 12-20 лет." },
+            { num: "317", source: "УК", desc: "Посягательство на жизнь сотрудника", penalty: "Лишение свободы 12-20 лет." },
             { num: "318", source: "УК", desc: "Применение насилия к представителю власти", penalty: "Лишение свободы до 5 лет (ч.1)." },
             { num: "319", source: "УК", desc: "Оскорбление представителя власти", penalty: "Штраф до 40 000 руб." },
+            { num: "327", source: "УК", desc: "Подделка документов", penalty: "Лишение свободы до 2 лет." },
+            
+            // КоАП РФ
+            { num: "12.7", source: "КоАП", desc: "Управление ТС без прав", penalty: "Штраф 5 000-15 000 руб." },
             { num: "12.8", source: "КоАП", desc: "Управление ТС в состоянии опьянения", penalty: "Штраф 45 000 руб. с лишением прав 1.5-2 года." },
             { num: "12.9", source: "КоАП", desc: "Превышение скорости", penalty: "Штраф 750-7 500 руб." },
-            { num: "12.12", source: "КоАП", desc: "Проезд на запрещающий сигнал светофора", penalty: "Штраф 1 000 руб. (ч.1). Повторно — 7 500 руб. (ч.3)." },
+            { num: "12.12", source: "КоАП", desc: "Проезд на красный свет", penalty: "Штраф 1 000 руб. (ч.1). Повторно — 7 500 руб. (ч.3)." },
+            { num: "12.15", source: "КоАП", desc: "Нарушение расположения ТС", penalty: "Штраф 2 250-7 500 руб. или лишение прав." },
+            { num: "12.16", source: "КоАП", desc: "Игнорирование знаков/разметки", penalty: "Штраф от 500 руб." },
             { num: "12.26", source: "КоАП", desc: "Отказ от медосвидетельствования", penalty: "Штраф 45 000 руб. с лишением прав 1.5-2 года." },
-            { num: "20.1", source: "КоАП", desc: "Мелкое хулиганство", penalty: "Штраф 500-1 000 руб. или арест до 15 суток." },
-            { num: "20.21", source: "КоАП", desc: "Появление в общественных местах в состоянии опьянения", penalty: "Штраф 500-1 500 руб. или арест до 15 суток." },
+            { num: "12.27", source: "КоАП", desc: "Оставление места ДТП", penalty: "Лишение прав 1-1.5 года или арест до 15 суток." },
             { num: "19.3", source: "КоАП", desc: "Неповиновение сотруднику полиции", penalty: "Штраф 2 000-4 000 руб. или арест до 15 суток." },
+            { num: "20.1", source: "КоАП", desc: "Мелкое хулиганство", penalty: "Штраф 500-1 000 руб. или арест до 15 суток." },
+            { num: "20.20", source: "КоАП", desc: "Распитие алкоголя в запрещенных местах", penalty: "Штраф 500-1 500 руб." },
+            { num: "20.21", source: "КоАП", desc: "Появление в общественных местах в состоянии опьянения", penalty: "Штраф 500-1 500 руб. или арест до 15 суток." },
+            { num: "20.22", source: "КоАП", desc: "Нахождение несовершеннолетних в состоянии опьянения", penalty: "Штраф на родителей 1 500-2 000 руб." },
+            { num: "6.8", source: "КоАП", desc: "Незаконный оборот наркотиков", penalty: "Штраф 4 000-5 000 руб. или арест до 15 суток." },
+            { num: "6.9", source: "КоАП", desc: "Потребление наркотиков без назначения врача", penalty: "Штраф 4 000-5 000 руб. или арест до 15 суток." },
+            { num: "7.1", source: "КоАП", desc: "Самовольное занятие земельного участка", penalty: "Штраф 500-1 000 руб." },
+            { num: "7.2", source: "КоАП", desc: "Уничтожение чужого имущества", penalty: "Штраф 300-500 руб." },
+        ];
+
+        // ===== БАЗА ФЗ =====
+        const fzDB = [
+            { num: "Ст. 1", source: "ФЗ О полиции", desc: "Назначение полиции", penalty: "Полиция предназначена для защиты жизни, здоровья, прав и свобод граждан РФ, иностранных граждан, лиц без гражданства, для противодействия преступности, охраны общественного порядка, собственности и для обеспечения общественной безопасности." },
+            { num: "Ст. 2", source: "ФЗ О полиции", desc: "Основные направления деятельности", penalty: "Защита личности, общества, государства; предупреждение и пресечение преступлений; выявление и раскрытие преступлений; розыск лиц; производство по делам об административных правонарушениях; обеспечение безопасности дорожного движения." },
+            { num: "Ст. 5", source: "ФЗ О полиции", desc: "Соблюдение прав и свобод", penalty: "Запрещается прибегать к пыткам, насилию. При обращении сотрудник обязан назвать должность, звание, фамилию, предъявить удостоверение, сообщить причину." },
+            { num: "Ст. 12", source: "ФЗ О полиции", desc: "Обязанности полиции", penalty: "Принимать заявления; прибывать на место; оказывать первую помощь; выявлять причины преступлений; обеспечивать безопасность; осуществлять розыск; надзор за дорожным движением." },
+            { num: "Ст. 1", source: "ФЗ О ФСБ", desc: "ФСБ и ее назначение", penalty: "Федеральная служба безопасности — единая централизованная система органов, осуществляющая решение задач по обеспечению безопасности РФ. Руководство осуществляет Президент РФ." },
+            { num: "Ст. 8", source: "ФЗ О ФСБ", desc: "Направления деятельности", penalty: "Контрразведывательная деятельность; борьба с терроризмом; борьба с преступностью; разведывательная деятельность; пограничная деятельность; обеспечение информационной безопасности." },
+            { num: "Ст. 13", source: "ФЗ О ФСБ", desc: "Права органов ФСБ", penalty: "Устанавливать конфиденциальные отношения; использовать специальные методы; проводить ОРМ; использовать спецназ; осуществлять проникновение в спецслужбы; осуществлять дознание." },
         ];
 
         // ===== ЭЛЕМЕНТЫ =====
@@ -461,9 +336,14 @@
         const mainTabs = document.querySelectorAll('.main-tab');
         const subTabs = document.querySelectorAll('.sub-tab');
         const contentCodes = document.getElementById('content-codes');
+        const contentFz = document.getElementById('content-fz');
         const contentBinders = document.getElementById('content-binders');
+        const contentNotes = document.getElementById('content-notes');
+        
         const codeSearch = document.getElementById('codeSearch');
         const codeList = document.getElementById('codeList');
+        const fzSearch = document.getElementById('fzSearch');
+        const fzList = document.getElementById('fzList');
         
         const openModalBtn = document.getElementById('openModalBtn');
         const modalOverlay = document.getElementById('modalOverlay');
@@ -474,7 +354,17 @@
         const sectionTitle = document.getElementById('sectionTitle');
         const modalTitle = document.getElementById('modalTitle');
 
+        const openNoteModalBtn = document.getElementById('openNoteModalBtn');
+        const noteModalOverlay = document.getElementById('noteModalOverlay');
+        const cancelNoteBtn = document.getElementById('cancelNoteBtn');
+        const saveNoteBtn = document.getElementById('saveNoteBtn');
+        const noteTitleInput = document.getElementById('noteTitleInput');
+        const noteContentInput = document.getElementById('noteContentInput');
+        const noteList = document.getElementById('noteList');
+        const noteModalTitle = document.getElementById('noteModalTitle');
+
         const secretLogo = document.getElementById('secretLogo');
+        const themeToggle = document.getElementById('themeToggle');
         const adminOverlay = document.getElementById('adminOverlay');
         const adminAuthBlock = document.getElementById('adminAuthBlock');
         const adminPanelBlock = document.getElementById('adminPanelBlock');
@@ -488,21 +378,44 @@
         const deactivateKeyBtn = document.getElementById('deactivateKeyBtn');
 
         // ===== КОНСТАНТЫ =====
-        const STORAGE_KEY = 'rp_helper_v21';
         const ADMIN_PASSWORD = 'AMP-001';
         const DEV_KEY = 'AMP-001'; 
-        const KEYS_STORAGE = 'rp_helper_keys';
+        const KEYS_STORAGE = 'rp_helper_keys_v3';
+        const BINDERS_STORAGE = 'rp_helper_binders_v3';
+        const NOTES_STORAGE = 'rp_helper_notes_v3';
 
         let currentSubTab = 'fsb';
         let editingIndex = null;
-        let data = { fsb: [], mvd: [] };
+        let editingNoteIndex = null;
+        let bindersData = { fsb: [], mvd: [] };
+        let notesData = [];
         let activeKeys = JSON.parse(localStorage.getItem(KEYS_STORAGE)) || [];
+
+        // ===== ТЕМА =====
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️ Светлая тема';
+            } else {
+                document.body.removeAttribute('data-theme');
+                themeToggle.textContent = '🌙 Тёмная тема';
+            }
+        }
+        try {
+            const savedTheme = localStorage.getItem('theme');
+            applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+        } catch (e) { applyTheme('light'); }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            const newTheme = isDark ? 'light' : 'dark';
+            applyTheme(newTheme);
+            try { localStorage.setItem('theme', newTheme); } catch (e) {}
+        });
 
         // ===== ЛОГИКА ВХОДА =====
         function checkAuth() {
             const savedSession = localStorage.getItem('rp_session');
-            
-            // Если мастер-ключ или валидный ключ есть в сессии
             if (savedSession === DEV_KEY || (savedSession && activeKeys.includes(savedSession))) {
                 loginScreen.style.display = 'none';
                 appScreen.style.display = 'flex';
@@ -514,12 +427,7 @@
 
         loginBtn.addEventListener('click', () => {
             const key = loginKeyInput.value.trim().toUpperCase();
-            
-            if (!key) {
-                loginError.textContent = 'Введите ключ';
-                loginError.style.display = 'block';
-                return;
-            }
+            if (!key) { loginError.textContent = 'Введите ключ'; loginError.style.display = 'block'; return; }
 
             if (key === DEV_KEY) {
                 localStorage.setItem('rp_session', DEV_KEY);
@@ -544,9 +452,7 @@
 
         secretLogo.addEventListener('click', () => {
             clickCount++;
-            if (clickCount === 1) {
-                clickTimer = setTimeout(() => { clickCount = 0; }, 600);
-            }
+            if (clickCount === 1) { clickTimer = setTimeout(() => { clickCount = 0; }, 600); }
             if (clickCount === 3) {
                 clearTimeout(clickTimer);
                 clickCount = 0;
@@ -606,7 +512,6 @@
         deactivateKeyBtn.addEventListener('click', () => {
             const key = deactivateKeyInput.value.trim().toUpperCase();
             if (!key) return;
-
             if (activeKeys.includes(key)) {
                 deleteKey(key);
                 alert(`Ключ ${key} деактивирован.`);
@@ -616,118 +521,170 @@
             }
         });
 
-        // ===== ОСТАЛЬНОЙ КОД =====
+        // ===== РЕНДЕР СТАТЕЙ =====
         function renderCodes(filterText = '') {
             codeList.innerHTML = '';
             const query = filterText.toLowerCase().trim();
             const filtered = articlesDB.filter(art => {
                 if (!query) return true;
-                return art.num.toLowerCase().includes(query) || 
-                       art.desc.toLowerCase().includes(query) ||
-                       art.source.toLowerCase().includes(query);
+                return art.num.toLowerCase().includes(query) || art.desc.toLowerCase().includes(query) || art.source.toLowerCase().includes(query);
             });
-
-            if (filtered.length === 0) {
-                codeList.innerHTML = '<p class="empty-msg">По вашему запросу ничего не найдено.</p>';
-                return;
-            }
-
+            if (filtered.length === 0) { codeList.innerHTML = '<p class="empty-msg">Ничего не найдено.</p>'; return; }
             filtered.forEach(art => {
                 const card = document.createElement('div');
                 card.className = 'code-card';
-                
                 const header = document.createElement('div');
                 header.className = 'code-header';
-                
                 const num = document.createElement('span');
                 num.className = 'code-number';
                 num.textContent = `Ст. ${art.num}`;
-                
                 const source = document.createElement('span');
                 source.className = `code-source ${art.source === 'УК' ? 'uk' : 'koap'}`;
                 source.textContent = art.source === 'УК' ? 'УК РФ' : 'КоАП РФ';
-                
                 header.append(num, source);
-                
                 const desc = document.createElement('div');
                 desc.className = 'code-desc';
                 desc.textContent = art.desc;
-
                 const penalty = document.createElement('div');
                 penalty.className = 'code-penalty';
                 penalty.innerHTML = `<strong>Наказание:</strong> ${art.penalty}`;
-                
                 card.append(header, desc, penalty);
                 codeList.appendChild(card);
             });
         }
 
-        codeSearch.addEventListener('input', (e) => renderCodes(e.target.value));
+        function renderFz(filterText = '') {
+            fzList.innerHTML = '';
+            const query = filterText.toLowerCase().trim();
+            const filtered = fzDB.filter(art => {
+                if (!query) return true;
+                return art.num.toLowerCase().includes(query) || art.desc.toLowerCase().includes(query) || art.source.toLowerCase().includes(query);
+            });
+            if (filtered.length === 0) { fzList.innerHTML = '<p class="empty-msg">Ничего не найдено.</p>'; return; }
+            filtered.forEach(art => {
+                const card = document.createElement('div');
+                card.className = 'code-card';
+                const header = document.createElement('div');
+                header.className = 'code-header';
+                const num = document.createElement('span');
+                num.className = 'code-number';
+                num.textContent = art.num;
+                const source = document.createElement('span');
+                source.className = 'code-source fz';
+                source.textContent = art.source;
+                header.append(num, source);
+                const desc = document.createElement('div');
+                desc.className = 'code-desc';
+                desc.textContent = art.desc;
+                const penalty = document.createElement('div');
+                penalty.className = 'code-penalty';
+                penalty.textContent = art.penalty;
+                card.append(header, desc, penalty);
+                fzList.appendChild(card);
+            });
+        }
 
-        function loadData() {
+        // ===== БИНДЕРЫ =====
+        function loadBinders() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed && Array.isArray(parsed.fsb) && Array.isArray(parsed.mvd)) {
-                        data = parsed;
-                    }
-                }
-            } catch (e) { console.warn('Ошибка загрузки'); }
+                const raw = localStorage.getItem(BINDERS_STORAGE);
+                if (raw) { bindersData = JSON.parse(raw); }
+            } catch (e) {}
             renderBinders();
         }
 
-        function saveData() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        function saveBinders() {
+            localStorage.setItem(BINDERS_STORAGE, JSON.stringify(bindersData));
         }
 
         function renderBinders() {
             binderList.innerHTML = '';
-            const items = data[currentSubTab] || [];
-
+            const items = bindersData[currentSubTab] || [];
             if (items.length === 0) {
-                binderList.innerHTML = '<p class="empty-msg">В этом разделе пока нет биндеров. Нажмите «Создать биндер», чтобы добавить.</p>';
+                binderList.innerHTML = '<p class="empty-msg">В этом разделе пока нет биндеров.</p>';
                 return;
             }
-
             items.forEach((text, index) => {
                 const card = document.createElement('div');
                 card.className = 'binder-card';
-
                 const content = document.createElement('div');
                 content.className = 'binder-content';
                 content.textContent = text;
-
                 const actions = document.createElement('div');
                 actions.className = 'card-actions';
-
                 const copyBtn = document.createElement('button');
                 copyBtn.className = 'btn-icon';
                 copyBtn.textContent = 'Скопировать';
                 copyBtn.addEventListener('click', () => copyText(text, copyBtn));
-
                 const editBtn = document.createElement('button');
                 editBtn.className = 'btn-icon';
                 editBtn.textContent = 'Изменить';
-                editBtn.addEventListener('click', () => openEdit(index));
-
+                editBtn.addEventListener('click', () => openEditBinder(index));
                 const delBtn = document.createElement('button');
                 delBtn.className = 'btn-icon delete';
                 delBtn.textContent = 'Удалить';
-                delBtn.addEventListener('click', () => deleteItem(index));
-
+                delBtn.addEventListener('click', () => deleteBinder(index));
                 actions.append(copyBtn, editBtn, delBtn);
                 card.append(content, actions);
                 binderList.appendChild(card);
             });
         }
 
+        // ===== ЗАМЕТКИ =====
+        function loadNotes() {
+            try {
+                const raw = localStorage.getItem(NOTES_STORAGE);
+                if (raw) { notesData = JSON.parse(raw); }
+            } catch (e) {}
+            renderNotes();
+        }
+
+        function saveNotes() {
+            localStorage.setItem(NOTES_STORAGE, JSON.stringify(notesData));
+        }
+
+        function renderNotes() {
+            noteList.innerHTML = '';
+            if (notesData.length === 0) {
+                noteList.innerHTML = '<p class="empty-msg">Заметок пока нет.</p>';
+                return;
+            }
+            notesData.forEach((note, index) => {
+                const card = document.createElement('div');
+                card.className = 'binder-card';
+                const content = document.createElement('div');
+                content.className = 'binder-content';
+                if (note.title) {
+                    const titleEl = document.createElement('div');
+                    titleEl.style.fontWeight = '600';
+                    titleEl.style.marginBottom = '4px';
+                    titleEl.textContent = note.title;
+                    content.appendChild(titleEl);
+                }
+                const textEl = document.createElement('div');
+                textEl.textContent = note.content;
+                content.appendChild(textEl);
+                const actions = document.createElement('div');
+                actions.className = 'card-actions';
+                const editBtn = document.createElement('button');
+                editBtn.className = 'btn-icon';
+                editBtn.textContent = 'Изменить';
+                editBtn.addEventListener('click', () => openEditNote(index));
+                const delBtn = document.createElement('button');
+                delBtn.className = 'btn-icon delete';
+                delBtn.textContent = 'Удалить';
+                delBtn.addEventListener('click', () => deleteNote(index));
+                actions.append(editBtn, delBtn);
+                card.append(content, actions);
+                noteList.appendChild(card);
+            });
+        }
+
+        // ===== ВСПОМОГАТЕЛЬНЫЕ =====
         function copyText(text, btn) {
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(text).then(() => showCopied(btn)).catch(() => fallbackCopy(text, btn));
-            } else {
-                fallbackCopy(text, btn);
-            }
+            } else { fallbackCopy(text, btn); }
         }
 
         function fallbackCopy(text, btn) {
@@ -748,14 +705,14 @@
             setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1500);
         }
 
-        function deleteItem(index) {
+        function deleteBinder(index) {
             if (!confirm('Удалить этот биндер?')) return;
-            data[currentSubTab].splice(index, 1);
-            saveData();
+            bindersData[currentSubTab].splice(index, 1);
+            saveBinders();
             renderBinders();
         }
 
-        function openCreate() {
+        function openCreateBinder() {
             editingIndex = null;
             binderInput.value = '';
             updateModalTitle();
@@ -763,9 +720,9 @@
             setTimeout(() => binderInput.focus(), 50);
         }
 
-        function openEdit(index) {
+        function openEditBinder(index) {
             editingIndex = index;
-            binderInput.value = data[currentSubTab][index];
+            binderInput.value = bindersData[currentSubTab][index];
             updateModalTitle();
             modalOverlay.classList.add('active');
             setTimeout(() => binderInput.focus(), 50);
@@ -776,23 +733,49 @@
             modalTitle.textContent = editingIndex === null ? `Новый биндер (${label})` : `Редактирование (${label})`;
         }
 
-        function closeModal() {
-            modalOverlay.classList.remove('active');
-            editingIndex = null;
+        function closeModal() { modalOverlay.classList.remove('active'); editingIndex = null; }
+
+        function deleteNote(index) {
+            if (!confirm('Удалить эту заметку?')) return;
+            notesData.splice(index, 1);
+            saveNotes();
+            renderNotes();
         }
 
+        function openCreateNote() {
+            editingNoteIndex = null;
+            noteTitleInput.value = '';
+            noteContentInput.value = '';
+            noteModalTitle.textContent = 'Новая заметка';
+            noteModalOverlay.classList.add('active');
+            setTimeout(() => noteTitleInput.focus(), 50);
+        }
+
+        function openEditNote(index) {
+            editingNoteIndex = index;
+            noteTitleInput.value = notesData[index].title || '';
+            noteContentInput.value = notesData[index].content;
+            noteModalTitle.textContent = 'Редактирование заметки';
+            noteModalOverlay.classList.add('active');
+            setTimeout(() => noteContentInput.focus(), 50);
+        }
+
+        function closeNoteModal() { noteModalOverlay.classList.remove('active'); editingNoteIndex = null; }
+
+        // ===== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК =====
         mainTabs.forEach(tab => {
             tab.addEventListener('click', () => {
                 mainTabs.forEach(t => t.classList.remove('active'));
                 tab.classList.add('active');
                 const target = tab.dataset.main;
-                if (target === 'codes') {
-                    contentCodes.classList.add('active');
-                    contentBinders.classList.remove('active');
-                } else {
-                    contentCodes.classList.remove('active');
-                    contentBinders.classList.add('active');
-                }
+                contentCodes.classList.remove('active');
+                contentFz.classList.remove('active');
+                contentBinders.classList.remove('active');
+                contentNotes.classList.remove('active');
+                if (target === 'codes') contentCodes.classList.add('active');
+                else if (target === 'fz') contentFz.classList.add('active');
+                else if (target === 'binders') contentBinders.classList.add('active');
+                else if (target === 'notes') contentNotes.classList.add('active');
             });
         });
 
@@ -807,36 +790,54 @@
             });
         });
 
-        openModalBtn.addEventListener('click', openCreate);
+        // ===== СОБЫТИЯ =====
+        openModalBtn.addEventListener('click', openCreateBinder);
         cancelBtn.addEventListener('click', closeModal);
         modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
 
         saveBtn.addEventListener('click', () => {
             const text = binderInput.value.trim();
             if (!text) return alert('Введите текст биндера.');
-
-            if (!data[currentSubTab]) data[currentSubTab] = [];
-
-            if (editingIndex === null) {
-                data[currentSubTab].push(text);
-            } else {
-                data[currentSubTab][editingIndex] = text;
-            }
-
-            saveData();
+            if (!bindersData[currentSubTab]) bindersData[currentSubTab] = [];
+            if (editingIndex === null) bindersData[currentSubTab].push(text);
+            else bindersData[currentSubTab][editingIndex] = text;
+            saveBinders();
             renderBinders();
             closeModal();
         });
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal();
-            if (e.key === 'Escape' && adminOverlay.classList.contains('active')) adminOverlay.classList.remove('active');
+        openNoteModalBtn.addEventListener('click', openCreateNote);
+        cancelNoteBtn.addEventListener('click', closeNoteModal);
+        noteModalOverlay.addEventListener('click', (e) => { if (e.target === noteModalOverlay) closeNoteModal(); });
+
+        saveNoteBtn.addEventListener('click', () => {
+            const content = noteContentInput.value.trim();
+            const title = noteTitleInput.value.trim();
+            if (!content) return alert('Введите текст заметки.');
+            if (editingNoteIndex === null) notesData.push({ title, content });
+            else notesData[editingNoteIndex] = { title, content };
+            saveNotes();
+            renderNotes();
+            closeNoteModal();
         });
 
-        // Инициализация при загрузке
+        codeSearch.addEventListener('input', (e) => renderCodes(e.target.value));
+        fzSearch.addEventListener('input', (e) => renderFz(e.target.value));
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (modalOverlay.classList.contains('active')) closeModal();
+                if (noteModalOverlay.classList.contains('active')) closeNoteModal();
+                if (adminOverlay.classList.contains('active')) adminOverlay.classList.remove('active');
+            }
+        });
+
+        // ===== СТАРТ =====
         renderCodes();
-        loadData();
+        renderFz();
+        loadBinders();
+        loadNotes();
         checkAuth();
     </script>
 </body>
-                        </html>
+                                                                              </html>
