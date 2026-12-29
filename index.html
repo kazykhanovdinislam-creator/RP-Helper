@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RP-Helper</title><link rel="stylesheet" href="/style.css"><script src="https://unpkg.com/lucide@latest"></script></head>
+<body><header><button class="brand" id="brand">RP-Helper</button><div class="headright"><span id="who"></span><button class="iconbtn" id="themeBtn" title="Тема"><i data-lucide="sun-moon"></i></button><button class="quiet" id="logout" hidden>Выйти</button></div></header>
+<div id="banner"></div><main id="app"><section class="auth">
+<div class="authintro"><div class="eyebrow">ROLEPLAY TOOLKIT</div><h1>RP-Helper</h1><p>Биндеры, справочник и заметки для твоей RP-игры.</p></div>
+<div class="authbox"><div class="tabs"><button class="tab active" data-auth="login">Вход</button><button class="tab" data-auth="register">Регистрация</button></div>
+<form id="authForm"><label>Nickname<input name="nickname" autocomplete="username" minlength="3" maxlength="12" required placeholder="Ваш nickname"></label><label>Rassword<input name="password" type="password" autocomplete="current-password" required placeholder="Пароль"></label><button class="primary" id="authSubmit">Войти</button><p class="hint" id="authHint">От 3 до 12 символов: английские буквы, цифры и _; заглавная буква допускается только первой.</p><p class="error" id="authError"></p></form></div></section></main>
+<footer>RP-Helper <span>By Poterial_Parol</span></footer><script src="/app.js"></script></body></html>
